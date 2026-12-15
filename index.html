@@ -1,5 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>지구 지킴이</title>
+<meta property="og:title" content="지구 지킴이">
+<meta property="og:description" content="무엇이 사라지고, 무엇이 남을까?">
+<meta property="og:image" content="https://presehankm.github.io/jigoo/img/thumb.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -153,7 +156,7 @@ tr.me td{background:var(--surface-2);font-weight:700}
   #view-filter{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,30%,440px);grid-template-rows:minmax(0,1fr) auto auto;
     grid-template-areas:"scene stage" "scene slider" "scene btns";gap:14px 22px}
   .scene-box{grid-area:scene;container-type:size;min-height:0;display:flex;align-items:center;justify-content:center}
-  .scene-box .scene{width:min(100cqw,160cqh)}
+  .scene-box .scene{width:min(100cqw,177.7cqh)}
   #view-filter .stage{grid-area:stage;overflow:auto;min-height:0;padding-right:4px}
   #view-filter .slider{grid-area:slider}
   #view-filter>.row{grid-area:btns}
@@ -171,6 +174,21 @@ tr.me td{background:var(--surface-2);font-weight:700}
   .tbl-wrap{flex:1;min-height:0;overflow:auto}
   th{position:sticky;top:0;background:var(--surface);z-index:1}
 }
+
+/* ---------- 새 그림 ---------- */
+.scene{aspect-ratio:16/9;background:#1a95c8 url(img/bg.webp) center/cover}
+.scene .tint{position:absolute;inset:0;background:linear-gradient(180deg,#ff5a1f,#c4461c 55%,#5a3a20);opacity:0;mix-blend-mode:multiply;transition:opacity 1s;pointer-events:none}
+.scene .ice{position:absolute;left:0;top:32.7%;width:23.9%;height:auto;background:none;border-radius:0;transform-origin:0 40%;transition:all 1.2s}
+.scene .ice2{left:30%;top:54%;width:22%;transform-origin:50% 100%}
+.scene .sun{left:83.9%;right:auto;top:5%;width:8.8%}
+.sp.art img{width:100%;height:auto;display:block}
+.sp.flip img{transform:scaleX(-1)}
+.sp.flying.to-left img{transform:scaleX(-1)}
+.sp.flying img{animation:wing var(--flap) ease-in-out infinite alternate}
+@keyframes wing{from{translate:0 -6%}to{translate:0 6%}}
+.sp.trash img{width:100%;height:auto;display:block}
+.cover{width:100%;border-radius:14px;display:block;max-height:36vh;object-fit:cover}
+@media (prefers-reduced-motion:reduce){.sp.flying img{animation:none}}
 </style>
 
 <div class="wrap">
@@ -191,12 +209,10 @@ tr.me td{background:var(--surface-2);font-weight:700}
   <section class="card" id="view-filter">
     <div class="scene-box">
     <div class="scene" id="scene" role="img" aria-label="지구 온도에 따라 생물이 사라지고 쓰레기가 쌓이는 바다와 숲의 그림">
+      <div class="tint" id="tint"></div>
       <div class="sun" id="sun"></div>
-      <div class="sea" id="sea"></div>
-      <div class="land" id="land"></div>
-      <div class="soil" aria-hidden="true"></div>
-      <div class="ice" id="ice"></div>
-      <div class="ice ice2" id="ice2"></div>
+      <img class="ice" id="ice" src="img/ice.webp" alt="">
+      <img class="ice ice2" id="ice2" src="img/ice2.webp" alt="">
       <div class="badge-temp" id="badgeTemp">+1.2°C</div>
     </div>
     </div>
@@ -217,6 +233,7 @@ tr.me td{background:var(--surface-2);font-weight:700}
   <!-- 퀴즈 -->
   <section class="card" id="view-quiz" hidden>
     <div id="quizStart" class="stack">
+      <img class="cover" src="img/cover.webp" alt="지구 지킴이 — 무엇이 사라지고, 무엇이 남을까?">
       <h2 style="font-size:26px">분리배출 · 기후 OX 퀴즈</h2>
       <ul class="rules">
         <li>한 번 도전에 10문제가 나와요. 맞으면 ⭕, 틀리면 ❌를 누르세요.</li>
@@ -329,42 +346,37 @@ const STAGES = [
 /* 장면 속 생물: x,y는 % 위치, g는 사라지는 단계, svg는 직접 그린 그림(w는 너비 %) */
 const SPRITES = [
   // 바다
-  {e:"🪸",x:8,y:92,g:1},{e:"🪸",x:22,y:94,g:1},{e:"🪸",x:38,y:92,g:2},
-  {e:"🐠",x:14,y:76,g:1},{e:"🐙",x:27,y:86,g:1},{e:"🦐",x:35,y:88,g:1},
-  {e:"🐟",x:33,y:72,g:2},{e:"🐡",x:46,y:84,g:2},{e:"🐢",x:22,y:68,g:2},{e:"🦑",x:42,y:74,g:2},
-  {e:"🦦",x:31,y:60,g:3},{e:"🦆",x:52,y:59,g:4},
-  {e:"🐋",x:8,y:73,g:5,big:1},{e:"🐬",x:48,y:65,g:5},{e:"🦈",x:18,y:84,g:5},{e:"🦞",x:29,y:96,g:5},{e:"🦀",x:50,y:95,g:5},
+  {img:"coral",x:20,y:91,w:9,g:1},{img:"coral",x:31,y:94,w:7,g:1},{img:"coral",x:65,y:92,w:8,g:2},
+  {img:"clownfish",x:24,y:79,w:6,g:1},{img:"octopus",x:41,y:85,w:8.5,g:1},{e:"🦐",x:50,y:92,g:1},
+  {e:"🐟",x:37,y:70,g:2},{e:"🐡",x:56,y:83,g:2},{img:"turtle",x:30,y:67,w:9,g:2},{e:"🦑",x:52,y:72,g:2},
+  {e:"🦦",x:44,y:60,g:3},{e:"🦆",x:64,y:59,g:4},
+  {img:"whale",x:66,y:70,w:17,g:5,flip:1},{e:"🐬",x:73,y:62,g:5},{e:"🦈",x:14,y:88,g:5},{e:"🦞",x:58,y:96,g:5},{e:"🦀",x:72,y:96,g:5},
   // 북극 얼음
-  {svg:"bear",x:14,y:46,w:7.5,g:2},{e:"🦭",x:23,y:50,g:2},
+  {img:"bear",x:8,y:36,w:10.5,g:2},{img:"seal",x:18.5,y:51,w:8,g:2},
   // 남극 얼음
-  {svg:"penguin",x:39,y:50.5,w:3.4,g:3},{svg:"penguin",x:43.5,y:50,w:3.8,g:3},{svg:"penguin",x:47.5,y:51,w:2.6,g:3},
-  // 하늘을 나는 새
-  /* fly: dir 1 = 오른쪽으로, -1 = 왼쪽으로 / dur = 화면을 가로지르는 시간(초) / flap = 날갯짓 속도(초) */
-  {svg:"birdRed",x:0,y:17,w:7,g:4,fly:{dir:1,dur:21,delay:-6,flap:.42}},
-  {svg:"birdBlue",x:0,y:25,w:5.5,g:4,fly:{dir:-1,dur:14,delay:-3,flap:.28}},
+  {img:"penguin",x:36,y:51,w:3.8,g:3},{img:"penguin",x:41,y:50.5,w:4.4,g:3},{img:"penguin",x:46,y:52,w:3,g:3},
+  // 하늘을 나는 새 (dir 1 = 오른쪽, -1 = 왼쪽 / dur = 가로지르는 시간 / flap = 날갯짓 속도)
+  {img:"bird",x:0,y:17,w:5,g:4,fly:{dir:1,dur:21,delay:-6,flap:.42}},
+  {img:"bird",x:0,y:26,w:4,g:4,fly:{dir:-1,dur:14,delay:-3,flap:.28}},
   {svg:"birdYellow",x:0,y:9,w:4.5,g:4,fly:{dir:1,dur:31,delay:-19,flap:.55}},
   {svg:"gull",x:0,y:21,w:6.5,g:5,fly:{dir:-1,dur:26,delay:-14,flap:.75}},
-  {svg:"birdBlue",x:0,y:13,w:4,g:4,fly:{dir:1,dur:17,delay:-11,flap:.32}},
-  {e:"🦋",x:63,y:46,g:4},
-  // 들판
-  {e:"🌼",x:58,y:88,g:3},{e:"🌷",x:66,y:90,g:3},{e:"🌻",x:63,y:79,g:3},
-  {e:"🐝",x:57,y:71,g:3},{e:"🐝",x:68,y:69,g:3},{e:"🐞",x:64,y:87,g:3},{e:"🐛",x:55,y:95,g:3},
-  {svg:"frog",x:56,y:81,w:4,g:3},
-  {e:"🦎",x:71,y:90,g:4},{e:"🦔",x:80,y:93,g:4},
-  {e:"🦌",x:67,y:80,g:5,big:1},{e:"🐌",x:61,y:90,g:5},{e:"🐁",x:76,y:89,g:5},{e:"🐜",x:86,y:96,g:5},{e:"🐇",x:88,y:89,g:5},
-  // 땅속
-  {svg:"mole",x:72,y:96,w:6.5,g:5},
-  // 가장자리 숲: 뒤 나무, 앞 큰 나무
-  {svg:"tree",x:98,y:48,w:22,g:4},
-  {svg:"tree",x:85,y:57,w:28,g:4},
+  {img:"bird",x:0,y:13,w:3,g:4,fly:{dir:1,dur:17,delay:-11,flap:.32}},
+  {img:"butterfly",x:68,y:44,w:4,g:4},
+  // 숲 (뒤 나무부터)
+  {img:"pine",x:80,y:36,w:8,g:4},{img:"oak",x:93,y:30,w:15,g:4},
   // 숲의 열매
-  {e:"🍎",x:76,y:45,g:3,fruit:1},{e:"🍊",x:82,y:36,g:3,fruit:1},{e:"🍎",x:90,y:40,g:3,fruit:1},
-  {e:"🍒",x:94,y:51,g:3,fruit:1},{e:"🍎",x:85,y:52,g:3,fruit:1},{e:"🍊",x:97,y:34,g:3,fruit:1},{e:"🍎",x:79,y:55,g:3,fruit:1},
-  // 나무 위의 새들과 동물
-  {svg:"owl",x:78.5,y:64.6,w:4.4,g:4},
-  {svg:"sitBlue",x:80,y:29.5,w:3.2,g:4},{svg:"sitYellow",x:94,y:27,w:3,g:4},
-  {e:"🐿️",x:90,y:76,g:4},
-  {svg:"fox",x:94,y:86,w:4.6,g:4}
+  {e:"🍎",x:89,y:25,g:3,fruit:1},{e:"🍊",x:96,y:22,g:3,fruit:1},{e:"🍎",x:93,y:33,g:3,fruit:1},{e:"🍒",x:98,y:31,g:3,fruit:1},
+  {e:"🍎",x:92,y:19,g:3,fruit:1},{e:"🍊",x:88,y:32,g:3,fruit:1},{e:"🍎",x:97,y:38,g:3,fruit:1},
+  {svg:"owl",x:90,y:38,w:3.4,g:4},{e:"🐿️",x:83,y:46,g:4},
+  // 들판
+  {img:"sunflower",x:75,y:49,w:4.2,g:3},{e:"🌼",x:71,y:53,g:3},{e:"🌷",x:79,y:53,g:3},
+  {img:"bee",x:73,y:38,w:3.2,g:3},{img:"bee",x:84,y:42,w:2.6,g:3},{e:"🐞",x:83,y:55,g:3},{e:"🐛",x:87,y:54,g:3},
+  {svg:"frog",x:66,y:55,w:3.2,g:3},
+  {e:"🦎",x:91,y:54,g:4},{e:"🦔",x:95,y:53,g:4},
+  {img:"fox",x:94,y:47,w:6.5,g:4,flip:1},{img:"deer",x:85,y:48,w:8,g:5,flip:1},
+  {e:"🐌",x:77,y:56,g:5},{e:"🐁",x:98,y:55,g:5},{e:"🐜",x:89,y:64,g:5},{e:"🐇",x:80,y:49,g:5},
+  // 땅속
+  {svg:"mole",x:93,y:80,w:6.5,g:5}
 ];
 /* 날아가는 새 그림 (날개 색, 몸 색, 배 색, 부리 색) */
 const flyBird=(wing,body,belly,beak)=>`<svg viewBox="0 0 80 50" aria-hidden="true">
@@ -490,13 +502,13 @@ const SVGS = {
 };
 /* 사람이 버린 쓰레기: a는 나타나는 단계 (점점 쌓여요) */
 const TRASH = [
-  {e:"🧴",x:37,y:61,a:0},{e:"🥤",x:64,y:97,a:0},{e:"🛍️",x:10,y:62,a:0},
-  {e:"🥫",x:17,y:97,a:1},{e:"🚬",x:78,y:96,a:1},
-  {e:"🛍️",x:44,y:66,a:2},{e:"🧃",x:54,y:75,a:2},{e:"👟",x:40,y:85,a:2},
-  {e:"🧴",x:52,y:80,a:3},{e:"🥤",x:10,y:84,a:3},{e:"🥡",x:90,y:96,a:3},{e:"🎈",x:28,y:32,a:3},{e:"🔋",x:59,y:89,a:3},
-  {e:"🛍️",x:72,y:88,a:4},{e:"🛞",x:64,y:88,a:4},{e:"🩴",x:36,y:79,a:4},{e:"📱",x:83,y:92,a:4},{e:"🍼",x:25,y:63,a:4},
-  {e:"🥤",x:45,y:96,a:5},{e:"🧴",x:5,y:97,a:5},{e:"🛍️",x:57,y:96,a:5},{e:"🍾",x:3,y:87,a:5},{e:"🧃",x:93,y:66,a:5},
-  {e:"🪣",x:67,y:62,a:5},{e:"🧤",x:30,y:90,a:5},{e:"🪥",x:50,y:88,a:5},{e:"🎣",x:16,y:70,a:5}
+  {img:"t_bottle",w:5,x:37,y:61,a:0},{img:"t_cup",w:4.6,x:66,y:93,a:0},{img:"t_bag",w:6,x:10,y:62,a:0},
+  {img:"t_can",w:4,x:17,y:93,a:1},{img:"t_wrap",w:4,x:80,y:88,a:1},
+  {img:"t_bag",w:6,x:44,y:66,a:2},{img:"t_wrap",w:4.6,x:54,y:75,a:2},{img:"t_box",w:5,x:40,y:85,a:2},
+  {img:"t_bottle",w:5,x:52,y:80,a:3},{img:"t_cup",w:4.6,x:10,y:84,a:3},{img:"t_box",w:5.6,x:86,y:92,a:3},{img:"t_bag",w:5,x:28,y:32,a:3},{img:"t_can",w:3.4,x:59,y:87,a:3},
+  {img:"t_bag",w:6,x:78,y:93,a:4},{img:"t_tire",w:7,x:69,y:87,a:4},{img:"t_wrap",w:4,x:36,y:79,a:4},{img:"t_glass",w:4.6,x:88,y:77,a:4},{img:"t_bottle",w:4.4,x:25,y:63,a:4},
+  {img:"t_cup",w:4.6,x:45,y:93,a:5},{img:"t_bottle",w:5,x:5,y:93,a:5},{img:"t_bag",w:6,x:57,y:93,a:5},{img:"t_glass",w:5.6,x:3,y:87,a:5},{img:"t_wrap",w:4.6,x:96,y:66,a:5},
+  {img:"t_cup",w:4.4,x:58,y:62,a:5},{img:"t_bag",w:5,x:30,y:90,a:5},{img:"t_bottle",w:4,x:50,y:88,a:5},{img:"t_net",w:8,x:16,y:70,a:5}
 ];
 const PAL = {
   sky:["#8fd3ff","#a7d6f0","#c9d6c9","#efc58e","#f39a62","#d9583a"],
@@ -509,7 +521,8 @@ const scene=$("scene"), spriteEls=[], trashEls=[];
 SPRITES.forEach(s=>{
   const d=document.createElement("div");
   d.className="sp"+(s.big?" big":"")+(s.tree?" tree":"")+(s.fruit?" fruit":"")+(s.svg?" art":"")+(s.cls?" "+s.cls:"");
-  if(s.svg){ d.innerHTML=SVGS[s.svg]; d.style.width=s.w+"%"; } else d.textContent=s.e;
+  if(s.img){ d.classList.add("art"); d.innerHTML=`<img src="img/${s.img}.webp" alt="">`; d.style.width=s.w+"%"; if(s.flip) d.classList.add("flip"); }
+  else if(s.svg){ d.innerHTML=SVGS[s.svg]; d.style.width=s.w+"%"; } else d.textContent=s.e;
   d.style.left=s.x+"%"; d.style.top=s.y+"%";
   if(s.fly){
     const f=s.fly; d.classList.add("flying"); if(f.dir<0) d.classList.add("to-left");
@@ -522,19 +535,17 @@ SPRITES.forEach(s=>{
   }
   scene.appendChild(d); spriteEls.push(d);
 });
-TRASH.forEach((p,i)=>{const d=document.createElement("div");d.className="sp trash";d.textContent=p.e;d.style.left=p.x+"%";d.style.top=p.y+"%";d.style.animationDelay=(i*0.37)+"s";scene.appendChild(d);trashEls.push(d);});
+TRASH.forEach((p,i)=>{const d=document.createElement("div");d.className="sp trash";d.innerHTML=`<img src="img/${p.img}.webp" alt="">`;d.style.width=p.w+"%";d.style.left=p.x+"%";d.style.top=p.y+"%";d.style.animationDelay=(i*0.37)+"s";scene.appendChild(d);trashEls.push(d);});
 const ticks=$("ticks");
 STAGES.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.t;b.addEventListener("click",()=>setStage(i));ticks.appendChild(b);});
 
 function setStage(i){
   i=Math.max(0,Math.min(5,i));
   $("temp").value=i;
-  scene.style.background=`linear-gradient(180deg,${PAL.sky[i]},${PAL.sky2[i]} 60%)`;
-  $("sea").style.background=`linear-gradient(180deg,${PAL.sea[i]},color-mix(in srgb,${PAL.sea[i]} 70%,#000))`;
-  $("land").style.background=PAL.land[i];
-  const sun=$("sun"); sun.style.background=PAL.sun[i]; sun.style.boxShadow=`0 0 ${20+i*14}px ${6+i*6}px ${PAL.sun[i]}aa`; sun.style.transform=`scale(${1+i*0.12})`;
-  const ice=$("ice"); ice.style.opacity=i>=2?0:(i===1?.75:1); ice.style.transform=i>=1?`scaleX(${i>=2?.2:.7})`:"none";
-  const ice2=$("ice2"); ice2.style.opacity=i>=3?0:(i===2?.75:1); ice2.style.transform=i>=2?`scaleX(${i>=3?.2:.75})`:"none";
+  $("tint").style.opacity=[0,.08,.18,.3,.45,.6][i];
+  const sun=$("sun"); sun.style.background=i?PAL.sun[i]:"transparent"; sun.style.boxShadow=i?`0 0 ${20+i*14}px ${6+i*6}px ${PAL.sun[i]}aa`:"none"; sun.style.transform=`scale(${1+i*0.12})`;
+  const ice=$("ice"); ice.style.opacity=i>=2?0:(i===1?.85:1); ice.style.transform=i>=1?`scale(${i>=2?.2:.82})`:"none";
+  const ice2=$("ice2"); ice2.style.opacity=i>=3?0:(i===2?.8:1); ice2.style.transform=i>=2?`scale(${i>=3?.2:.82})`:"none";
   let alive=0;
   SPRITES.forEach((s,k)=>{const g=i>=s.g; spriteEls[k].classList.toggle("gone",g); if(!g) alive++;});
   let tc=0; TRASH.forEach((p,k)=>{const on=i>=p.a; trashEls[k].classList.toggle("hidden",!on); if(on)tc++;});
