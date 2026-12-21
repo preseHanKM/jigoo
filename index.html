@@ -129,12 +129,24 @@ nav .fs{flex:0 0 auto;padding:10px 14px}
 .keyhint{font-size:13px;color:var(--muted);text-align:center;margin:0}
 
 /* ---------- 랭킹 ---------- */
+.rank-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rank-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:6px 12px;cursor:pointer;font-family:var(--display);font-size:15px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn.sm{padding:7px 12px;font-size:15px;border-radius:10px}
+.rank-badge{background:var(--ok-bg);color:var(--ok);border:1px solid currentColor;border-radius:12px;padding:10px 14px;text-align:center;font-family:var(--display);font-size:20px}
+.end-rank{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface-2);display:flex;flex-direction:column;gap:8px}
+.end-rank-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.end-rank-head h3{font-size:19px}
+.end-rank .tbl-wrap{max-height:260px;overflow:auto}
+.end-rank td,.end-rank th{padding:7px 6px;font-size:14px}
 .tbl-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 th{font-size:13px;color:var(--muted);font-weight:500}
 td.num,th.num{text-align:right}
-tr.me td{background:var(--surface-2);font-weight:700}
+tr.me td{background:var(--ok-bg);font-weight:700}
 .medal{font-family:var(--display);font-size:20px}
 .rank-1{color:var(--gold)}
 .empty{text-align:center;padding:30px 10px;color:var(--muted)}
@@ -270,17 +282,39 @@ tr.me td{background:var(--surface-2);font-weight:700}
       <div class="score-big"><span id="endCorrect">0</span><small> / 10 정답</small></div>
       <div class="result-msg" id="endMsg"></div>
       <p class="breakdown" id="endBreak"></p>
+      <div class="rank-badge" id="endRankBadge" hidden></div>
       <p class="note" id="saveNote"></p>
+      <div class="end-rank" id="endRankBox" hidden>
+        <div class="end-rank-head">
+          <h3>🏆 지금 랭킹 (상위 10명)</h3>
+          <span class="muted" id="endRankMeta" style="font-size:13px"></span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>순위</th><th>이름</th><th class="num">정답</th><th class="num">풀이 시간</th></tr></thead>
+            <tbody id="endRankBody"></tbody>
+          </table>
+        </div>
+      </div>
       <div class="row" style="justify-content:center">
         <button class="btn hot" id="retryBtn">다시 도전하기</button>
-        <button class="btn ghost" id="toRankBtn">랭킹 보기</button>
+        <button class="btn ghost" id="toRankBtn">전체 랭킹 보기</button>
       </div>
     </div>
   </section>
 
   <!-- 랭킹 -->
   <section class="card" id="view-rank" hidden>
-    <h2 style="font-size:26px">우리들의 랭킹</h2>
+    <div class="rank-head">
+      <h2 style="font-size:26px">우리들의 랭킹</h2>
+      <div class="rank-tools">
+        <div class="seg" role="group" aria-label="랭킹 기간">
+          <button type="button" id="periodAll" aria-pressed="true">전체</button>
+          <button type="button" id="periodToday" aria-pressed="false">오늘</button>
+        </div>
+        <button type="button" class="btn ghost sm" id="refreshRankBtn">↻ 새로고침</button>
+      </div>
+    </div>
     <p class="muted" style="margin:0">정답을 많이 맞힌 순서로, 정답 수가 같으면 문제를 더 빨리 푼 순서로 순위를 정해요. 학생마다 가장 좋은 기록만 표시돼요.</p>
     <div class="tbl-wrap">
       <table>
@@ -307,6 +341,7 @@ function show(view){
     $("tab-"+v).setAttribute("aria-selected", v===view ? "true":"false");
   });
   if(location.hash !== "#"+view) history.replaceState(null,"","#"+view);
+  if(view==="rank" && typeof loadRank==="function") loadRank(false);
 }
 document.querySelectorAll('nav [role="tab"]').forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
 /* 전체 화면 (TV·프로젝터용) */
@@ -607,9 +642,13 @@ const fmt=s=>s.toFixed(1)+"초";
 const me0=store.get("earth-ox-me")||{};
 $("nick").value=me0.nick||"";
 
+const NAME_OK=/^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9 _.-]{1,10}$/;
 $("startBtn").addEventListener("click",()=>{
-  const nick=$("nick").value.trim();
+  const nick=$("nick").value.replace(/\s+/g," ").trim();
   if(!nick){ $("startNote").textContent="이름이나 별명을 적어 주세요."; $("startNote").classList.add("warn"); $("nick").focus(); return; }
+  if(!NAME_OK.test(nick)||/^[-=+@]/.test(nick)){ $("startNote").textContent="한글, 영어, 숫자로 10글자까지 적어 주세요."; $("startNote").classList.add("warn"); $("nick").focus(); return; }
+  $("nick").value=nick;
+  $("startNote").textContent="다음에도 똑같은 이름을 적어야 내 기록이 이어져요. 이름이 같은 친구가 있다면 별명을 써 주세요.";
   $("startNote").classList.remove("warn");
   store.set("earth-ox-me",{nick});
   startRound();
@@ -664,83 +703,174 @@ document.addEventListener("keydown",e=>{
 $("retryBtn").addEventListener("click",startRound);
 $("toRankBtn").addEventListener("click",()=>show("rank"));
 
-/* ===================== 저장 & 랭킹 (공유 데이터베이스) ===================== */
-let db=null, dbReady=false, rows=[];
-const toKey=s=>Array.from(new TextEncoder().encode(s)).map(b=>b.toString(16).padStart(2,"0")).join("");
-const myKey=()=>{const m=store.get("earth-ox-me"); return m&&m.nick? toKey(m.nick):null;};
+/* ===================== 저장 & 랭킹 (구글 시트 Apps Script) =====================
+   RANK_URL: 새 구글 시트에서 배포한 Apps Script "웹 앱 URL"(https://script.google.com/macros/s/…/exec)을 넣으세요. */
+const RANK_URL = "https://script.google.com/macros/s/AKfycbwOCFkfe6WHmUIi-JIcDbXJUDbY6AveHJRbD0IUT9fhtmaVDQI0FK8-BQWh2rf6mGRY/exec";
+
+let rankPeriod = "all";
+const rankCache = { all: null, today: null };
+const myNick = () => { const m = store.get("earth-ox-me"); return m && m.nick ? m.nick : ""; };
 
 /* 더 좋은 기록: 정답이 더 많거나, 정답 수가 같으면 시간이 더 짧은 것 */
-const better=(a,b)=> !b || a.correct>b.correct || (a.correct===b.correct && a.time<b.time);
-const valid=r=> r && typeof r.correct==="number" && typeof r.time==="number";
-const recText=r=>`${r.correct}개 정답 · ${fmt(r.time)}`;
+const better = (a, b) => !b || a.correct > b.correct || (a.correct === b.correct && a.time < b.time);
+const valid = r => r && typeof r.correct === "number" && typeof r.time === "number";
+const recText = r => `${r.correct}개 정답 · ${fmt(r.time)}`;
 
-async function finish(){
-  $("quizPlay").hidden=true; $("quizEnd").hidden=false;
-  const cur={correct, time:Math.round(elapsed*10)/10};
-  $("endCorrect").textContent=correct;
-  $("endBreak").textContent=`풀이 시간 ${fmt(cur.time)}`;
-  const nick=(store.get("earth-ox-me")||{}).nick||$("nick").value.trim();
-  const bests=store.get("earth-ox-best2")||{};
-  const msg=$("endMsg"), note=$("saveNote");
-  msg.textContent=""; note.className="note"; note.textContent="기록을 저장하는 중이에요…";
-  let prevBest=valid(bests[nick])?bests[nick]:null, saved=false;
-  if(db){
-    try{
-      const ref=db.collection("records").doc(toKey(nick));
-      const snap=await ref.get();
-      const prev=snap.exists?snap.data():null;
-      const dbPrev=valid(prev)?{correct:prev.correct,time:prev.time}:null;
-      if(dbPrev && better(dbPrev,prevBest)) prevBest=dbPrev;
-      await ref.set(better(cur,dbPrev)
-        ? {name:nick,correct:cur.correct,time:cur.time,bestAt:Date.now(),updatedAt:Date.now()}
-        : {name:nick,correct:dbPrev.correct,time:dbPrev.time,bestAt:prev.bestAt||Date.now(),updatedAt:Date.now()});
-      saved=true;
-    }catch(e){ saved=false; }
+function renderTableRows(tbody, list, me, limit){
+  tbody.innerHTML = "";
+  if(!list || !list.length){
+    tbody.innerHTML = `<tr><td colspan="4" class="empty">${rankPeriod==="today" && tbody.id==="rankBody" ? "오늘 아직 기록이 없어요." : "아직 기록이 없어요."} OX 퀴즈에 도전해서 첫 번째로 이름을 올려 보세요!</td></tr>`;
+    return;
   }
-  bests[nick]= better(cur,prevBest) ? cur : prevBest; store.set("earth-ox-best2",bests);
-  if(!prevBest){ const s=document.createElement("span"); s.className="newbest"; s.textContent="첫 기록이 생겼어요! 🎉"; msg.append(s); }
-  else if(better(cur,prevBest)){ const s=document.createElement("span"); s.className="newbest"; s.textContent=`최고 기록 갱신! 🎉 (이전: ${recText(prevBest)})`; msg.append(s); }
-  else { msg.textContent=`내 최고 기록은 ${recText(prevBest)}이에요. 다시 도전해 볼까요?`; }
-  if(saved){ note.textContent="랭킹에 저장했어요."; }
-  else { note.classList.add("warn"); note.textContent="랭킹에 저장하지 못했어요. claude.ai에 로그인했는지, 선생님이 이 페이지의 참여 권한을 주셨는지 확인해 주세요. 기록은 이 기기에만 남아요."; }
+  const sorted = list.slice().sort((a,b) => b.correct - a.correct || a.time - b.time || (a.bestAt||0) - (b.bestAt||0));
+  let rank = 0, prev = null;
+  const ranked = sorted.map((r, i) => {
+    if(!prev || r.correct !== prev.correct || r.time !== prev.time) rank = i + 1;
+    prev = r;
+    return { ...r, rank };
+  });
+
+  let shown = limit ? ranked.slice(0, limit) : ranked;
+  if(limit && me){
+    const myRow = ranked.find(r => r.name === me);
+    if(myRow && !shown.some(r => r.name === me)){
+      shown = shown.concat([null, myRow]);
+    }
+  }
+
+  shown.forEach(r => {
+    const tr = document.createElement("tr");
+    if(!r){
+      tr.innerHTML = '<td colspan="4" class="empty" style="padding:6px">⋮</td>';
+      tbody.appendChild(tr);
+      return;
+    }
+    const isMe = !!me && r.name === me;
+    if(isMe) tr.className = "me";
+    const medal = r.rank === 1 ? "🥇" : r.rank === 2 ? "🥈" : r.rank === 3 ? "🥉" : "";
+    const cells = [ (medal ? medal + " " : "") + r.rank, r.name + (isMe ? " (나)" : ""), `${r.correct} / ${ROUND}`, fmt(r.time) ];
+    cells.forEach((c, k) => {
+      const td = document.createElement("td");
+      td.textContent = c;
+      if(k === 0) td.className = "medal" + (r.rank === 1 ? " rank-1" : "");
+      if(k >= 2) td.classList.add("num");
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
 }
 
 function renderRank(){
-  const mk=myKey(), body=$("rankBody");
-  const list=rows.slice().sort((a,b)=>b.correct-a.correct||a.time-b.time||a.bestAt-b.bestAt);
-  body.innerHTML="";
-  if(!list.length){ body.innerHTML='<tr><td colspan="4" class="empty">아직 기록이 없어요. OX 퀴즈에 도전해서 첫 번째로 이름을 올려 보세요!</td></tr>'; return; }
-  let rank=0, prev=null;
-  list.forEach((r,i)=>{
-    if(!prev||r.correct!==prev.correct||r.time!==prev.time) rank=i+1; prev=r;
-    const tr=document.createElement("tr"); if(r.key===mk) tr.className="me";
-    const medal=rank===1?"🥇":rank===2?"🥈":rank===3?"🥉":"";
-    const cells=[ (medal?medal+" ":"")+rank, r.name+(r.key===mk?" (나)":""), `${r.correct} / ${ROUND}`, fmt(r.time) ];
-    cells.forEach((c,k)=>{const td=document.createElement("td");td.textContent=c;if(k===0)td.className="medal"+(rank===1?" rank-1":"");if(k>=2)td.classList.add("num");tr.appendChild(td);});
-    body.appendChild(tr);
-  });
-}
-
-(async()=>{
-  const timer=setTimeout(()=>{ if(!dbReady) $("rankNote").textContent="랭킹을 아직 불러오지 못했어요. 인터넷 연결을 확인해 주세요."; },10000);
-  try{ db = window.claude ? await window.claude.use("db") : null; }catch(e){ db=null; }
-  if(!db){
-    clearTimeout(timer);
-    $("rankBody").innerHTML='<tr><td colspan="4" class="empty">이 화면에서는 공유 랭킹을 볼 수 없어요. claude.ai에 로그인한 뒤 다시 열어 주세요.</td></tr>';
+  const entry = rankCache[rankPeriod];
+  if(!RANK_URL){
+    $("rankBody").innerHTML = '<tr><td colspan="4" class="empty">🛠️ 아직 구글 시트가 연결되지 않았어요. 선생님이 Apps Script 웹 앱 주소를 연결하면 친구들의 랭킹이 보여요.</td></tr>';
+    $("rankNote").textContent = "";
     return;
   }
-  db.collection("records").orderBy("correct","desc").limit(500).onSnapshot(snap=>{
-    rows=snap.docs.map(d=>{const x=d.data()||{};return {key:d.id,name:String(x.name||"?"),correct:+x.correct||0,time:typeof x.time==="number"?x.time:9999,bestAt:+x.bestAt||0};});
-    if(!snap.metadata.fromCache){ dbReady=true; clearTimeout(timer); $("rankNote").textContent=`지금까지 ${rows.length}명이 도전했어요.`; }
+  if(!entry) return;
+  renderTableRows($("rankBody"), entry.rows, myNick(), 0);
+  const label = rankPeriod === "today" ? "오늘" : "지금까지";
+  $("rankNote").textContent = `${label} ${entry.total}명이 도전했어요.`;
+}
+
+async function loadRank(force){
+  if(!RANK_URL){ renderRank(); return; }
+  const cached = rankCache[rankPeriod];
+  if(!force && cached && Date.now() - cached.fetchedAt < 15000){
     renderRank();
-  },err=>{
-    clearTimeout(timer);
-    $("rankNote").textContent="랭킹을 불러오지 못했어요. 페이지를 다시 열어 주세요.";
-  });
-})();
+    return;
+  }
+  const btn = $("refreshRankBtn");
+  if(btn) btn.disabled = true;
+  if(!cached){
+    $("rankBody").innerHTML = '<tr><td colspan="4" class="empty">랭킹을 불러오는 중이에요…</td></tr>';
+    $("rankNote").textContent = "";
+  }
+  try{
+    const res = await fetch(`${RANK_URL}?period=${encodeURIComponent(rankPeriod)}`);
+    const j = await res.json();
+    if(!j || !j.ok) throw new Error(j && j.err ? j.err : "load_failed");
+    rankCache[rankPeriod] = { rows: j.rows || [], total: Number(j.total || (j.rows ? j.rows.length : 0)), fetchedAt: Date.now() };
+    renderRank();
+  }catch(e){
+    if(!cached) $("rankBody").innerHTML = '<tr><td colspan="4" class="empty">랭킹을 불러오지 못했어요. 인터넷 연결을 확인하고 ↻ 새로고침을 눌러 주세요.</td></tr>';
+    $("rankNote").textContent = "랭킹을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.";
+  }finally{
+    if(btn) btn.disabled = false;
+  }
+}
+
+function setPeriod(p){
+  rankPeriod = p;
+  $("periodAll").setAttribute("aria-pressed", p === "all" ? "true" : "false");
+  $("periodToday").setAttribute("aria-pressed", p === "today" ? "true" : "false");
+  loadRank(false);
+}
+$("periodAll").addEventListener("click", () => setPeriod("all"));
+$("periodToday").addEventListener("click", () => setPeriod("today"));
+$("refreshRankBtn").addEventListener("click", () => loadRank(true));
+
+async function finish(){
+  $("quizPlay").hidden = true; $("quizEnd").hidden = false;
+  const cur = { correct, time: Math.max(0.1, Math.round(elapsed * 10) / 10) };
+  $("endCorrect").textContent = correct;
+  $("endBreak").textContent = `풀이 시간 ${fmt(cur.time)}`;
+  const nick = myNick() || $("nick").value.replace(/\s+/g," ").trim();
+  const bests = store.get("earth-ox-best2") || {};
+  const msg = $("endMsg"), note = $("saveNote"), badge = $("endRankBadge"), endBox = $("endRankBox");
+  msg.textContent = ""; badge.hidden = true; endBox.hidden = true;
+  note.className = "note";
+
+  let prevBest = valid(bests[nick]) ? bests[nick] : null;
+  const newBest = better(cur, prevBest) ? cur : prevBest;
+  bests[nick] = newBest;
+  store.set("earth-ox-best2", bests);
+
+  if(!prevBest){ const s = document.createElement("span"); s.className = "newbest"; s.textContent = "첫 기록이 생겼어요! 🎉"; msg.append(s); }
+  else if(better(cur, prevBest)){ const s = document.createElement("span"); s.className = "newbest"; s.textContent = `최고 기록 갱신! 🎉 (이전: ${recText(prevBest)})`; msg.append(s); }
+  else { msg.textContent = `내 최고 기록은 ${recText(prevBest)}이에요. 다시 도전해 볼까요?`; }
+
+  if(!RANK_URL){
+    note.textContent = "🛠️ 아직 구글 시트가 연결되지 않아 이 기기에만 기록을 저장했어요.";
+    return;
+  }
+
+  note.textContent = "구글 시트 랭킹에 기록을 올리는 중이에요…";
+  try{
+    const res = await fetch(RANK_URL, {
+      method: "POST",
+      body: JSON.stringify({ name: nick, correct: cur.correct, time: cur.time })
+    });
+    const j = await res.json();
+    if(!j || !j.ok) throw new Error(j && j.err ? j.err : "save_failed");
+
+    if(j.best && valid(j.best)){
+      bests[nick] = { correct: j.best.correct, time: j.best.time };
+      store.set("earth-ox-best2", bests);
+    }
+
+    const now = Date.now();
+    if(Array.isArray(j.rowsAll)) rankCache.all = { rows: j.rowsAll, total: Number(j.totalAll || j.rowsAll.length), fetchedAt: now };
+    if(Array.isArray(j.rowsToday)) rankCache.today = { rows: j.rowsToday, total: Number(j.totalToday || j.rowsToday.length), fetchedAt: now };
+
+    badge.hidden = false;
+    badge.textContent = `🏆 전체 ${j.rankAll}등 / ${j.totalAll}명 · 오늘 ${j.rankToday}등`;
+    note.textContent = "구글 시트 랭킹에 저장했어요! (내 가장 좋은 기록으로 순위가 정해져요)";
+
+    if(Array.isArray(j.rowsAll) && j.rowsAll.length){
+      endBox.hidden = false;
+      $("endRankMeta").textContent = `총 ${j.totalAll}명 참여`;
+      renderTableRows($("endRankBody"), j.rowsAll, nick, 10);
+    }
+    renderRank();
+  }catch(e){
+    note.classList.add("warn");
+    note.textContent = "구글 시트 랭킹에 저장하지 못했어요. 인터넷 연결을 확인한 뒤 다시 도전해 주세요. (이 기기에는 저장됐어요)";
+  }
+}
 
 /* 시작 화면 */
-const h0=location.hash.slice(1); show(["filter","quiz","rank"].includes(h0)?h0:"filter");
+const h0 = location.hash.slice(1); show(["filter","quiz","rank"].includes(h0) ? h0 : "filter");
 </script>
 
 </body></html>
