@@ -1,876 +1,2089 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>지구 지킴이</title>
-<meta property="og:title" content="지구 지킴이">
-<meta property="og:description" content="무엇이 사라지고, 무엇이 남을까?">
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>지구 지킴이 놀이터</title>
+<meta property="og:title" content="지구 지킴이 놀이터">
+<meta property="og:description" content="기후·바다·생태·자원순환을 실험하고 게임으로 배우는 초등 환경 놀이터">
 <meta property="og:image" content="https://presehankm.github.io/jigoo/img/thumb.jpg">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
-/* Layout: one column classroom app — a thermometer-coloured header band, three tabs, each tab one focused card. */
 :root{
-  --bg:#eef4f7; --surface:#ffffff; --surface-2:#f6fafc; --ink:#13232e; --muted:#566a77; --line:#d3e0e7;
-  --cool:#1a78b8; --hot:#df4f2a; --ok:#23915a; --ok-bg:#e3f5ea; --bad:#cc3434; --bad-bg:#fbe7e7;
-  --gold:#c08a12; --focus:#f2a12a;
+  --bg:#f2f8f5; --surface:#ffffff; --surface-2:#f4faf7; --ink:#172b28; --muted:#546c68; --line:#d4e5df;
+  --cool:#1e88c8; --hot:#ea5a2b; --ok:#23915a; --ok-bg:#e3f6ec; --bad:#d43838; --bad-bg:#fdeaea;
+  --gold:#c88a12; --gold-bg:#fff6dc; --purple:#7b5ce6; --focus:#f2a12a;
   --display:"Jua","Noto Sans KR","Malgun Gothic",sans-serif;
   --body:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1a21; --surface:#16242d; --surface-2:#1b2c37; --ink:#e6eff4; --muted:#9db0bc; --line:#2a3d49;
-  --cool:#5db3ec; --hot:#ff7a52; --ok:#5fd394; --ok-bg:#16362a; --bad:#ff7b7b; --bad-bg:#3a1d1f;
-  --gold:#f0c24b; --focus:#f2a12a; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f1a21; --surface:#16242d; --surface-2:#1b2c37; --ink:#e6eff4; --muted:#9db0bc; --line:#2a3d49;
-  --cool:#5db3ec; --hot:#ff7a52; --ok:#5fd394; --ok-bg:#16362a; --bad:#ff7b7b; --bad-bg:#3a1d1f;
-  --gold:#f0c24b; --focus:#f2a12a; color-scheme:dark}
-
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
-.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1.25}
-button,input,select{font:inherit;color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;min-height:100vh}
+img{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;margin:0;line-height:1.25}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 
-header{display:flex;flex-direction:column;gap:6px}
-.thermo{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--cool),#7fc5a0 35%,#f0b43a 65%,var(--hot))}
-header h1{font-size:clamp(28px,6vw,40px)}
-header p{margin:0;color:var(--muted)}
+/* ===== 상단 고정 내비게이션 (냥코놀이터 스타일) ===== */
+.vnav{position:sticky;top:0;z-index:120;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.vnav-in{max-width:1120px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vlink{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;text-decoration:none;color:var(--ink);font-family:var(--display);font-size:16px;border:2px solid transparent;transition:.15s;cursor:pointer;background:transparent}
+.vlink:hover,.vlink.open{background:color-mix(in srgb,var(--tc,#23915a) 14%,#fff);border-color:color-mix(in srgb,var(--tc,#23915a) 45%,#fff)}
+.vlink b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--tc,#23915a);color:#fff;font-size:13px;font-weight:400}
+.vlink.brand{font-size:18px;padding-left:6px;color:#145c3e}
+.vnav-r{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:99px;border:2px solid var(--line);background:#fff;font-family:var(--display);font-size:15px;cursor:pointer;transition:.15s}
+.pill:hover{border-color:var(--ok);transform:translateY(-1px)}
+.pill.sprout{background:#eaf9ef;border-color:#98ddb4;color:#16653c;cursor:default}
+.pill.sprout:hover{transform:none}
+.vsub{border-top:1px dashed var(--line);background:#fbfffd}
+.vsub-in{max-width:1120px;margin:0 auto;padding:8px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.vsubBtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:2px solid color-mix(in srgb,var(--tc,#23915a) 30%,#fff);background:#fff;border-radius:99px;padding:6px 13px;font-family:var(--display);font-size:15px;cursor:pointer;transition:.15s}
+.vsubBtn:hover{background:color-mix(in srgb,var(--tc,#23915a) 14%,#fff);transform:translateY(-1px)}
+.vsubBtn.boss{background:var(--tc,#23915a);color:#fff;border-color:var(--tc,#23915a)}
 
-nav{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;flex-wrap:wrap}
-nav button{flex:1 1 100px;border:0;background:transparent;border-radius:10px;padding:10px 8px;cursor:pointer;font-family:var(--display);font-size:18px;color:var(--muted)}
-nav button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+/* ===== 히어로 & 내 지구 상태 ===== */
+.home-wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:22px}
+.vhero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.95fr);gap:20px;align-items:center;background:linear-gradient(135deg,#e4f7ee 0%,#e5f3ff 55%,#fff4e1 100%);border:3px solid #cbe8db;border-radius:28px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 26px rgba(24,95,70,.08)}
+.vhero h1{font-size:clamp(30px,5vw,46px);color:#124b35;margin-bottom:8px}
+.vhero p{margin:0 0 16px;font-size:16px;color:#33544b}
+.vhero-btns{display:flex;flex-wrap:wrap;gap:10px}
+.vhero-art{border-radius:20px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.12);aspect-ratio:16/10;background:#1a95c8}
+.vhero-art img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.vhero{grid-template-columns:1fr}.vhero-art{order:-1}}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px}
-.muted{color:var(--muted)}
-.btn{border:0;border-radius:12px;padding:12px 18px;cursor:pointer;font-family:var(--display);font-size:18px;background:var(--ink);color:var(--bg)}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.hot{background:var(--hot);color:#fff}
-.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:11px 18px;cursor:pointer;font-family:var(--display);font-size:17px;background:var(--ink);color:#fff;text-decoration:none;transition:.15s;box-shadow:0 3px 0 rgba(0,0,0,.16)}
+.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.04)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.primary{background:#1f9560}
+.btn.hot{background:var(--hot)}
+.btn.cool{background:var(--cool)}
+.btn.gold{background:#e59d16;color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.sm{padding:7px 12px;font-size:15px;border-radius:11px}
+
+.vme{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 20px;box-shadow:0 6px 18px rgba(20,70,50,.06)}
+.vme-badge{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#dff8ea,#d9f0ff);display:grid;place-items:center;font-size:36px;border:2px solid #bce4d0}
+.vme-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em;display:block;margin-bottom:2px}
+.lvBig{font-family:var(--display);font-size:22px;color:#145c3e}
+.xpbar{height:11px;border-radius:99px;background:#e6f2ec;overflow:hidden;margin:6px 0 4px;border:1px solid #cde5d8}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#26a66a,#2196f3);transition:width .4s}
+.xpTxt{font-size:13px;color:var(--muted)}
+.dexPeek{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dexMini{width:46px;height:46px;border-radius:13px;background:#f2faf6;border:2px solid #d4ebe0;display:grid;place-items:center;padding:4px;overflow:hidden}
+.dexMini img{width:100%;height:100%;object-fit:contain}
+.dexMini.lock{opacity:.45;font-size:18px}
+@media(max-width:760px){.vme{grid-template-columns:auto 1fr}.vme-dex{grid-column:1/-1}}
+
+/* ===== 구역(놀이터) 섹션 ===== */
+.vtown{background:var(--tb,#eef8f3);border:3px solid color-mix(in srgb,var(--tc) 34%,#fff);border-radius:28px;padding:clamp(16px,2.5vw,26px);display:flex;flex-direction:column;gap:16px}
+.vtown-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vno{width:44px;height:44px;border-radius:15px;background:var(--tc);color:#fff;font-family:var(--display);font-size:24px;display:grid;place-items:center;flex:0 0 auto;box-shadow:0 4px 10px color-mix(in srgb,var(--tc) 32%,transparent)}
+.vtown-head h2{font-size:clamp(24px,3.2vw,30px);color:var(--ink)}
+.vtown-head p{margin:3px 0 0;color:var(--muted);font-size:15px}
+.vtown-mascot{margin-left:auto;width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+@media(max-width:560px){.vtown-mascot{display:none}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.gcard{background:#fff;border:2.5px solid color-mix(in srgb,var(--tc) 25%,#fff);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left;transition:.16s;box-shadow:0 5px 14px rgba(0,0,0,.05)}
+.gcard:hover{transform:translateY(-3px);border-color:var(--tc);box-shadow:0 10px 22px color-mix(in srgb,var(--tc) 18%,transparent)}
+.gcard-top{display:flex;align-items:center;gap:10px}
+.gico{width:52px;height:52px;border-radius:15px;background:color-mix(in srgb,var(--tc) 14%,#fff);display:grid;place-items:center;font-size:28px;flex:0 0 auto;overflow:hidden;padding:5px}
+.gico img{width:100%;height:100%;object-fit:contain}
+.gtag{display:inline-block;font-size:12px;font-weight:700;color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,#fff);padding:2px 8px;border-radius:99px;margin-bottom:2px}
+.gcard h3{font-size:20px;color:var(--ink)}
+.gcard p{margin:0;font-size:14px;color:var(--muted);flex:1}
+.gcard-foot{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px dashed var(--line);font-size:13px}
+.stars{color:#e6a317;letter-spacing:1px;font-size:15px}
+.gcard-go{font-family:var(--display);font-size:15px;color:var(--tc)}
+
+/* ===== 구역 마무리 게임 & 실시간 랭킹판 ===== */
+.rankBoard{background:#fff;border:3px solid color-mix(in srgb,var(--tc) 42%,#fff);border-radius:24px;padding:clamp(14px,2.2vw,20px);box-shadow:0 8px 20px color-mix(in srgb,var(--tc) 12%,transparent)}
+.rbHead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rbThumb{width:86px;height:68px;border-radius:16px;background:color-mix(in srgb,var(--tc) 14%,#fff);display:grid;place-items:center;font-size:38px;overflow:hidden;padding:6px;flex:0 0 auto;border:2px solid color-mix(in srgb,var(--tc) 28%,#fff)}
+.rbThumb img{width:100%;height:100%;object-fit:contain}
+.rbTxt{flex:1 1 220px;min-width:0}
+.rbTag{display:inline-block;background:var(--tc);color:#fff;font-family:var(--display);font-size:13px;padding:2px 9px;border-radius:99px;margin-bottom:4px}
+.rbTxt h3{font-size:22px}
+.rbTxt p{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.rbRankBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+.rbRankTitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rbRankTitle b{font-family:var(--display);font-weight:400;font-size:19px}
+.rbRankTitle small{font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;padding:2px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:5px 11px;cursor:pointer;font-family:var(--display);font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--tc,var(--ink));color:#fff}
+.rbList{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 12px}
+.rbList li{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:#f8fbfa;border:1px solid #e6f0ec;font-size:14px}
+.rbList li.me{background:var(--ok-bg);border-color:#7fd0a5;font-weight:700}
+.rbList li.rbMsg{grid-column:1/-1;justify-content:center;color:var(--muted);background:transparent;border:0;padding:12px 6px}
+.rbList .rk{width:34px;font-family:var(--display);font-size:17px;text-align:center;flex:0 0 auto}
+.rbList .nk{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbList .sc{font-variant-numeric:tabular-nums;color:#27443d;font-size:13px;white-space:nowrap}
+
+/* ===== 우리 반 다짐 숲 ===== */
+.pledgeForm{background:#fff;border:2px solid #bce4d0;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.pledgeRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pledgeRow input{flex:1 1 220px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfffd}
+.iconPick{display:flex;gap:4px;flex-wrap:wrap}
+.iconPick button{width:38px;height:38px;border-radius:11px;border:2px solid var(--line);background:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.iconPick button.on{border-color:var(--ok);background:var(--ok-bg);transform:scale(1.06)}
+.quickChips{display:flex;gap:6px;flex-wrap:wrap}
+.quickChips button{border:1.5px solid #c9e6d8;background:#f3fbf7;color:#1e5d43;border-radius:99px;padding:4px 10px;font-size:13px;cursor:pointer}
+.quickChips button:hover{background:#dff5ea}
+.forestBoard{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:4px}
+.leafCard{background:#fff;border:2px solid #cde9db;border-radius:18px 18px 18px 4px;padding:12px 14px;box-shadow:0 4px 10px rgba(25,110,70,.06);display:flex;flex-direction:column;gap:5px}
+.leafCard.me{border-color:#26a66a;background:#f1fbf6}
+.leafHead{display:flex;align-items:center;gap:6px;font-family:var(--display);font-size:15px;color:#175a3e}
+.leafTxt{font-size:14px;color:var(--ink);word-break:keep-all}
+.leafDate{font-size:11px;color:var(--muted);margin-top:auto}
+
+/* ===== 활동 무대 (#stage) ===== */
+.stage-wrap{max-width:980px;margin:0 auto;padding:14px 16px 48px;display:flex;flex-direction:column;gap:14px}
+.stagebar{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:2px solid var(--line);border-radius:18px;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 6px 16px rgba(0,0,0,.05)}
+.stitle{display:flex;align-items:center;gap:8px;flex:1 1 200px;min-width:0}
+.stitle h2{font-size:22px}
+.skillchip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#e5f5ec;color:#176542;white-space:nowrap}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--display);font-size:17px}
+.hud span{background:var(--surface-2);border:1.5px solid var(--line);padding:4px 10px;border-radius:10px}
+.sbody{background:#fff;border:2px solid var(--line);border-radius:24px;padding:clamp(16px,2.5vw,24px);display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 22px rgba(20,60,50,.06)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stack{display:flex;flex-direction:column;gap:14px}
+.muted{color:var(--muted)}
+.note{font-size:14px;color:var(--muted);text-align:center;margin:0}
+.note.warn{color:var(--bad)}
 
-/* ---------- 온도 필터 ---------- */
-.scene{position:relative;width:100%;max-width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;transition:background 1s;user-select:none;container-type:inline-size}
-.scene .sea{position:absolute;left:0;bottom:0;width:55%;height:45%;transition:background 1s}
-.scene .land{position:absolute;right:0;bottom:0;width:49%;height:52%;border-top-left-radius:30% 30%;transition:background 1s}
-.scene .ice{position:absolute;left:3%;top:52%;width:25%;height:6%;background:#f4fbff;border-radius:40% 40% 10% 10%;transition:all 1.2s}
-.scene .ice2{left:35%;top:54%;width:16%;height:5%}
-.sp.art{font-size:0;line-height:0}
-.sp.art svg{width:100%;height:auto;display:block;overflow:visible}
-.sp.fruit{font-size:max(10px,2.4cqw)}
-.flap{transform-origin:40px 26px;animation:flap .5s ease-in-out infinite alternate}
-@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
-.sp.flying{animation:cross var(--dur) linear var(--delay) infinite,bobfly var(--bob) ease-in-out infinite}
-.sp.flying .flap{animation-duration:var(--flap)}
-.sp.flying.to-left svg{transform:scaleX(-1)}
-@keyframes cross{from{left:var(--from)}to{left:var(--to)}}
-@keyframes bobfly{0%,100%{margin-top:0}50%{margin-top:-2%}}
-.scene .soil{position:absolute;right:0;bottom:0;width:49%;height:9%;background:linear-gradient(180deg,#7a5536,#5a3b24);border-top:2px dashed rgba(0,0,0,.18)}
-@media (prefers-reduced-motion:reduce){.flap,.sp.flying{animation:none}.sp.flying{left:50%}}
-.scene .sun{position:absolute;right:6%;top:6%;width:13%;aspect-ratio:1;border-radius:50%;transition:all 1s}
+/* 완료 오버레이 카드 */
+.doneCard{background:linear-gradient(180deg,#f2fcf6,#fff);border:3px solid #8bd8b1;border-radius:22px;padding:20px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.doneStars{font-size:42px;color:#ebb01c;line-height:1}
+.doneCard h3{font-size:26px;color:#145c3e}
+.doneSprout{background:#fff6dc;border:2px solid #f0cf73;color:#996608;font-family:var(--display);font-size:18px;padding:6px 14px;border-radius:99px}
+.rankBadge{background:var(--ok-bg);color:var(--ok);border:2px solid #88d5ae;border-radius:14px;padding:9px 16px;font-family:var(--display);font-size:19px}
+.miniTbl{width:100%;max-width:560px;border-collapse:collapse;font-size:14px;text-align:left;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.miniTbl th,.miniTbl td{padding:7px 10px;border-bottom:1px solid var(--line)}
+.miniTbl th{background:var(--surface-2);color:var(--muted);font-size:12px}
+.miniTbl tr.me td{background:var(--ok-bg);font-weight:700}
+.miniTbl .num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ===== 모달 ===== */
+.modal{position:fixed;inset:0;z-index:300;background:rgba(16,42,36,.52);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;overflow:auto}
+.modalCard{background:#fff;border-radius:26px;padding:22px;width:min(100%,560px);max-height:90vh;overflow:auto;box-shadow:0 16px 40px rgba(0,0,0,.24);display:flex;flex-direction:column;gap:14px;text-align:center;animation:popin .25s ease}
+.modalCard.wide{width:min(100%,760px)}
+@keyframes popin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.modalCard input{border:2px solid var(--line);border-radius:12px;padding:11px 14px;width:100%;text-align:center;font-size:18px}
+.dexGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;text-align:center}
+.dexCard{border:2px solid var(--line);border-radius:16px;padding:10px 8px;background:#fbfffd;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;transition:.15s}
+.dexCard:hover{border-color:var(--ok);transform:translateY(-2px)}
+.dexCard.lock{opacity:.5;background:#f3f5f4;cursor:default}
+.dexCard.lock:hover{transform:none;border-color:var(--line)}
+.dexCard img{width:64px;height:64px;object-fit:contain}
+.dexCard b{font-family:var(--display);font-weight:400;font-size:16px}
+.dexCard small{font-size:11px;color:var(--muted)}
+.rarity{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px}
+.r1{background:#e7f5ee;color:#1d784d} .r2{background:#e4f1ff;color:#196cb3} .r3{background:#fff2cf;color:#a86b00}
+
+/* ===== 기존 온도 필터 스타일 ===== */
+.scene{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;user-select:none;container-type:inline-size;background:#1a95c8 url(img/bg.webp) center/cover}
+.scene .tint{position:absolute;inset:0;background:linear-gradient(180deg,#ff5a1f,#c4461c 55%,#5a3a20);opacity:0;mix-blend-mode:multiply;transition:opacity 1s;pointer-events:none}
+.scene .ice{position:absolute;left:0;top:32.7%;width:23.9%;height:auto;transform-origin:0 40%;transition:all 1.2s}
+.scene .ice2{left:30%;top:54%;width:22%;transform-origin:50% 100%}
+.scene .sun{position:absolute;left:83.9%;top:5%;width:8.8%;aspect-ratio:1;border-radius:50%;transition:all 1s}
 .sp{position:absolute;transform:translate(-50%,-50%);font-size:max(13px,3.5cqw);line-height:1;transition:opacity 1s,transform 1s,filter 1s}
-.sp.big{font-size:max(17px,4.6cqw)}
+.sp.art{font-size:0;line-height:0}
+.sp.art img,.sp.art svg,.sp.trash img{width:100%;height:auto;display:block}
+.sp.fruit{font-size:max(10px,2.4cqw)}
+.sp.flip img,.sp.flying.to-left img,.sp.flying.to-left svg{transform:scaleX(-1)}
 .sp.gone{opacity:0;transform:translate(-50%,-10%) scale(.4);filter:grayscale(1)}
 .sp.trash{animation:bob 3.2s ease-in-out infinite}
 .sp.trash.hidden{opacity:0}
 .scene.final .sp.trash{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px rgba(255,220,120,.9))}
+.flap{transform-origin:40px 26px;animation:flap .5s ease-in-out infinite alternate}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+.sp.flying{animation:cross var(--dur) linear var(--delay) infinite,bobfly var(--bob) ease-in-out infinite}
+.sp.flying .flap{animation-duration:var(--flap)}
+.sp.flying img{animation:wing var(--flap) ease-in-out infinite alternate}
+@keyframes cross{from{left:var(--from)}to{left:var(--to)}}
+@keyframes bobfly{0%,100%{margin-top:0}50%{margin-top:-2%}}
+@keyframes wing{from{translate:0 -6%}to{translate:0 6%}}
 @keyframes bob{0%,100%{margin-top:0}50%{margin-top:-6px}}
-@media (prefers-reduced-motion:reduce){.sp.trash{animation:none}.scene *{transition:none!important}}
-.badge-temp{position:absolute;left:3%;top:5%;background:rgba(0,0,0,.55);color:#fff;font-family:var(--display);font-size:max(18px,4.2cqw);padding:.15em .55em;border-radius:12px;font-variant-numeric:tabular-nums}
-.stack{display:flex;flex-direction:column;gap:14px}
-.stack .field{flex:none}
-.qmain,.qside{display:flex;flex-direction:column;gap:14px;min-width:0}
-nav .fs{flex:0 0 auto;padding:10px 14px}
-
+.badge-temp{position:absolute;left:3%;top:5%;background:rgba(0,0,0,.58);color:#fff;font-family:var(--display);font-size:max(18px,4cqw);padding:.15em .55em;border-radius:12px}
 .slider{display:flex;flex-direction:column;gap:6px}
-.slider input{width:100%;accent-color:var(--hot);height:28px}
-.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.ticks button{border:0;background:none;cursor:pointer;color:inherit;padding:2px}
-.stage h2{font-size:24px}
-.stage p{margin:6px 0 0}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip{font-size:14px;border-radius:99px;padding:3px 10px;background:var(--surface-2);border:1px solid var(--line)}
+.slider input[type="range"]{width:100%;accent-color:var(--hot);height:28px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.ticks button{border:0;background:none;cursor:pointer;color:inherit;padding:2px 4px;font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:13px;border-radius:99px;padding:3px 10px;background:var(--surface-2);border:1px solid var(--line)}
 .chip.lost{color:var(--bad);border-color:currentColor;background:transparent}
 .chip.trash{color:var(--gold);border-color:currentColor;background:transparent}
-.final-note{border-radius:14px;padding:16px;background:var(--surface-2);border:1px dashed var(--gold)}
-.final-note h3{font-size:22px;color:var(--gold)}
-.final-note p{margin:6px 0 0}
 
-/* ---------- 퀴즈 ---------- */
-.field{display:flex;flex-direction:column;gap:4px;flex:1 1 160px;min-width:0}
-.field label{font-size:14px;color:var(--muted)}
-.field input{border:1.5px solid var(--line);background:var(--surface-2);border-radius:10px;padding:10px 12px;width:100%}
+/* ===== OX 퀴즈 & 분리배출 ===== */
 .progress{height:10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
-.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--cool),var(--hot));transition:width .4s}
-.qhead{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
-.qhead .clock{font-family:var(--display);font-size:20px;color:var(--ink)}
-.qitem{font-size:64px;line-height:1;text-align:center}
-.qtext{font-family:var(--display);font-size:24px;text-align:center;text-wrap:balance}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--cool),var(--hot));transition:width .35s}
+.qitem{font-size:64px;line-height:1;text-align:center;min-height:76px;display:grid;place-items:center}
+.qitem img{height:76px;object-fit:contain}
+.qtext{font-family:var(--display);font-size:clamp(21px,3vw,28px);text-align:center}
 .ox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.oxbtn{border:3px solid var(--line);background:var(--surface-2);border-radius:18px;padding:10px;cursor:pointer;font-family:var(--display);font-size:clamp(56px,14vw,88px);line-height:1.1}
-.oxbtn.o{color:var(--cool)}
-.oxbtn.x{color:var(--bad)}
+.oxbtn{border:3px solid var(--line);background:var(--surface-2);border-radius:18px;padding:12px;cursor:pointer;font-family:var(--display);font-size:clamp(54px,11vw,82px);line-height:1.1}
+.oxbtn.o{color:var(--cool)} .oxbtn.x{color:var(--bad)}
 .oxbtn:hover:not(:disabled){border-color:currentColor}
 .oxbtn.right{border-color:var(--ok);background:var(--ok-bg)}
 .oxbtn.wrong{border-color:var(--bad);background:var(--bad-bg)}
-.oxbtn:disabled{cursor:default}
 .oxbtn:disabled:not(.right):not(.wrong){opacity:.4}
-.explain{border-radius:12px;padding:12px 14px;background:var(--surface-2);border-left:5px solid var(--ok)}
+.explain{border-radius:14px;padding:12px 14px;background:var(--surface-2);border-left:5px solid var(--ok)}
 .explain.bad{border-left-color:var(--bad)}
-.explain b{font-family:var(--display);font-weight:400;font-size:18px}
-.score-big{font-family:var(--display);font-size:64px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
-.score-big small{font-size:22px;color:var(--muted)}
-.result-msg{text-align:center;font-family:var(--display);font-size:22px}
-.breakdown{text-align:center;color:var(--muted);margin:0}
-.newbest{color:var(--hot)}
-.note{font-size:14px;color:var(--muted);text-align:center;margin:0}
-.note.warn{color:var(--bad)}
-.rules{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
-.keyhint{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.explain b{font-family:var(--display);font-weight:400;font-size:18px;display:block;margin-bottom:2px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.binBtn{border:2.5px solid var(--line);background:#fff;border-radius:16px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--display);font-size:16px;transition:.15s}
+.binBtn:hover:not(:disabled){border-color:var(--purple);transform:translateY(-2px);background:#f7f4ff}
+.binBtn i{font-style:normal;font-size:30px}
+.binBtn small{font-family:var(--body);font-size:11px;color:var(--muted)}
+.binBtn.right{border-color:var(--ok);background:var(--ok-bg)}
+.binBtn.wrong{border-color:var(--bad);background:var(--bad-bg)}
 
-/* ---------- 랭킹 ---------- */
-.rank-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.rank-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;border-radius:8px;padding:6px 12px;cursor:pointer;font-family:var(--display);font-size:15px;color:var(--muted)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.btn.sm{padding:7px 12px;font-size:15px;border-radius:10px}
-.rank-badge{background:var(--ok-bg);color:var(--ok);border:1px solid currentColor;border-radius:12px;padding:10px 14px;text-align:center;font-family:var(--display);font-size:20px}
-.end-rank{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface-2);display:flex;flex-direction:column;gap:8px}
-.end-rank-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.end-rank-head h3{font-size:19px}
-.end-rank .tbl-wrap{max-height:260px;overflow:auto}
-.end-rank td,.end-rank th{padding:7px 6px;font-size:14px}
-.tbl-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-size:13px;color:var(--muted);font-weight:500}
-td.num,th.num{text-align:right}
-tr.me td{background:var(--ok-bg);font-weight:700}
-.medal{font-family:var(--display);font-size:20px}
-.rank-1{color:var(--gold)}
-.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+/* ===== 실험실 & 시뮬레이터 공용 ===== */
+.tanks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:740px){.tanks{grid-template-columns:1fr}}
+.tankCard{border:2px solid var(--line);border-radius:18px;padding:14px;background:#f9fdfc;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.beaker{position:relative;width:100%;max-width:210px;height:185px;border:3px solid #7aa6bc;border-top:0;border-radius:0 0 18px 18px;background:#eef6fa;overflow:hidden}
+.beaker .water{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(47,164,227,.72),rgba(24,116,184,.88));transition:height 1.2s ease,background 1.2s ease}
+.beaker .mark{position:absolute;left:0;right:0;bottom:52%;border-top:2px dashed #e65100;pointer-events:none;z-index:4}
+.beaker .mark span{position:absolute;right:4px;top:-18px;font-size:11px;font-weight:700;color:#c2410c;background:rgba(255,255,255,.85);padding:0 4px;border-radius:4px}
+.beaker .landShelf{position:absolute;right:0;bottom:0;width:46%;height:60%;background:linear-gradient(180deg,#9b7b59,#73583c);border-top-left-radius:12px;z-index:2}
+.beaker .iceBlock{position:absolute;background:linear-gradient(135deg,#ffffff,#d2effc);border:2px solid #9bd4ee;border-radius:8px;transition:all 1.2s ease;z-index:3}
+.beaker .lvlTag{position:absolute;left:6px;top:6px;background:rgba(15,40,55,.72);color:#fff;font-family:var(--display);font-size:14px;padding:2px 8px;border-radius:8px;z-index:5}
+.beaker .drip{position:absolute;right:44%;bottom:54%;font-size:16px;opacity:0;transition:opacity .4s;z-index:4}
+.beaker.melting .drip{opacity:1;animation:drip .7s linear infinite}
+@keyframes drip{from{transform:translateY(0)}to{transform:translateY(26px);opacity:0}}
 
-/* ---------- 가로 화면 (16:9 TV·프로젝터·노트북): 스크롤 없이 한 화면에 ---------- */
-@media (min-width:900px) and (min-aspect-ratio:4/3) and (min-height:500px){
-  html,body{height:100%}
-  body{overflow:hidden;padding-block:14px}
-  .wrap{max-width:1600px;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:12px 24px}
-  header{grid-column:1;gap:4px}
-  header h1{font-size:clamp(26px,3.6vh,36px)}
-  header p{font-size:15px}
-  .thermo{height:6px}
-  nav{grid-column:2;align-self:end;flex-wrap:nowrap}
-  nav button{flex:0 0 auto;padding:10px 20px}
-  .wrap>section{grid-column:1 / -1;min-height:0}
+.arena{position:relative;width:100%;height:370px;border-radius:20px;overflow:hidden;user-select:none;touch-action:manipulation;border:3px solid var(--line)}
+.arena.ocean{background:linear-gradient(180deg,#52bce8 0%,#1d83c6 55%,#124e82 100%)}
+.arena.meadow{background:linear-gradient(180deg,#9be0ff 0%,#d7f5e1 48%,#74c469 100%)}
+.aItem{position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;cursor:pointer;padding:4px;transition:transform .12s;display:grid;place-items:center}
+.aItem:hover{transform:translate(-50%,-50%) scale(1.12)}
+.aItem img{width:56px;height:56px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.22))}
+.aItem span{font-size:44px;line-height:1;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.2))}
+.floatPop{position:absolute;font-family:var(--display);font-size:22px;font-weight:700;pointer-events:none;animation:fup .7s ease forwards}
+@keyframes fup{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-42px)}}
 
-  /* 온도 필터: 왼쪽 그림, 오른쪽 설명 */
-  #view-filter{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,30%,440px);grid-template-rows:minmax(0,1fr) auto auto;
-    grid-template-areas:"scene stage" "scene slider" "scene btns";gap:14px 22px}
-  .scene-box{grid-area:scene;container-type:size;min-height:0;display:flex;align-items:center;justify-content:center}
-  .scene-box .scene{width:min(100cqw,177.7cqh)}
-  #view-filter .stage{grid-area:stage;overflow:auto;min-height:0;padding-right:4px}
-  #view-filter .slider{grid-area:slider}
-  #view-filter>.row{grid-area:btns}
-  #view-filter>.row .btn{flex:1}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:440px;margin:0 auto;width:100%}
+.tileBtn{aspect-ratio:1;border:2.5px dashed #b9d4c7;border-radius:16px;background:#f4fbf7;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:var(--display);font-size:15px;transition:.15s}
+.tileBtn:hover{border-color:var(--ok);background:#e6f8ee}
+.tileBtn.filled{border-style:solid;border-color:#78c89e;background:#fff}
+.tileBtn i{font-style:normal;font-size:34px}
 
-  /* 퀴즈: 왼쪽 문제, 오른쪽 O/X */
-  #view-quiz{overflow:auto}
-  #quizStart,#quizEnd{width:100%;max-width:760px;margin:auto}
-  #quizPlay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;align-items:center;height:100%}
-  .qitem{font-size:clamp(64px,12vh,120px)}
-  .qtext{font-size:clamp(24px,3.8vh,38px)}
-  .oxbtn{font-size:clamp(64px,13vh,130px)}
+.tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.traySlot{border:2px solid var(--line);border-radius:16px;padding:10px;background:#fbfefd;display:flex;flex-direction:column;gap:6px}
+.trayOpt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 9px;text-align:left;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.trayOpt.on{border-color:var(--ok);background:var(--ok-bg);font-weight:700}
 
-  /* 랭킹: 표만 안에서 스크롤 */
-  .tbl-wrap{flex:1;min-height:0;overflow:auto}
-  th{position:sticky;top:0;background:var(--surface);z-index:1}
-}
-
-/* ---------- 새 그림 ---------- */
-.scene{aspect-ratio:16/9;background:#1a95c8 url(img/bg.webp) center/cover}
-.scene .tint{position:absolute;inset:0;background:linear-gradient(180deg,#ff5a1f,#c4461c 55%,#5a3a20);opacity:0;mix-blend-mode:multiply;transition:opacity 1s;pointer-events:none}
-.scene .ice{position:absolute;left:0;top:32.7%;width:23.9%;height:auto;background:none;border-radius:0;transform-origin:0 40%;transition:all 1.2s}
-.scene .ice2{left:30%;top:54%;width:22%;transform-origin:50% 100%}
-.scene .sun{left:83.9%;right:auto;top:5%;width:8.8%}
-.sp.art img{width:100%;height:auto;display:block}
-.sp.flip img{transform:scaleX(-1)}
-.sp.flying.to-left img{transform:scaleX(-1)}
-.sp.flying img{animation:wing var(--flap) ease-in-out infinite alternate}
-@keyframes wing{from{translate:0 -6%}to{translate:0 6%}}
-.sp.trash img{width:100%;height:auto;display:block}
-.cover{width:100%;border-radius:14px;display:block;max-height:36vh;object-fit:cover}
-@media (prefers-reduced-motion:reduce){.sp.flying img{animation:none}}
+.vfoot{text-align:center;color:var(--muted);font-size:13px;padding:12px 0}
+.vfoot details{display:inline-block;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;max-width:680px}
+.vfoot summary{cursor:pointer;font-family:var(--display);font-size:15px;color:var(--ink)}
 </style>
+</head>
+<body>
 
-<div class="wrap">
-  <header>
-    <div class="thermo" aria-hidden="true"></div>
-    <h1>지구 지킴이</h1>
-    <p>지구의 온도를 올려 보고, OX 퀴즈를 누가 가장 빨리 정확하게 푸는지 겨뤄 보세요.</p>
-  </header>
-
-  <nav role="tablist" aria-label="메뉴">
-    <button role="tab" id="tab-filter" aria-selected="true" data-view="filter">🌡️ 온도 필터</button>
-    <button role="tab" id="tab-quiz" aria-selected="false" data-view="quiz">⭕ OX 퀴즈</button>
-    <button role="tab" id="tab-rank" aria-selected="false" data-view="rank">🏆 랭킹</button>
-    <button class="fs" id="fsBtn" aria-label="전체 화면" title="전체 화면" hidden>⛶</button>
+<!-- ===== 홈 화면 (놀이터 전체) ===== -->
+<main id="home">
+  <nav class="vnav" aria-label="놀이터 바로가기">
+    <div class="vnav-in">
+      <a href="#top" class="vlink brand" data-sec="top">🌍 지구 지킴이</a>
+      <a href="#town-climate" class="vlink" data-sec="town-climate" style="--tc:#ea5a2b"><b>1</b>기후</a>
+      <a href="#town-ocean" class="vlink" data-sec="town-ocean" style="--tc:#1e88c8"><b>2</b>바다·물</a>
+      <a href="#town-eco" class="vlink" data-sec="town-eco" style="--tc:#23915a"><b>3</b>생태</a>
+      <a href="#town-action" class="vlink" data-sec="town-action" style="--tc:#7b5ce6"><b>4</b>자원·에너지</a>
+      <a href="#town-pledge" class="vlink" data-sec="town-pledge" style="--tc:#2e9e6b">🌳 다짐 숲</a>
+      <span class="vnav-r">
+        <button class="pill" id="nickBtn" type="button">🌍 <span>별명 정하기</span></button>
+        <span class="pill sprout" id="homeSprout" title="모은 새싹">🌱 <b>0</b></span>
+        <button class="pill" id="soundBtn" type="button" aria-pressed="true">🔊 소리</button>
+      </span>
+    </div>
+    <div class="vsub" id="vsub" hidden><div class="vsub-in" id="vsubIn"></div></div>
   </nav>
 
-  <!-- 온도 필터 -->
-  <section class="card" id="view-filter">
-    <div class="scene-box">
-    <div class="scene" id="scene" role="img" aria-label="지구 온도에 따라 생물이 사라지고 쓰레기가 쌓이는 바다와 숲의 그림">
-      <div class="tint" id="tint"></div>
-      <div class="sun" id="sun"></div>
-      <img class="ice" id="ice" src="img/ice.webp" alt="">
-      <img class="ice ice2" id="ice2" src="img/ice2.webp" alt="">
-      <div class="badge-temp" id="badgeTemp">+1.2°C</div>
-    </div>
-    </div>
-
-    <div class="slider">
-      <label for="temp" class="muted">슬라이더를 오른쪽으로 밀어 지구의 온도를 올려 보세요</label>
-      <input type="range" id="temp" min="0" max="5" step="1" value="0">
-      <div class="ticks" id="ticks"></div>
-    </div>
-
-    <div class="stage" id="stage" aria-live="polite"></div>
-    <div class="row">
-      <button class="btn ghost" id="prevStage">◀ 내리기</button>
-      <button class="btn hot" id="nextStage">온도 올리기 ▶</button>
-    </div>
-  </section>
-
-  <!-- 퀴즈 -->
-  <section class="card" id="view-quiz" hidden>
-    <div id="quizStart" class="stack">
-      <img class="cover" src="img/cover.webp" alt="지구 지킴이 — 무엇이 사라지고, 무엇이 남을까?">
-      <h2 style="font-size:26px">분리배출 · 기후 OX 퀴즈</h2>
-      <ul class="rules">
-        <li>한 번 도전에 10문제가 나와요. 맞으면 ⭕, 틀리면 ❌를 누르세요.</li>
-        <li>랭킹은 <b>정답을 많이 맞힌 순서</b>로 정해요. 정답 수가 같으면 <b>더 빨리 푼 친구</b>가 앞에 와요.</li>
-        <li>몇 번이든 다시 도전할 수 있고, 랭킹에는 <b>가장 좋은 기록</b>이 올라가요.</li>
-      </ul>
-      <div class="field">
-        <label for="nick">이름 또는 별명</label>
-        <input id="nick" maxlength="10" placeholder="예: 김OO" autocomplete="off">
-      </div>
-      <p class="note" id="startNote">다음에도 똑같은 이름을 적어야 내 기록이 이어져요. 이름이 같은 친구가 있다면 별명을 써 주세요.</p>
-      <button class="btn hot" id="startBtn">도전 시작!</button>
-    </div>
-
-    <div id="quizPlay" class="stack" hidden>
-      <div class="qmain">
-        <div class="qhead"><span id="qCount">1 / 10</span><span>⏱ <span class="clock" id="qClock">0.0초</span></span></div>
-        <div class="progress"><span id="qBar" style="width:0%"></span></div>
-        <div class="qitem" id="qItem" aria-hidden="true"></div>
-        <div class="qtext" id="qText"></div>
-      </div>
-      <div class="qside">
-        <div class="ox">
-          <button class="oxbtn o" id="btnO" aria-label="O, 맞다">O</button>
-          <button class="oxbtn x" id="btnX" aria-label="X, 틀리다">X</button>
-        </div>
-        <p class="keyhint">키보드: O 키 또는 ← / X 키 또는 →, 다음 문제는 Enter</p>
-        <div id="qExplain" hidden></div>
-        <button class="btn" id="nextQ" hidden>다음 문제 ▶</button>
-      </div>
-    </div>
-
-    <div id="quizEnd" class="stack" hidden>
-      <div class="score-big"><span id="endCorrect">0</span><small> / 10 정답</small></div>
-      <div class="result-msg" id="endMsg"></div>
-      <p class="breakdown" id="endBreak"></p>
-      <div class="rank-badge" id="endRankBadge" hidden></div>
-      <p class="note" id="saveNote"></p>
-      <div class="end-rank" id="endRankBox" hidden>
-        <div class="end-rank-head">
-          <h3>🏆 지금 랭킹 (상위 10명)</h3>
-          <span class="muted" id="endRankMeta" style="font-size:13px"></span>
-        </div>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>순위</th><th>이름</th><th class="num">정답</th><th class="num">풀이 시간</th></tr></thead>
-            <tbody id="endRankBody"></tbody>
-          </table>
+  <div class="home-wrap" id="top">
+    <header class="vhero">
+      <div>
+        <h1>지구 지킴이 놀이터</h1>
+        <p>기후·바다·생태·자원순환을 직접 실험하고 게임으로 배워요.<br>활동을 마치면 <b>🌱 새싹</b>이 모여 <b>지구 생물 도감</b>을 채우고 <b>임명장</b>도 받을 수 있어요!</p>
+        <div class="vhero-btns">
+          <a class="btn primary" href="#town-climate">🐾 탐험 시작하기</a>
+          <button class="btn gold" id="gachaBtn" type="button">🎁 생물 뽑기 <small>(🌱5)</small></button>
+          <button class="btn ghost" id="dexBtn" type="button">📒 생물 도감 <small id="dexCount">0/16</small></button>
+          <button class="btn cool" id="certBtn" type="button">🏅 임명장</button>
         </div>
       </div>
-      <div class="row" style="justify-content:center">
-        <button class="btn hot" id="retryBtn">다시 도전하기</button>
-        <button class="btn ghost" id="toRankBtn">전체 랭킹 보기</button>
-      </div>
-    </div>
-  </section>
+      <div class="vhero-art"><img src="img/cover.webp" alt="지구 지킴이 놀이터"></div>
+    </header>
 
-  <!-- 랭킹 -->
-  <section class="card" id="view-rank" hidden>
-    <div class="rank-head">
-      <h2 style="font-size:26px">우리들의 랭킹</h2>
-      <div class="rank-tools">
-        <div class="seg" role="group" aria-label="랭킹 기간">
-          <button type="button" id="periodAll" aria-pressed="true">전체</button>
-          <button type="button" id="periodToday" aria-pressed="false">오늘</button>
-        </div>
-        <button type="button" class="btn ghost sm" id="refreshRankBtn">↻ 새로고침</button>
+    <section class="vme" aria-label="내 지구 지킴이 정보">
+      <div class="vme-badge" id="lvIcon">🌱</div>
+      <div>
+        <span class="vme-label">내 지구 지킴이 등급 · 스탬프 여권</span>
+        <div class="lvBig" id="lvBig">Lv.1 씨앗 지킴이</div>
+        <div class="xpbar"><i id="xpFill" style="width:0%"></i></div>
+        <div class="xpTxt" id="xpTxt">완료한 활동 0 / 14개</div>
       </div>
-    </div>
-    <p class="muted" style="margin:0">정답을 많이 맞힌 순서로, 정답 수가 같으면 문제를 더 빨리 푼 순서로 순위를 정해요. 학생마다 가장 좋은 기록만 표시돼요.</p>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>순위</th><th>이름</th><th class="num">정답</th><th class="num">풀이 시간</th></tr></thead>
-        <tbody id="rankBody"><tr><td colspan="4" class="empty">랭킹을 불러오는 중이에요…</td></tr></tbody>
-      </table>
-    </div>
-    <p class="note" id="rankNote"></p>
-  </section>
-</div>
+      <div class="vme-dex">
+        <span class="vme-label">최근 만난 지구 생물</span>
+        <div class="dexPeek" id="dexPeek"></div>
+      </div>
+    </section>
+
+    <!-- 1. 기후 실험실 -->
+    <section class="vtown" id="town-climate" style="--tc:#ea5a2b;--tb:#fff3ec">
+      <div class="vtown-head">
+        <span class="vno">1</span>
+        <div><h2>기후 실험실</h2><p>지구가 왜 뜨거워지고, 우리나라와 세계가 어떻게 변하는지 직접 실험해요.</p></div>
+        <img class="vtown-mascot" src="img/bear.webp" alt="">
+      </div>
+      <div class="cards" data-town="climate"></div>
+      <div class="rankBoard" data-town="climate"></div>
+    </section>
+
+    <!-- 2. 바다·물 놀이터 -->
+    <section class="vtown" id="town-ocean" style="--tc:#1e88c8;--tb:#eaf6ff">
+      <div class="vtown-head">
+        <span class="vno">2</span>
+        <div><h2>바다·물 놀이터</h2><p>빙하가 녹을 때 해수면이 오르는 원리와 물·바다 생물 보호를 체험해요.</p></div>
+        <img class="vtown-mascot" src="img/turtle.webp" alt="">
+      </div>
+      <div class="cards" data-town="ocean"></div>
+      <div class="rankBoard" data-town="ocean"></div>
+    </section>
+
+    <!-- 3. 생태 탐험 놀이터 -->
+    <section class="vtown" id="town-eco" style="--tc:#23915a;--tb:#eaf8f0">
+      <div class="vtown-head">
+        <span class="vno">3</span>
+        <div><h2>생태 탐험 놀이터</h2><p>먹이그물과 세계의 위기 지역을 탐험하며 생물다양성의 소중함을 배워요.</p></div>
+        <img class="vtown-mascot" src="img/bee.webp" alt="">
+      </div>
+      <div class="cards" data-town="eco"></div>
+      <div class="rankBoard" data-town="eco"></div>
+    </section>
+
+    <!-- 4. 자원·에너지 놀이터 -->
+    <section class="vtown" id="town-action" style="--tc:#7b5ce6;--tb:#f2eeff">
+      <div class="vtown-head">
+        <span class="vno">4</span>
+        <div><h2>자원·에너지 놀이터</h2><p>쓰레기 분해 시간, 친환경 급식, 탄소 중립 마을과 올바른 분리배출에 도전해요.</p></div>
+        <img class="vtown-mascot" src="img/fox.webp" alt="">
+      </div>
+      <div class="cards" data-town="action"></div>
+      <div class="rankBoard" data-town="action"></div>
+    </section>
+
+    <!-- 5. 우리 반 다짐 숲 -->
+    <section class="vtown" id="town-pledge" style="--tc:#2e9e6b;--tb:#e8f8ef">
+      <div class="vtown-head">
+        <span class="vno">🌳</span>
+        <div><h2>우리 반 지구 지킴이 다짐 숲</h2><p>오늘부터 실천할 약속을 남기면 구글 시트로 우리 반 숲에 실시간으로 피어나요!</p></div>
+        <img class="vtown-mascot" src="img/oak.webp" alt="">
+      </div>
+      <div class="pledgeForm">
+        <div class="pledgeRow">
+          <div class="iconPick" id="pledgeIcons" aria-label="아이콘 고르기"></div>
+          <input id="pledgeInput" maxlength="50" placeholder="예: 투명 페트병 라벨 떼고 찌그러뜨려 버리기!">
+          <button class="btn primary" id="pledgeSubmitBtn" type="button">🌱 다짐 심기</button>
+        </div>
+        <div class="quickChips" id="pledgeChips"></div>
+        <div class="row" style="justify-content:space-between;font-size:13px;color:var(--muted)">
+          <span id="pledgeNote">우리 반 친구들의 다짐을 불러오는 중…</span>
+          <div class="row" style="gap:6px">
+            <span class="seg" id="pledgeSeg"><button type="button" data-p="today" class="on">오늘</button><button type="button" data-p="all">전체</button></span>
+            <button class="btn ghost sm" id="pledgeRefreshBtn" type="button">↻ 새로고침</button>
+          </div>
+        </div>
+      </div>
+      <div class="forestBoard" id="forestBoard"></div>
+    </section>
+
+    <footer class="vfoot">
+      <details>
+        <summary>선생님 안내 및 학습 기록 초기화</summary>
+        <p style="margin:8px 0">각 구역의 마무리 게임 랭킹과 우리 반 다짐 숲은 연결된 구글 시트에 실시간 저장됩니다. 학생의 새싹·생물 도감·별점 기록은 현재 기기 브라우저에 저장됩니다.</p>
+        <button class="btn ghost sm" id="resetBtn" type="button">이 기기의 새싹·도감·별점 초기화</button>
+      </details>
+    </footer>
+  </div>
+</main>
+
+<!-- ===== 활동 실행 화면 (#stage) ===== -->
+<main id="stage" class="stage-wrap" hidden>
+  <div class="stagebar">
+    <button class="btn ghost sm" id="backBtn" type="button">← 놀이터로</button>
+    <div class="stitle"><span class="skillchip" id="sSkill"></span><h2 id="sTitle"></h2></div>
+    <div class="hud" id="hud"></div>
+    <span class="pill sprout" id="stageSprout">🌱 <b>0</b></span>
+  </div>
+  <div class="sbody" id="sBody"></div>
+</main>
 
 <script>
-/* ===================== 공통 ===================== */
+/* ================= 설정 & 저장 ================= */
+const RANK_URL = "https://script.google.com/macros/s/AKfycbwOCFkfe6WHmUIi-JIcDbXJUDbY6AveHJRbD0IUT9fhtmaVDQI0FK8-BQWh2rf6mGRY/exec";
+const NAME_OK = /^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9 _.-]{1,10}$/;
 const $ = id => document.getElementById(id);
-const store = {
-  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
-  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-};
-let currentView="filter";
-function show(view){
-  currentView=view;
-  ["filter","quiz","rank"].forEach(v=>{
-    $("view-"+v).hidden = v!==view;
-    $("tab-"+v).setAttribute("aria-selected", v===view ? "true":"false");
-  });
-  if(location.hash !== "#"+view) history.replaceState(null,"","#"+view);
-  if(view==="rank" && typeof loadRank==="function") loadRank(false);
-}
-document.querySelectorAll('nav [role="tab"]').forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
-/* 전체 화면 (TV·프로젝터용) */
-(()=>{
-  const fb=$("fsBtn");
-  if(!document.fullscreenEnabled) return;
-  fb.hidden=false;
-  fb.addEventListener("click",()=>{
-    const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-    if(p && p.catch) p.catch(()=>{ fb.hidden=true; });
-  });
-  document.addEventListener("fullscreenchange",()=>{ fb.setAttribute("aria-label", document.fullscreenElement?"전체 화면 끝내기":"전체 화면"); fb.title=fb.getAttribute("aria-label"); });
-})();
-window.addEventListener("hashchange",()=>{ const h=location.hash.slice(1); if(["filter","quiz","rank"].includes(h)) show(h); });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmtSec = s => Number(s).toFixed(1) + "초";
 
-/* ===================== 온도 필터 ===================== */
-const STAGES = [
-  { t:"+1.2°C", title:"지금의 지구",
-    text:"산업화 이전(약 150년 전)보다 지구는 이미 1°C 넘게 따뜻해졌어요. 폭염과 폭우가 잦아지고 있지만, 아직 바다와 숲에는 많은 생물이 함께 살고 있어요. 그런데 벌써 여기저기 사람이 버린 쓰레기가 보이네요.",
-    lost:[] },
-  { t:"+1.5°C", title:"산호초가 하얗게 변해요",
-    text:"지구가 1.5°C 따뜻해지면 바닷물이 뜨거워져 전 세계 산호초의 70~90%가 사라질 수 있어요. 산호초에 기대어 사는 물고기와 문어도 집을 잃어요.",
-    lost:["산호초 일부","열대 물고기","문어","새우"] },
-  { t:"+2°C", title:"북극의 얼음이 녹아요",
-    text:"2°C가 되면 산호초는 99% 넘게 사라질 수 있어요. 여름에 북극 바다얼음이 완전히 녹는 해도 생겨, 얼음 위에서 사냥하고 쉬는 북극곰과 물범이 살 곳을 잃어요. 뜨거워진 바다에서 바다거북도 살기 힘들어져요.",
-    lost:["남은 산호초","바다 물고기","바다거북","오징어","북극 바다얼음","북극곰","물범"] },
-  { t:"+3°C", title:"꽃과 곤충, 펭귄이 줄어요",
-    text:"꽃이 피는 시기와 꿀벌이 활동하는 시기가 어긋나고 더위와 가뭄이 심해져요. 세계 주요 농작물 100종 가운데 약 70종이 꿀벌 같은 곤충의 도움으로 열매를 맺기 때문에 숲의 열매와 과일도 줄어요. 남극의 바다얼음도 줄어 펭귄이 새끼를 키울 곳을 잃어요.",
-    lost:["꿀벌","꽃","숲의 열매","무당벌레","애벌레","개구리","해달","남극 바다얼음","펭귄"] },
-  { t:"+4°C", title:"숲이 메말라요",
-    text:"긴 가뭄과 큰 산불로 숲이 버티기 어려워져요. 숲에 기대어 사는 새, 부엉이, 다람쥐, 여우, 나비도 갈 곳이 없어져요.",
-    lost:["숲","숲의 새들","하늘의 새","부엉이","다람쥐","여우","고슴도치","도마뱀","나비","오리"] },
-  { t:"+5°C", title:"그리고 끝까지 남은 것",
-    text:"많은 생물이 살기 어려운 뜨거운 지구가 되었어요. 그런데 이상하죠? 생물은 모두 사라졌는데, 우리가 버린 쓰레기는 그대로 남아 있어요.",
-    lost:["사슴","토끼","달팽이","개미","생쥐","두더지","돌고래","고래","상어","바닷가재","게","갈매기"] }
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+const DATA = Object.assign(
+  { nick: "", sprouts: 0, stars: {}, dex: [], pledge: "", sound: true },
+  store.get("jigoo-pg-v1") || {}
+);
+// 기존 지구 지킴이 별명 이어받기
+if (!DATA.nick) {
+  const oldMe = store.get("earth-ox-me");
+  if (oldMe && oldMe.nick) DATA.nick = oldMe.nick;
+}
+const persist = () => {
+  store.set("jigoo-pg-v1", DATA);
+  if (DATA.nick) store.set("earth-ox-me", { nick: DATA.nick });
+};
+
+/* ================= 효과음 (Web Audio API) ================= */
+let audioCtx = null;
+function ac() {
+  if (!DATA.sound) return null;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  } catch { return null; }
+}
+function beep(freq, dur = 0.11, type = "sine", vol = 0.14, delay = 0) {
+  const ctx = ac(); if (!ctx) return;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.value = freq;
+  const t = ctx.currentTime + delay;
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t + dur);
+}
+const sfx = {
+  ok: () => { beep(523, .09, "triangle", .15, 0); beep(659, .12, "triangle", .15, .07); },
+  bad: () => { beep(220, .14, "sawtooth", .09, 0); beep(175, .18, "sawtooth", .09, .1); },
+  pop: () => beep(740, .06, "sine", .12, 0),
+  fanfare: () => { [523, 659, 784, 1046].forEach((f, i) => beep(f, .16, "triangle", .15, i * .09)); }
+};
+
+/* ================= 16종 지구 생물 도감 ================= */
+const DEX = [
+  { id:"bear", name:"북극곰", img:"img/bear.webp", r:3, area:"북극 바다얼음", fact:"바다얼음 위에서 물범을 사냥해요. 얼음이 녹으면 먹이를 구하기 어려워져요." },
+  { id:"penguin", name:"황제펭귄", img:"img/penguin.webp", r:3, area:"남극 얼음", fact:"남극의 단단한 바다얼음 위에서 알을 품고 새끼를 키워요." },
+  { id:"whale", name:"푸른고래", img:"img/whale.webp", r:3, area:"깊은 바다", fact:"고래 한 마리는 평생 수천 그루의 나무만큼 이산화탄소를 바다에 저장해요." },
+  { id:"turtle", name:"바다거북", img:"img/turtle.webp", r:2, area:"따뜻한 바다", fact:"바다에 떠다니는 비닐봉지를 해파리로 착각해 먹기도 해서 쓰레기를 줄여야 해요." },
+  { id:"coral", name:"산호초", img:"img/coral.webp", r:2, area:"열대 바다", fact:"바다 생물 25%의 집이에요. 바닷물이 1.5°C 오르면 대부분 하얗게 변해 죽어요." },
+  { id:"bee", name:"꿀벌", img:"img/bee.webp", r:2, area:"꽃밭과 숲", fact:"세계 주요 농작물 100종 중 약 70종이 꿀벌 덕분에 열매를 맺어요." },
+  { id:"seal", name:"물범", img:"img/seal.webp", r:2, area:"북극해", fact:"바다얼음 위에서 쉬고 새끼를 낳는 극지방의 소중한 친구예요." },
+  { id:"fox", name:"붉은여우", img:"img/fox.webp", r:2, area:"숲과 들판", fact:"건강한 숲에서 작은 동물들의 균형을 지켜 주는 생태계 지킴이예요." },
+  { id:"deer", name:"꽃사슴", img:"img/deer.webp", r:1, area:"울창한 숲", fact:"숲이 메마르고 산불이 나면 살 곳과 먹이를 한꺼번에 잃어요." },
+  { id:"clownfish", name:"흰동가리", img:"img/clownfish.webp", r:1, area:"산호초 바다", fact:"말미잘과 산호초 사이에서 안전하게 살아가는 알록달록한 물고기예요." },
+  { id:"octopus", name:"문어", img:"img/octopus.webp", r:1, area:"바위 바다", fact:"똑똑한 바다 생물이지만 바닷물이 뜨거워지고 산성화되면 살기 힘들어져요." },
+  { id:"butterfly", name:"호랑나비", img:"img/butterfly.webp", r:1, area:"꽃밭", fact:"꽃가루를 옮겨 주고, 기온 변화에 아주 민감한 생태계 신호등이에요." },
+  { id:"bird", name:"숲속 새", img:"img/bird.webp", r:1, area:"하늘과 숲", fact:"씨앗을 멀리 퍼뜨려 새로운 숲을 만드는 하늘의 정원사예요." },
+  { id:"sunflower", name:"해바라기", img:"img/sunflower.webp", r:1, area:"햇살 들판", fact:"꿀벌과 나비에게 달콤한 꿀을 나누어 주는 여름 꽃이에요." },
+  { id:"oak", name:"참나무", img:"img/oak.webp", r:1, area:"산과 숲", fact:"광합성으로 공기 중의 이산화탄소를 빨아들이고 도토리를 선물해요." },
+  { id:"pine", name:"소나무", img:"img/pine.webp", r:1, area:"우리나라 산", fact:"지구가 더워지면 우리나라의 소나무와 구상나무 숲이 점점 줄어들고 있어요." }
 ];
-/* 장면 속 생물: x,y는 % 위치, g는 사라지는 단계, svg는 직접 그린 그림(w는 너비 %) */
-const SPRITES = [
-  // 바다
+
+const LEVELS = [
+  { min: 0, icon: "🌱", name: "Lv.1 씨앗 지킴이" },
+  { min: 3, icon: "🌿", name: "Lv.2 새싹 탐험가" },
+  { min: 6, icon: "🌳", name: "Lv.3 푸른 숲지기" },
+  { min: 9, icon: "🐢", name: "Lv.4 바다 수호자" },
+  { min: 12, icon: "☀️", name: "Lv.5 기후 박사" },
+  { min: 14, icon: "🌍", name: "Lv.6 전설의 지구 영웅" }
+];
+
+const RANK_CFG = {
+  climate: { game: "ox", title: "기후·분리배출 OX 퀴즈", desc: "10문제를 빠르고 정확하게 맞혀요!", rule: "정답이 많을수록 · 빠를수록 위", fmt: r => `<b>${r.score}/10</b> · ${fmtSec(r.time)}`, thumb: "img/cover.webp" },
+  ocean:   { game: "turtle", title: "바다거북 구출 대작전", desc: "30초 동안 해파리는 피하고 바다 쓰레기만 건져요!", rule: "점수가 높을수록 위", fmt: r => `<b>${r.score}점</b>`, thumb: "img/turtle.webp" },
+  eco:     { game: "bee", title: "꿀벌 수분 대작전", desc: "30초 동안 매연을 피하며 꽃을 열매로 바꿔요!", rule: "점수가 높을수록 위", fmt: r => `<b>${r.score}점</b>`, thumb: "img/bee.webp" },
+  action:  { game: "recycle", title: "분리배출 쏙쏙 타임어택", desc: "헷갈리는 12가지 쓰레기를 알맞은 통에 넣어요!", rule: "정답이 많을수록 · 빠를수록 위", fmt: r => `<b>${r.score}/12</b> · ${fmtSec(r.time)}`, thumb: "img/t_bottle.webp" }
+};
+
+const ACTIVITIES = [];
+let curCtx = null;
+
+/* ================= 공통 UI: 별명 · 새싹 · 도감 · 임명장 ================= */
+function updateTopStatus() {
+  $("nickBtn").querySelector("span").textContent = DATA.nick || "별명 정하기";
+  $("homeSprout").querySelector("b").textContent = DATA.sprouts;
+  $("stageSprout").querySelector("b").textContent = DATA.sprouts;
+  $("soundBtn").textContent = DATA.sound ? "🔊 소리" : "🔇 음소거";
+  $("soundBtn").setAttribute("aria-pressed", DATA.sound ? "true" : "false");
+  $("dexCount").textContent = `${DATA.dex.length}/${DEX.length}`;
+
+  const cleared = Object.values(DATA.stars).filter(s => s > 0).length;
+  const total = ACTIVITIES.length || 14;
+  let lv = LEVELS[0];
+  LEVELS.forEach(x => { if (cleared >= x.min) lv = x; });
+  $("lvIcon").textContent = lv.icon;
+  $("lvBig").textContent = lv.name;
+  $("xpFill").style.width = Math.min(100, Math.round(cleared / total * 100)) + "%";
+  $("xpTxt").textContent = `완료한 활동 ${cleared} / ${total}개 · 모은 생물 ${DATA.dex.length} / ${DEX.length}종`;
+
+  const peek = $("dexPeek");
+  peek.innerHTML = "";
+  const recent = DATA.dex.slice(-5).reverse();
+  for (let i = 0; i < 5; i++) {
+    const id = recent[i];
+    const d = id ? DEX.find(x => x.id === id) : null;
+    const el = document.createElement("div");
+    el.className = "dexMini" + (d ? "" : " lock");
+    el.innerHTML = d ? `<img src="${d.img}" alt="${esc(d.name)}" title="${esc(d.name)}">` : "?";
+    peek.appendChild(el);
+  }
+}
+
+function addSprouts(n) {
+  DATA.sprouts += n;
+  persist();
+  updateTopStatus();
+}
+
+function askNick(then) {
+  if (document.querySelector(".modal")) return;
+  const m = document.createElement("div");
+  m.className = "modal";
+  m.innerHTML = `<div class="modalCard" role="dialog" aria-label="별명 정하기">
+    <div style="font-size:48px">🌍</div>
+    <h2>내 이름(별명)을 알려 줘요</h2>
+    <p class="muted" style="margin:0">랭킹과 우리 반 다짐 숲에 이 이름이 올라가요.<br>한글·영어·숫자로 10글자까지 적어요.</p>
+    <input id="nickIn" maxlength="10" autocomplete="off" placeholder="예: 김OO 또는 초록거북">
+    <p class="note warn" id="nickErr"></p>
+    <div class="row" style="justify-content:center">
+      <button class="btn primary" type="button" id="nickOk">좋아요!</button>
+      <button class="btn ghost" type="button" id="nickNo">나중에</button>
+    </div>
+  </div>`;
+  document.body.appendChild(m);
+  const inp = m.querySelector("#nickIn"), err = m.querySelector("#nickErr");
+  inp.value = DATA.nick || "";
+  const ok = () => {
+    const v = inp.value.replace(/\s+/g, " ").trim();
+    if (!v) { err.textContent = "이름이나 별명을 적어 주세요."; inp.focus(); return; }
+    if (!NAME_OK.test(v) || /^[-=+@]/.test(v)) { err.textContent = "한글, 영어, 숫자로 10글자까지 적어 주세요."; inp.focus(); return; }
+    DATA.nick = v; persist(); updateTopStatus(); m.remove(); sfx.ok();
+    renderBoards(false); renderPledges(false);
+    if (then) then(v);
+  };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) ok(); });
+  m.querySelector("#nickOk").onclick = ok;
+  m.querySelector("#nickNo").onclick = () => m.remove();
+  setTimeout(() => inp.focus(), 40);
+}
+
+function openGacha() {
+  if (document.querySelector(".modal")) return;
+  const m = document.createElement("div");
+  m.className = "modal";
+  const can = DATA.sprouts >= 5;
+  m.innerHTML = `<div class="modalCard" role="dialog" aria-label="생물 뽑기">
+    <div style="font-size:52px" id="gEmoji">🎁</div>
+    <h2 id="gTitle">지구 생물 카드 뽑기</h2>
+    <p class="muted" id="gDesc" style="margin:0">🌱 새싹 <b>5개</b>로 지구 생물 카드 1장을 뽑아요! (보유 새싹: <b>${DATA.sprouts}개</b>)</p>
+    <div id="gReveal" hidden style="padding:12px;border-radius:18px;background:#f2fbf6;border:2px solid #96dbb7"></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn gold" type="button" id="gPull" ${can ? "" : "disabled"}>🎁 뽑기 (🌱 5개)</button>
+      <button class="btn ghost" type="button" id="gClose">닫기</button>
+    </div>
+  </div>`;
+  document.body.appendChild(m);
+  m.querySelector("#gClose").onclick = () => m.remove();
+  m.querySelector("#gPull").onclick = () => {
+    if (DATA.sprouts < 5) return;
+    DATA.sprouts -= 5;
+    // 아직 없는 생물을 더 잘 만나도록 가중치
+    const missing = DEX.filter(x => !DATA.dex.includes(x.id));
+    const pool = (missing.length && Math.random() < 0.78) ? missing : DEX;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const isNew = !DATA.dex.includes(pick.id);
+    if (isNew) DATA.dex.push(pick.id);
+    else DATA.sprouts += 2;
+    persist(); updateTopStatus();
+    sfx.fanfare();
+    const rLbl = ["", "일반", "희귀", "전설"][pick.r];
+    m.querySelector("#gEmoji").hidden = true;
+    m.querySelector("#gTitle").textContent = isNew ? `새로운 친구! ${pick.name} ✨` : `반가운 친구! ${pick.name}`;
+    m.querySelector("#gDesc").innerHTML = isNew
+      ? `지구 생물 도감에 등록됐어요! (남은 새싹: <b>${DATA.sprouts}개</b>)`
+      : `이미 도감에 있는 친구라 새싹 <b>+2개</b>를 돌려받았어요! (남은 새싹: <b>${DATA.sprouts}개</b>)`;
+    const rev = m.querySelector("#gReveal");
+    rev.hidden = false;
+    rev.innerHTML = `<img src="${pick.img}" alt="${esc(pick.name)}" style="height:110px;object-fit:contain;margin-bottom:6px">
+      <div><span class="rarity r${pick.r}">${rLbl}</span> <b>${esc(pick.name)}</b> <small class="muted">· ${esc(pick.area)}</small></div>
+      <p style="margin:6px 0 0;font-size:14px">${esc(pick.fact)}</p>`;
+    m.querySelector("#gPull").disabled = DATA.sprouts < 5;
+  };
+}
+
+function openDex() {
+  if (document.querySelector(".modal")) return;
+  const m = document.createElement("div");
+  m.className = "modal";
+  m.innerHTML = `<div class="modalCard wide" role="dialog" aria-label="지구 생물 도감">
+    <h2>📒 지구 생물 도감 (${DATA.dex.length} / ${DEX.length})</h2>
+    <p class="muted" style="margin:0">활동을 마치고 모은 🌱 새싹으로 생물 카드를 뽑아 도감을 완성해 보세요!</p>
+    <div id="dexDetail" hidden style="padding:12px;border-radius:16px;background:#f2fbf6;border:2px solid #96dbb7;text-align:left;display:flex;gap:14px;align-items:center"></div>
+    <div class="dexGrid">${DEX.map(d => {
+      const has = DATA.dex.includes(d.id);
+      const rLbl = ["", "일반", "희귀", "전설"][d.r];
+      return `<button type="button" class="dexCard ${has ? "" : "lock"}" data-id="${d.id}">
+        ${has ? `<img src="${d.img}" alt="${esc(d.name)}">` : `<div style="height:64px;display:grid;place-items:center;font-size:32px">❓</div>`}
+        <span class="rarity r${d.r}">${rLbl}</span>
+        <b>${has ? esc(d.name) : "???"}</b>
+        <small>${has ? esc(d.area) : "뽑기로 만나요"}</small>
+      </button>`;
+    }).join("")}</div>
+    <div class="row" style="justify-content:center"><button class="btn primary" type="button" id="dexClose">닫기</button></div>
+  </div>`;
+  document.body.appendChild(m);
+  m.querySelector("#dexClose").onclick = () => m.remove();
+  m.querySelectorAll(".dexCard:not(.lock)").forEach(b => b.onclick = () => {
+    const d = DEX.find(x => x.id === b.dataset.id);
+    const det = m.querySelector("#dexDetail");
+    det.hidden = false;
+    det.innerHTML = `<img src="${d.img}" alt="" style="width:76px;height:76px;object-fit:contain;flex:0 0 auto">
+      <div><b style="font-family:var(--display);font-size:20px">${esc(d.name)}</b> <small class="muted">(${esc(d.area)})</small>
+      <p style="margin:4px 0 0;font-size:14px">${esc(d.fact)}</p></div>`;
+    sfx.pop();
+  });
+}
+
+function openCert() {
+  if (document.querySelector(".modal")) return;
+  const m = document.createElement("div");
+  m.className = "modal";
+  const cleared = Object.values(DATA.stars).filter(s => s > 0).length;
+  let lv = LEVELS[0];
+  LEVELS.forEach(x => { if (cleared >= x.min) lv = x; });
+  m.innerHTML = `<div class="modalCard wide" role="dialog" aria-label="지구 지킴이 임명장">
+    <h2>🏅 지구 지킴이 임명장</h2>
+    <div class="row" style="justify-content:center">
+      <input id="certName" maxlength="10" value="${esc(DATA.nick || "지구 지킴이")}" placeholder="이름(별명)" style="max-width:180px;font-size:15px;padding:8px 10px">
+      <input id="certPledge" maxlength="40" value="${esc(DATA.pledge || "일회용품을 줄이고 올바르게 분리배출하겠습니다!")}" placeholder="나의 지구 지킴이 다짐" style="flex:1;min-width:220px;font-size:15px;padding:8px 10px;text-align:left">
+    </div>
+    <canvas id="certCv" width="900" height="620" style="width:100%;border-radius:16px;border:2px solid var(--line)"></canvas>
+    <div class="row" style="justify-content:center">
+      <button class="btn primary" type="button" id="certSave">💾 이미지(PNG) 저장</button>
+      <button class="btn ghost" type="button" id="certClose">닫기</button>
+    </div>
+  </div>`;
+  document.body.appendChild(m);
+  const cv = m.querySelector("#certCv"), c = cv.getContext("2d");
+  const draw = () => {
+    const nm = m.querySelector("#certName").value.trim() || "지구 지킴이";
+    const pl = m.querySelector("#certPledge").value.trim() || "지구를 아끼고 사랑하겠습니다!";
+    const g = c.createLinearGradient(0, 0, 900, 620);
+    g.addColorStop(0, "#eefbf4"); g.addColorStop(0.5, "#f0f9ff"); g.addColorStop(1, "#fff9eb");
+    c.fillStyle = g; c.fillRect(0, 0, 900, 620);
+    c.strokeStyle = "#23915a"; c.lineWidth = 10; c.strokeRect(24, 24, 852, 572);
+    c.strokeStyle = "#e0b13b"; c.lineWidth = 3; c.strokeRect(38, 38, 824, 544);
+    c.textAlign = "center";
+    c.fillStyle = "#16653c"; c.font = "bold 48px 'Jua','Malgun Gothic',sans-serif";
+    c.fillText("🌍 지구 지킴이 임명장 🌍", 450, 122);
+    c.fillStyle = "#546c68"; c.font = "22px 'Noto Sans KR','Malgun Gothic',sans-serif";
+    c.fillText("EARTH GUARDIAN CERTIFICATE", 450, 160);
+    c.fillStyle = "#172b28"; c.font = "bold 42px 'Jua','Malgun Gothic',sans-serif";
+    c.fillText(`이름 : ${nm}`, 450, 238);
+    c.fillStyle = "#1e88c8"; c.font = "bold 28px 'Jua','Malgun Gothic',sans-serif";
+    c.fillText(`${lv.icon} ${lv.name}  ·  완료 활동 ${cleared}개  ·  생물 도감 ${DATA.dex.length}종`, 450, 292);
+    c.fillStyle = "#2b3f3b"; c.font = "23px 'Noto Sans KR','Malgun Gothic',sans-serif";
+    c.fillText("위 어린이는 기후·바다·생태·자원순환 탐험을 통해", 450, 355);
+    c.fillText("지구를 아끼는 마음을 길렀으므로 '지구 지킴이'로 임명합니다.", 450, 392);
+    c.fillStyle = "#ffffff"; c.strokeStyle = "#96dbb7"; c.lineWidth = 2;
+    c.beginPath(); c.roundRect(110, 425, 680, 68, 16); c.fill(); c.stroke();
+    c.fillStyle = "#145c3e"; c.font = "bold 22px 'Jua','Malgun Gothic',sans-serif";
+    c.fillText(`🌱 나의 다짐: "${pl}"`, 450, 467);
+    const d = new Date();
+    c.fillStyle = "#546c68"; c.font = "20px 'Noto Sans KR','Malgun Gothic',sans-serif";
+    c.fillText(`${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일  ·  지구 지킴이 놀이터`, 450, 548);
+  };
+  draw();
+  m.querySelector("#certName").oninput = draw;
+  m.querySelector("#certPledge").oninput = draw;
+  m.querySelector("#certSave").onclick = () => {
+    const a = document.createElement("a");
+    a.download = `지구지킴이_임명장_${m.querySelector("#certName").value.trim() || "친구"}.png`;
+    a.href = cv.toDataURL("image/png");
+    a.click();
+    sfx.fanfare();
+  };
+  m.querySelector("#certClose").onclick = () => m.remove();
+}
+
+/* ================= 구글 시트 랭킹 & 다짐 숲 ================= */
+const rbCache = {}, rbSel = {};
+async function rankFetch(game, period, force) {
+  const k = `${game}|${period}`, c = rbCache[k];
+  if (!force && c && c.rows && Date.now() - c.t < 20000) return c;
+  const j = await fetch(`${RANK_URL}?game=${encodeURIComponent(game)}&period=${encodeURIComponent(period)}`).then(r => r.json());
+  if (!j || !j.ok) throw new Error("rank_err");
+  const entry = { t: Date.now(), rows: j.rows || [], total: Number(j.total || 0) };
+  rbCache[k] = entry;
+  return entry;
+}
+
+function renderBoards(force) {
+  document.querySelectorAll(".rankBoard").forEach(box => {
+    const town = box.dataset.town, R = RANK_CFG[town];
+    if (!R) { box.hidden = true; return; }
+    const s = rbSel[town] || (rbSel[town] = { period: "today" });
+    const st = DATA.stars[R.game] || 0;
+    box.innerHTML = `<div class="rbHead">
+      <div class="rbThumb"><img src="${R.thumb}" alt=""></div>
+      <div class="rbTxt">
+        <span class="rbTag">🏁 마무리 랭킹 게임</span>
+        <h3>${esc(R.title)}</h3>
+        <p>${esc(R.desc)} ${st ? `<b style="color:#d4920a">${"★".repeat(st)}${"☆".repeat(3 - st)}</b>` : ""}</p>
+      </div>
+      <button class="btn primary rbGo" type="button">도전하기 ▶</button>
+    </div>
+    <div class="rbRankBar">
+      <div class="rbRankTitle"><span>🏆</span><b>실시간 랭킹</b><small>${esc(R.rule)}</small></div>
+      <div class="row" style="gap:6px">
+        <span class="seg">${[["today", "오늘"], ["all", "전체"]].map(([p, t]) => `<button type="button" data-p="${p}" class="${s.period === p ? "on" : ""}">${t}</button>`).join("")}</span>
+        <button type="button" class="btn ghost sm rbRe" aria-label="새로고침">↻</button>
+      </div>
+    </div>
+    <ol class="rbList"><li class="rbMsg">순위를 불러오는 중…</li></ol>`;
+    box.querySelector(".rbGo").onclick = () => openActivity(R.game);
+    box.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { s.period = b.dataset.p; renderBoards(false); });
+    box.querySelector(".rbRe").onclick = () => renderBoards(true);
+
+    const list = box.querySelector(".rbList");
+    const want = `${R.game}|${s.period}`; box.dataset.want = want;
+    rankFetch(R.game, s.period, force).then(entry => {
+      if (box.dataset.want !== want) return;
+      const rows = entry.rows.slice(0, 10);
+      if (!rows.length) {
+        list.innerHTML = `<li class="rbMsg">${s.period === "today" ? "오늘" : "아직"} 기록이 없어요. 첫 번째 1등에 도전해 봐요!</li>`;
+        return;
+      }
+      let rk = 0, prev = null;
+      list.innerHTML = rows.map((r, i) => {
+        if (!prev || r.score !== prev.score || r.time !== prev.time) rk = i + 1; prev = r;
+        const me = DATA.nick && r.name === DATA.nick;
+        const m = rk === 1 ? "🥇" : rk === 2 ? "🥈" : rk === 3 ? "🥉" : rk;
+        return `<li class="${me ? "me" : ""}"><span class="rk">${m}</span><span class="nk">${esc(r.name)}${me ? " (나)" : ""}</span><span class="sc">${R.fmt(r)}</span></li>`;
+      }).join("");
+    }).catch(() => {
+      if (box.dataset.want === want) list.innerHTML = `<li class="rbMsg">순위를 불러오지 못했어요. ↻ 버튼을 눌러 다시 확인해 주세요.</li>`;
+    });
+  });
+}
+
+let pledgePeriod = "today", pledgeIcon = "🌱", pledgeCache = {};
+const PLEDGE_ICONS = ["🌱", "🌸", "🍀", "🌻", "🦋", "🐢", "🐻‍❄️", "🌍"];
+const QUICK_PLEDGES = [
+  "투명 페트병 라벨 떼고 찌그러뜨려 버리기",
+  "급식 먹을 만큼만 담아 잔반 남기지 않기",
+  "가까운 거리는 걷거나 자전거 타기",
+  "안 쓰는 교실 불·컴퓨터 꼭 끄기",
+  "일회용 컵 대신 텀블러 사용하기"
+];
+
+function initPledgeUI() {
+  const ic = $("pledgeIcons");
+  ic.innerHTML = PLEDGE_ICONS.map(e => `<button type="button" class="${e === pledgeIcon ? "on" : ""}" data-ic="${e}">${e}</button>`).join("");
+  ic.querySelectorAll("button").forEach(b => b.onclick = () => {
+    pledgeIcon = b.dataset.ic;
+    ic.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    sfx.pop();
+  });
+  const ch = $("pledgeChips");
+  ch.innerHTML = QUICK_PLEDGES.map(t => `<button type="button">${esc(t)}</button>`).join("");
+  ch.querySelectorAll("button").forEach(b => b.onclick = () => { $("pledgeInput").value = b.textContent; $("pledgeInput").focus(); });
+  $("pledgeSeg").querySelectorAll("button").forEach(b => b.onclick = () => {
+    pledgePeriod = b.dataset.p;
+    $("pledgeSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    renderPledges(false);
+  });
+  $("pledgeRefreshBtn").onclick = () => renderPledges(true);
+  $("pledgeSubmitBtn").onclick = submitPledge;
+  $("pledgeInput").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) submitPledge(); });
+}
+
+function drawForest(rows) {
+  const board = $("forestBoard");
+  if (!rows || !rows.length) {
+    board.innerHTML = `<div class="muted" style="grid-column:1/-1;text-align:center;padding:18px">아직 심어진 다짐이 없어요. 첫 번째 새싹을 심어 주세요! 🌱</div>`;
+    return;
+  }
+  board.innerHTML = rows.map(r => {
+    const me = DATA.nick && r.name === DATA.nick;
+    return `<div class="leafCard ${me ? "me" : ""}">
+      <div class="leafHead"><span>${esc(r.icon || "🌱")}</span><span>${esc(r.name)}${me ? " (나)" : ""}</span></div>
+      <div class="leafTxt">${esc(r.text)}</div>
+      <div class="leafDate">${esc(r.date || "")}</div>
+    </div>`;
+  }).join("");
+}
+
+async function renderPledges(force) {
+  const c = pledgeCache[pledgePeriod];
+  if (!force && c && Date.now() - c.t < 20000) {
+    $("pledgeNote").textContent = `${pledgePeriod === "today" ? "오늘" : "지금까지"} ${c.rows.length}그루의 다짐이 자라고 있어요!`;
+    drawForest(c.rows);
+    return;
+  }
+  $("pledgeNote").textContent = "우리 반 다짐 숲을 불러오는 중…";
+  try {
+    const j = await fetch(`${RANK_URL}?type=pledge&period=${pledgePeriod}`).then(r => r.json());
+    if (!j || !j.ok) throw 0;
+    pledgeCache[pledgePeriod] = { t: Date.now(), rows: j.rows || [] };
+    $("pledgeNote").textContent = `${pledgePeriod === "today" ? "오늘" : "지금까지"} ${(j.rows || []).length}그루의 다짐이 자라고 있어요!`;
+    drawForest(j.rows || []);
+  } catch {
+    $("pledgeNote").textContent = "다짐 숲을 불러오지 못했어요. ↻ 새로고침을 눌러 주세요.";
+  }
+}
+
+async function submitPledge() {
+  const text = $("pledgeInput").value.replace(/\s+/g, " ").trim();
+  if (!text) { $("pledgeNote").textContent = "실천할 다짐을 적어 주세요!"; $("pledgeInput").focus(); return; }
+  if (!DATA.nick) { askNick(() => submitPledge()); return; }
+  const btn = $("pledgeSubmitBtn"); btn.disabled = true;
+  $("pledgeNote").textContent = "다짐을 숲에 심는 중이에요…";
+  try {
+    const j = await fetch(RANK_URL, {
+      method: "POST",
+      body: JSON.stringify({ type: "pledge", name: DATA.nick, icon: pledgeIcon, text })
+    }).then(r => r.json());
+    if (!j || !j.ok) throw 0;
+    DATA.pledge = text;
+    addSprouts(3);
+    $("pledgeInput").value = "";
+    pledgeCache.all = { t: Date.now(), rows: j.rowsAll || [] };
+    pledgeCache.today = { t: Date.now(), rows: j.rowsToday || [] };
+    const shown = pledgePeriod === "today" ? (j.rowsToday || []) : (j.rowsAll || []);
+    $("pledgeNote").textContent = `🌳 다짐을 심고 🌱 새싹 +3개를 받았어요! (총 ${shown.length}그루)`;
+    drawForest(shown);
+    sfx.fanfare();
+  } catch {
+    $("pledgeNote").textContent = "저장에 실패했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* ================= 활동 스테이지 관리 ================= */
+function stopStage() {
+  if (!curCtx) return;
+  curCtx.alive = false;
+  curCtx.timers.forEach(clearInterval);
+  curCtx.timeouts.forEach(clearTimeout);
+  curCtx.rafs.forEach(cancelAnimationFrame);
+  curCtx.cleanups.forEach(fn => { try { fn(); } catch {} });
+  curCtx = null;
+}
+
+function openActivity(id) {
+  const act = ACTIVITIES.find(x => x.id === id);
+  if (!act) return;
+  stopStage();
+  $("home").hidden = true;
+  $("stage").hidden = false;
+  $("sSkill").textContent = act.skill;
+  $("sTitle").textContent = act.title;
+  $("hud").innerHTML = "";
+  $("sBody").innerHTML = "";
+  window.scrollTo(0, 0);
+
+  const ctx = {
+    alive: true,
+    body: $("sBody"),
+    hud: $("hud"),
+    timers: [], timeouts: [], rafs: [], cleanups: [],
+    interval(fn, ms) { const t = setInterval(() => { if (ctx.alive) fn(); }, ms); ctx.timers.push(t); return t; },
+    later(fn, ms) { const t = setTimeout(() => { if (ctx.alive) fn(); }, ms); ctx.timeouts.push(t); return t; },
+    on(el, ev, fn) { el.addEventListener(ev, fn); ctx.cleanups.push(() => el.removeEventListener(ev, fn)); },
+    done(stars, msg, rankPayload) {
+      if (!ctx.alive) return;
+      stopStage();
+      finishActivity(act, stars, msg, rankPayload);
+    }
+  };
+  curCtx = ctx;
+  act.run(ctx);
+}
+
+function closeStage() {
+  stopStage();
+  $("stage").hidden = true;
+  $("home").hidden = false;
+  renderCards();
+  updateTopStatus();
+  renderBoards(false);
+}
+
+async function finishActivity(act, stars, msg, rankPayload) {
+  const prev = DATA.stars[act.id] || 0;
+  const gain = prev === 0 ? 5 : (stars > prev ? 3 : 2);
+  DATA.stars[act.id] = Math.max(prev, stars);
+  addSprouts(gain);
+  sfx.fanfare();
+
+  const body = $("sBody");
+  body.innerHTML = `<div class="doneCard">
+    <div class="doneStars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+    <h3>${esc(act.title)} 완료! 🎉</h3>
+    <p style="margin:0;font-size:17px">${esc(msg)}</p>
+    <div class="doneSprout">🌱 새싹 +${gain}개 획득! (보유 ${DATA.sprouts}개)</div>
+    <div id="doneRankArea" class="stack" style="width:100%;align-items:center"></div>
+    <div class="row" style="justify-content:center;margin-top:6px">
+      <button class="btn hot" type="button" id="againBtn">다시 하기</button>
+      <button class="btn primary" type="button" id="goHomeBtn">놀이터로 돌아가기</button>
+    </div>
+  </div>`;
+  body.querySelector("#againBtn").onclick = () => openActivity(act.id);
+  body.querySelector("#goHomeBtn").onclick = closeStage;
+
+  if (rankPayload) {
+    submitRankInDone(act, rankPayload, body.querySelector("#doneRankArea"));
+  }
+}
+
+async function submitRankInDone(act, rec, area) {
+  if (!DATA.nick) {
+    area.innerHTML = `<div class="note">🏆 별명을 적으면 이 기록이 실시간 구글 시트 랭킹에 올라가요!</div>
+      <button class="btn gold sm" type="button" id="setNickRank">별명 정하고 랭킹 올리기</button>`;
+    area.querySelector("#setNickRank").onclick = () => askNick(() => submitRankInDone(act, rec, area));
+    return;
+  }
+  area.innerHTML = `<p class="note">🏆 <b>${esc(DATA.nick)}</b>의 기록을 구글 시트 랭킹에 올리는 중…</p>`;
+  try {
+    const j = await fetch(RANK_URL, {
+      method: "POST",
+      body: JSON.stringify({ game: rec.game, name: DATA.nick, score: rec.score, time: rec.time })
+    }).then(r => r.json());
+    if (!j || !j.ok) throw 0;
+    rbCache[`${rec.game}|all`] = { t: Date.now(), rows: j.rowsAll || [], total: Number(j.totalAll || 0) };
+    rbCache[`${rec.game}|today`] = { t: Date.now(), rows: j.rowsToday || [], total: Number(j.totalToday || 0) };
+    const R = Object.values(RANK_CFG).find(x => x.game === rec.game);
+    const list = (j.rowsAll || []).slice(0, 10);
+    let rk = 0, prev = null;
+    const trs = list.map((r, i) => {
+      if (!prev || r.score !== prev.score || r.time !== prev.time) rk = i + 1; prev = r;
+      const me = r.name === DATA.nick;
+      const m = rk === 1 ? "🥇 " : rk === 2 ? "🥈 " : rk === 3 ? "🥉 " : "";
+      return `<tr class="${me ? "me" : ""}"><td>${m}${rk}</td><td>${esc(r.name)}${me ? " (나)" : ""}</td><td class="num">${R ? R.fmt(r) : r.score}</td></tr>`;
+    }).join("");
+    area.innerHTML = `<div class="rankBadge">🏆 전체 ${j.rankAll}등 / ${j.totalAll}명 · 오늘 ${j.rankToday}등!</div>
+      <p class="note">구글 시트에 저장됐어요! (학생마다 가장 좋은 기록으로 순위가 정해져요)</p>
+      <table class="miniTbl"><thead><tr><th>순위</th><th>이름</th><th class="num">최고 기록</th></tr></thead><tbody>${trs}</tbody></table>`;
+  } catch {
+    area.innerHTML = `<p class="note warn">구글 시트 랭킹에 올리지 못했어요. 인터넷 연결을 확인해 주세요.</p>`;
+  }
+}
+
+/* ================================================================
+   1구역: 기후 실험실 (온도 필터 · 온실효과 · 한반도 지도 · OX 퀴즈)
+   ================================================================ */
+const TEMP_STAGES = [
+  { t:"+1.2°C", title:"지금의 지구", text:"산업화 이전(약 150년 전)보다 지구는 이미 1°C 넘게 따뜻해졌어요. 아직 바다와 숲에는 많은 생물이 살고 있지만, 여기저기 사람이 버린 쓰레기가 보이네요.", lost:[] },
+  { t:"+1.5°C", title:"산호초가 하얗게 변해요", text:"지구가 1.5°C 따뜻해지면 바닷물이 뜨거워져 전 세계 산호초의 70~90%가 사라질 수 있어요. 산호초에 기대어 사는 물고기와 문어도 집을 잃어요.", lost:["산호초 일부","열대 물고기","문어","새우"] },
+  { t:"+2°C", title:"북극의 얼음이 녹아요", text:"2°C가 되면 산호초는 99% 넘게 사라질 수 있어요. 북극 바다얼음이 녹아 북극곰과 물범이 살 곳을 잃고, 바다거북도 힘들어져요.", lost:["남은 산호초","바다 물고기","바다거북","오징어","북극 바다얼음","북극곰","물범"] },
+  { t:"+3°C", title:"꽃과 곤충, 펭귄이 줄어요", text:"꽃 피는 시기와 꿀벌 활동 시기가 어긋나고 가뭄이 심해져 숲의 열매도 줄어요. 남극 얼음도 줄어 펭귄이 새끼를 키울 곳을 잃어요.", lost:["꿀벌","꽃","숲의 열매","무당벌레","개구리","남극 바다얼음","펭귄"] },
+  { t:"+4°C", title:"숲이 메말라요", text:"긴 가뭄과 큰 산불로 숲이 버티기 어려워져요. 숲의 새, 부엉이, 다람쥐, 여우, 나비도 갈 곳이 없어져요.", lost:["숲","하늘의 새","다람쥐","여우","나비"] },
+  { t:"+5°C", title:"그리고 끝까지 남은 것", text:"많은 생물이 사라진 뜨거운 지구가 되었어요. 그런데 생물은 모두 사라졌는데, 우리가 버린 쓰레기는 그대로 남아 있어요.", lost:["사슴","토끼","돌고래","고래","상어","게"] }
+];
+const TEMP_SPRITES = [
   {img:"coral",x:20,y:91,w:9,g:1},{img:"coral",x:31,y:94,w:7,g:1},{img:"coral",x:65,y:92,w:8,g:2},
   {img:"clownfish",x:24,y:79,w:6,g:1},{img:"octopus",x:41,y:85,w:8.5,g:1},{e:"🦐",x:50,y:92,g:1},
   {e:"🐟",x:37,y:70,g:2},{e:"🐡",x:56,y:83,g:2},{img:"turtle",x:30,y:67,w:9,g:2},{e:"🦑",x:52,y:72,g:2},
-  {e:"🦦",x:44,y:60,g:3},{e:"🦆",x:64,y:59,g:4},
-  {img:"whale",x:66,y:70,w:17,g:5,flip:1},{e:"🐬",x:73,y:62,g:5},{e:"🦈",x:14,y:88,g:5},{e:"🦞",x:58,y:96,g:5},{e:"🦀",x:72,y:96,g:5},
-  // 북극 얼음
+  {img:"whale",x:66,y:70,w:17,g:5,flip:1},{e:"🐬",x:73,y:62,g:5},{e:"🦈",x:14,y:88,g:5},{e:"🦀",x:72,y:96,g:5},
   {img:"bear",x:8,y:36,w:10.5,g:2},{img:"seal",x:18.5,y:51,w:8,g:2},
-  // 남극 얼음
   {img:"penguin",x:36,y:51,w:3.8,g:3},{img:"penguin",x:41,y:50.5,w:4.4,g:3},{img:"penguin",x:46,y:52,w:3,g:3},
-  // 하늘을 나는 새 (dir 1 = 오른쪽, -1 = 왼쪽 / dur = 가로지르는 시간 / flap = 날갯짓 속도)
-  {img:"bird",x:0,y:17,w:5,g:4,fly:{dir:1,dur:21,delay:-6,flap:.42}},
-  {img:"bird",x:0,y:26,w:4,g:4,fly:{dir:-1,dur:14,delay:-3,flap:.28}},
-  {svg:"birdYellow",x:0,y:9,w:4.5,g:4,fly:{dir:1,dur:31,delay:-19,flap:.55}},
-  {svg:"gull",x:0,y:21,w:6.5,g:5,fly:{dir:-1,dur:26,delay:-14,flap:.75}},
-  {img:"bird",x:0,y:13,w:3,g:4,fly:{dir:1,dur:17,delay:-11,flap:.32}},
-  {img:"butterfly",x:68,y:44,w:4,g:4},
-  // 숲 (뒤 나무부터)
-  {img:"pine",x:80,y:36,w:8,g:4},{img:"oak",x:93,y:30,w:15,g:4},
-  // 숲의 열매
-  {e:"🍎",x:89,y:25,g:3,fruit:1},{e:"🍊",x:96,y:22,g:3,fruit:1},{e:"🍎",x:93,y:33,g:3,fruit:1},{e:"🍒",x:98,y:31,g:3,fruit:1},
-  {e:"🍎",x:92,y:19,g:3,fruit:1},{e:"🍊",x:88,y:32,g:3,fruit:1},{e:"🍎",x:97,y:38,g:3,fruit:1},
-  {svg:"owl",x:90,y:38,w:3.4,g:4},{e:"🐿️",x:83,y:46,g:4},
-  // 들판
-  {img:"sunflower",x:75,y:49,w:4.2,g:3},{e:"🌼",x:71,y:53,g:3},{e:"🌷",x:79,y:53,g:3},
-  {img:"bee",x:73,y:38,w:3.2,g:3},{img:"bee",x:84,y:42,w:2.6,g:3},{e:"🐞",x:83,y:55,g:3},{e:"🐛",x:87,y:54,g:3},
-  {svg:"frog",x:66,y:55,w:3.2,g:3},
-  {e:"🦎",x:91,y:54,g:4},{e:"🦔",x:95,y:53,g:4},
-  {img:"fox",x:94,y:47,w:6.5,g:4,flip:1},{img:"deer",x:85,y:48,w:8,g:5,flip:1},
-  {e:"🐌",x:77,y:56,g:5},{e:"🐁",x:98,y:55,g:5},{e:"🐜",x:89,y:64,g:5},{e:"🐇",x:80,y:49,g:5},
-  // 땅속
-  {svg:"mole",x:93,y:80,w:6.5,g:5}
+  {img:"bird",x:0,y:17,w:5,g:4,fly:{dir:1,dur:20,delay:-6,flap:.42}},{img:"bird",x:0,y:25,w:4,g:4,fly:{dir:-1,dur:15,delay:-3,flap:.3}},
+  {img:"butterfly",x:68,y:44,w:4,g:4},{img:"pine",x:80,y:36,w:8,g:4},{img:"oak",x:93,y:30,w:15,g:4},
+  {e:"🍎",x:89,y:25,g:3,fruit:1},{e:"🍊",x:96,y:22,g:3,fruit:1},{e:"🍒",x:97,y:33,g:3,fruit:1},
+  {e:"🐿️",x:83,y:46,g:4},{img:"sunflower",x:75,y:49,w:4.2,g:3},{e:"🌼",x:71,y:53,g:3},
+  {img:"bee",x:73,y:38,w:3.2,g:3},{img:"bee",x:84,y:42,w:2.6,g:3},{e:"🐞",x:83,y:55,g:3},{e:"🐸",x:66,y:55,g:3},
+  {img:"fox",x:94,y:47,w:6.5,g:4,flip:1},{img:"deer",x:85,y:48,w:8,g:5,flip:1},{e:"🐇",x:80,y:49,g:5}
 ];
-/* 날아가는 새 그림 (날개 색, 몸 색, 배 색, 부리 색) */
-const flyBird=(wing,body,belly,beak)=>`<svg viewBox="0 0 80 50" aria-hidden="true">
-    <path class="flap" d="M40 25 Q28 -2 6 4 Q22 12 30 27 Z" fill="${wing}"/>
-    <path d="M26 28 L6 20 L9 36 Z" fill="${wing}"/>
-    <ellipse cx="40" cy="29" rx="17" ry="9" fill="${body}"/>
-    <ellipse cx="42" cy="32" rx="10" ry="5" fill="${belly}"/>
-    <circle cx="57" cy="23" r="8.5" fill="${body}"/>
-    <path d="M64 21 L74 24 L64 27 Z" fill="${beak}"/>
-    <circle cx="59" cy="21" r="1.9" fill="#1d2a33"/>
-    <path class="flap" d="M44 26 Q46 4 30 0 Q38 14 36 28 Z" fill="${wing}" opacity=".85"/>
-  </svg>`;
-const sitBird=(body,dark,belly,beak)=>`<svg viewBox="0 0 40 32" aria-hidden="true">
-    <path d="M6 18 L0 12 L2 22 Z" fill="${dark}"/>
-    <ellipse cx="17" cy="19" rx="12" ry="9" fill="${body}"/>
-    <ellipse cx="19" cy="22" rx="7" ry="5" fill="${belly}"/>
-    <circle cx="28" cy="12" r="6.5" fill="${body}"/>
-    <path d="M33.5 11 L40 13 L33.5 15 Z" fill="${beak}"/>
-    <circle cx="30" cy="10.5" r="1.4" fill="#1d2a33"/>
-    <path d="M15 27 v4 M20 27 v4" stroke="#6b4a2b" stroke-width="1.6" stroke-linecap="round"/>
-  </svg>`;
-/* 직접 그린 그림 */
-const SVGS = {
-  bear:`<svg viewBox="0 0 90 100" aria-hidden="true">
-    <g stroke="#22426b" stroke-width="2.2" stroke-linejoin="round" fill="#f7f4ea">
-      <ellipse cx="19" cy="89" rx="12.5" ry="7.5"/><ellipse cx="71" cy="89" rx="12.5" ry="7.5"/>
-      <path d="M45 40 C21 40 11 62 13 80 C15 93 75 93 77 80 C79 62 69 40 45 40 Z"/>
-    </g>
-    <ellipse cx="45" cy="76" rx="20" ry="13" fill="#e6eef5"/>
-    <ellipse cx="17" cy="90" rx="5" ry="3.4" fill="#cfe0ef"/><ellipse cx="73" cy="90" rx="5" ry="3.4" fill="#cfe0ef"/>
-    <g stroke="#22426b" stroke-width="2.2" stroke-linejoin="round" fill="#f7f4ea">
-      <rect x="27" y="75" width="13.5" height="21" rx="6.75"/><rect x="49.5" y="75" width="13.5" height="21" rx="6.75"/>
-      <circle cx="23" cy="13" r="8.5"/><circle cx="67" cy="13" r="8.5"/>
-      <ellipse cx="45" cy="31" rx="25" ry="21.5"/>
-    </g>
-    <circle cx="23.5" cy="13.5" r="4.6" fill="#bcd6ee"/><circle cx="66.5" cy="13.5" r="4.6" fill="#bcd6ee"/>
-    <path d="M30.75 95 v-4 M33.75 95.5 v-4.5 M36.75 95 v-4 M53.25 95 v-4 M56.25 95.5 v-4.5 M59.25 95 v-4" stroke="#22426b" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M20 58 l-3 5 M23 55 l-2 6 M70 58 l3 5 M67 55 l2 6" stroke="#9fb4c9" stroke-width="1.3" stroke-linecap="round"/>
-    <ellipse cx="45" cy="40" rx="12" ry="9" fill="#dbe6ef"/>
-    <path d="M39 35 Q45 32 51 35 Q49.5 41.5 45 42.5 Q40.5 41.5 39 35 Z" fill="#1d2a3a"/>
-    <path d="M45 42.5 v2 M40 45 q5 5 10 0" fill="none" stroke="#1d2a3a" stroke-width="1.6" stroke-linecap="round"/>
-    <ellipse cx="35.5" cy="27" rx="2.8" ry="3.4" fill="#1d2a3a"/><ellipse cx="54.5" cy="27" rx="2.8" ry="3.4" fill="#1d2a3a"/>
-    <circle cx="36.5" cy="25.8" r="1" fill="#fff"/><circle cx="55.5" cy="25.8" r="1" fill="#fff"/>
-    <path d="M31.5 20.5 q3 -2 6 0 M52.5 20.5 q3 -2 6 0" fill="none" stroke="#22426b" stroke-width="1.3" stroke-linecap="round"/>
-  </svg>`,
-  mole:`<svg viewBox="0 0 90 40" aria-hidden="true">
-    <ellipse cx="45" cy="22" rx="44" ry="15" fill="#3e2a1a"/>
-    <path d="M2 22 Q-8 30 -20 26" stroke="#3e2a1a" stroke-width="9" fill="none" stroke-linecap="round"/>
-    <path d="M20 23 q-6 1 -9 -2" stroke="#3b3a40" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <ellipse cx="42" cy="24" rx="22" ry="12" fill="#45444c"/>
-    <ellipse cx="38" cy="20" rx="12" ry="5" fill="#5a5962" opacity=".7"/>
-    <ellipse cx="66" cy="22" rx="8" ry="5" fill="#f2a3b3"/>
-    <circle cx="73.5" cy="21" r="2.4" fill="#e07a92"/>
-    <circle cx="57" cy="19" r="1.3" fill="#111"/>
-    <ellipse cx="55" cy="32" rx="7" ry="4" fill="#f2a3b3"/><ellipse cx="32" cy="33" rx="6" ry="3.5" fill="#f2a3b3"/>
-    <path d="M59 34 l3 2 M57 35 l2 3 M54 35.5 l1 3" stroke="#d98297" stroke-width="1.1" stroke-linecap="round"/>
-    <circle cx="80" cy="30" r="1.5" fill="#6b4a2f"/><circle cx="84" cy="25" r="1" fill="#6b4a2f"/><circle cx="12" cy="31" r="1.3" fill="#6b4a2f"/>
-  </svg>`,
-  penguin:`<svg viewBox="0 0 60 82" aria-hidden="true">
-    <ellipse cx="22" cy="78" rx="8" ry="3.5" fill="#f39a1e"/><ellipse cx="38" cy="78" rx="8" ry="3.5" fill="#f39a1e"/>
-    <ellipse cx="9" cy="46" rx="5" ry="15" fill="#22303a" transform="rotate(18 9 46)"/>
-    <ellipse cx="51" cy="46" rx="5" ry="15" fill="#22303a" transform="rotate(-18 51 46)"/>
-    <ellipse cx="30" cy="45" rx="21" ry="32" fill="#22303a"/>
-    <ellipse cx="30" cy="52" rx="14" ry="23" fill="#fbfdff"/>
-    <ellipse cx="30" cy="27" rx="12" ry="9" fill="#fbfdff"/>
-    <circle cx="25" cy="25" r="2.6" fill="#1d2a33"/><circle cx="35" cy="25" r="2.6" fill="#1d2a33"/>
-    <circle cx="25.8" cy="24.2" r=".8" fill="#fff"/><circle cx="35.8" cy="24.2" r=".8" fill="#fff"/>
-    <path d="M26 30 L34 30 L30 35 Z" fill="#f39a1e"/>
-    <circle cx="21" cy="31" r="2.4" fill="#ffc4cf" opacity=".8"/><circle cx="39" cy="31" r="2.4" fill="#ffc4cf" opacity=".8"/>
-  </svg>`,
-  fox:`<svg viewBox="0 0 70 90" aria-hidden="true">
-    <path d="M48 82 Q74 74 66 46 Q60 66 44 72 Z" fill="#e8772e"/>
-    <path d="M66 46 Q70 56 66 62 Q62 54 64 48 Z" fill="#fff7ee"/>
-    <ellipse cx="35" cy="64" rx="18" ry="22" fill="#e8772e"/>
-    <ellipse cx="35" cy="67" rx="10" ry="16" fill="#fff7ee"/>
-    <ellipse cx="27" cy="86" rx="6.5" ry="4" fill="#3a2a22"/><ellipse cx="43" cy="86" rx="6.5" ry="4" fill="#3a2a22"/>
-    <path d="M13 4 L22 27 L31 20 Z" fill="#e8772e"/><path d="M57 4 L48 27 L39 20 Z" fill="#e8772e"/>
-    <path d="M16 10 L22 23 L27 19 Z" fill="#3a2a22"/><path d="M54 10 L48 23 L43 19 Z" fill="#3a2a22"/>
-    <ellipse cx="35" cy="31" rx="20" ry="16" fill="#e8772e"/>
-    <path d="M15 31 Q35 56 55 31 Q47 43 35 45 Q23 43 15 31 Z" fill="#fff7ee"/>
-    <circle cx="27.5" cy="28" r="2.5" fill="#1d2a33"/><circle cx="42.5" cy="28" r="2.5" fill="#1d2a33"/>
-    <circle cx="28.3" cy="27.2" r=".8" fill="#fff"/><circle cx="43.3" cy="27.2" r=".8" fill="#fff"/>
-    <circle cx="35" cy="40" r="2.7" fill="#1d2a33"/>
-  </svg>`,
-  frog:`<svg viewBox="0 0 70 58" aria-hidden="true">
-    <ellipse cx="11" cy="47" rx="12" ry="7" fill="#3f9a3a"/><ellipse cx="59" cy="47" rx="12" ry="7" fill="#3f9a3a"/>
-    <ellipse cx="35" cy="39" rx="22" ry="16" fill="#5cb85a"/>
-    <ellipse cx="35" cy="29" rx="23" ry="12" fill="#5cb85a"/>
-    <circle cx="22" cy="16" r="9" fill="#5cb85a"/><circle cx="48" cy="16" r="9" fill="#5cb85a"/>
-    <circle cx="22" cy="15" r="6" fill="#fff"/><circle cx="48" cy="15" r="6" fill="#fff"/>
-    <circle cx="22.5" cy="15.5" r="3.2" fill="#1d2a33"/><circle cx="47.5" cy="15.5" r="3.2" fill="#1d2a33"/>
-    <ellipse cx="35" cy="44" rx="13" ry="9" fill="#d7f0c4"/>
-    <path d="M24 30 q11 8 22 0" fill="none" stroke="#2c6b29" stroke-width="2" stroke-linecap="round"/>
-    <circle cx="19" cy="30" r="3" fill="#ffb3c1" opacity=".7"/><circle cx="51" cy="30" r="3" fill="#ffb3c1" opacity=".7"/>
-    <ellipse cx="25" cy="54" rx="7" ry="3.2" fill="#3f9a3a"/><ellipse cx="45" cy="54" rx="7" ry="3.2" fill="#3f9a3a"/>
-  </svg>`,
-  owl:`<svg viewBox="0 0 50 64" aria-hidden="true">
-    <path d="M10 10 L14 2 L19 9 Z M40 10 L36 2 L31 9 Z" fill="#7a5530"/>
-    <ellipse cx="25" cy="35" rx="18" ry="23" fill="#8b6239"/>
-    <ellipse cx="25" cy="42" rx="11" ry="14" fill="#e8c999"/>
-    <circle cx="17" cy="22" r="8" fill="#fff4dc"/><circle cx="33" cy="22" r="8" fill="#fff4dc"/>
-    <circle cx="17" cy="22" r="4" fill="#1d2a33"/><circle cx="33" cy="22" r="4" fill="#1d2a33"/>
-    <circle cx="18.2" cy="20.8" r="1.2" fill="#fff"/><circle cx="34.2" cy="20.8" r="1.2" fill="#fff"/>
-    <path d="M22 28 L28 28 L25 33 Z" fill="#f0a020"/>
-    <path d="M17 64 v-6 M20 64 v-6 M30 64 v-6 M33 64 v-6" stroke="#f0a020" stroke-width="2.4" stroke-linecap="round"/>
-  </svg>`,
-  tree:`<svg viewBox="0 0 100 130" aria-hidden="true">
-    <path d="M44 130 L46 80 Q40 72 32 67 L35 63 Q43 68 48 73 L49 58 L54 58 L55 75 Q62 67 70 64 L72 68 Q62 73 57 82 L58 130 Z" fill="#7a5230"/>
-    <path d="M47 92 Q32 88 12 90 L12 94.5 Q32 93.5 47 98 Z" fill="#7a5230"/>
-    <circle cx="50" cy="36" r="31" fill="#3f8f3a"/>
-    <circle cx="24" cy="47" r="20" fill="#3f8f3a"/><circle cx="76" cy="47" r="20" fill="#3f8f3a"/>
-    <circle cx="36" cy="22" r="18" fill="#4ea446"/><circle cx="64" cy="22" r="18" fill="#4ea446"/>
-    <circle cx="50" cy="50" r="21" fill="#4ea446"/>
-    <circle cx="28" cy="36" r="12" fill="#5dbb52"/><circle cx="68" cy="34" r="13" fill="#5dbb52"/><circle cx="50" cy="13" r="12" fill="#5dbb52"/>
-    <circle cx="44" cy="38" r="7" fill="#6cc85f" opacity=".8"/>
-  </svg>`,
-  birdRed: flyBird("#b8282a","#e0403a","#ff9b86","#f5a623"),
-  birdBlue: flyBird("#2a6fb3","#3a95dd","#dff1ff","#f5a623"),
-  birdYellow: flyBird("#d9a30f","#f2c21b","#fff6cf","#e2731c"),
-  gull: flyBird("#8a99a6","#fbfdff","#ffffff","#f5c518"),
-  sitBlue: sitBird("#3a95dd","#2f7fc4","#dff1ff","#f5a623"),
-  sitYellow: sitBird("#f2c21b","#d9a30f","#fff6cf","#e2731c")
-};
-/* 사람이 버린 쓰레기: a는 나타나는 단계 (점점 쌓여요) */
-const TRASH = [
+const TEMP_TRASH = [
   {img:"t_bottle",w:5,x:37,y:61,a:0},{img:"t_cup",w:4.6,x:66,y:93,a:0},{img:"t_bag",w:6,x:10,y:62,a:0},
   {img:"t_can",w:4,x:17,y:93,a:1},{img:"t_wrap",w:4,x:80,y:88,a:1},
-  {img:"t_bag",w:6,x:44,y:66,a:2},{img:"t_wrap",w:4.6,x:54,y:75,a:2},{img:"t_box",w:5,x:40,y:85,a:2},
-  {img:"t_bottle",w:5,x:52,y:80,a:3},{img:"t_cup",w:4.6,x:10,y:84,a:3},{img:"t_box",w:5.6,x:86,y:92,a:3},{img:"t_bag",w:5,x:28,y:32,a:3},{img:"t_can",w:3.4,x:59,y:87,a:3},
-  {img:"t_bag",w:6,x:78,y:93,a:4},{img:"t_tire",w:7,x:69,y:87,a:4},{img:"t_wrap",w:4,x:36,y:79,a:4},{img:"t_glass",w:4.6,x:88,y:77,a:4},{img:"t_bottle",w:4.4,x:25,y:63,a:4},
-  {img:"t_cup",w:4.6,x:45,y:93,a:5},{img:"t_bottle",w:5,x:5,y:93,a:5},{img:"t_bag",w:6,x:57,y:93,a:5},{img:"t_glass",w:5.6,x:3,y:87,a:5},{img:"t_wrap",w:4.6,x:96,y:66,a:5},
-  {img:"t_cup",w:4.4,x:58,y:62,a:5},{img:"t_bag",w:5,x:30,y:90,a:5},{img:"t_bottle",w:4,x:50,y:88,a:5},{img:"t_net",w:8,x:16,y:70,a:5}
+  {img:"t_bag",w:6,x:44,y:66,a:2},{img:"t_box",w:5,x:40,y:85,a:2},
+  {img:"t_bottle",w:5,x:52,y:80,a:3},{img:"t_cup",w:4.6,x:10,y:84,a:3},{img:"t_box",w:5.6,x:86,y:92,a:3},
+  {img:"t_tire",w:7,x:69,y:87,a:4},{img:"t_glass",w:4.6,x:88,y:77,a:4},{img:"t_bottle",w:4.4,x:25,y:63,a:4},
+  {img:"t_cup",w:4.6,x:45,y:93,a:5},{img:"t_bag",w:6,x:57,y:93,a:5},{img:"t_net",w:8,x:16,y:70,a:5},{img:"t_bottle",w:5,x:5,y:93,a:5}
 ];
-const PAL = {
-  sky:["#8fd3ff","#a7d6f0","#c9d6c9","#efc58e","#f39a62","#d9583a"],
-  sky2:["#d8f1ff","#e6f1f3","#efe7cf","#fbe1b5","#fcc391","#f59060"],
-  sea:["#2384d1","#2e8ec5","#4f97a8","#6a9a98","#7a8f8b","#7d817c"],
-  land:["#6dbb5c","#78b85a","#97b55c","#b8ac63","#b99a68","#a98764"],
-  sun:["#ffd84a","#ffcf3f","#ffbe36","#ffa52e","#ff8a25","#ff5a1f"]
-};
-const scene=$("scene"), spriteEls=[], trashEls=[];
-SPRITES.forEach(s=>{
-  const d=document.createElement("div");
-  d.className="sp"+(s.big?" big":"")+(s.tree?" tree":"")+(s.fruit?" fruit":"")+(s.svg?" art":"")+(s.cls?" "+s.cls:"");
-  if(s.img){ d.classList.add("art"); d.innerHTML=`<img src="img/${s.img}.webp" alt="">`; d.style.width=s.w+"%"; if(s.flip) d.classList.add("flip"); }
-  else if(s.svg){ d.innerHTML=SVGS[s.svg]; d.style.width=s.w+"%"; } else d.textContent=s.e;
-  d.style.left=s.x+"%"; d.style.top=s.y+"%";
-  if(s.fly){
-    const f=s.fly; d.classList.add("flying"); if(f.dir<0) d.classList.add("to-left");
-    d.style.setProperty("--from", f.dir>0?"-8%":"108%");
-    d.style.setProperty("--to", f.dir>0?"108%":"-8%");
-    d.style.setProperty("--dur", f.dur+"s");
-    d.style.setProperty("--delay", f.delay+"s");
-    d.style.setProperty("--flap", f.flap+"s");
-    d.style.setProperty("--bob", (2+Math.random()*2).toFixed(1)+"s");
+const SUN_PAL = ["#ffd84a","#ffcf3f","#ffbe36","#ffa52e","#ff8a25","#ff5a1f"];
+
+ACTIVITIES.push({
+  id: "tempfilter", town: "climate", title: "지구 온도 필터", skill: "기후 관찰", icon: "🌡️",
+  desc: "지구 온도를 +1.2°C에서 +5°C까지 올려 보며 사라지는 생물과 남는 쓰레기를 관찰해요.",
+  run(c) {
+    c.body.innerHTML = `<div class="scene" id="tfScene">
+      <div class="tint" id="tfTint"></div><div class="sun" id="tfSun"></div>
+      <img class="ice" id="tfIce" src="img/ice.webp" alt=""><img class="ice ice2" id="tfIce2" src="img/ice2.webp" alt="">
+      <div class="badge-temp" id="tfBadge">+1.2°C</div>
+    </div>
+    <div class="slider">
+      <label for="tfRange" class="muted">슬라이더를 오른쪽으로 밀어 지구의 온도를 올려 보세요 (+5°C까지 관찰하면 완료!)</label>
+      <input type="range" id="tfRange" min="0" max="5" step="1" value="0">
+      <div class="ticks" id="tfTicks"></div>
+    </div>
+    <div id="tfInfo"></div>
+    <div class="row"><button class="btn ghost" id="tfPrev">◀ 내리기</button><button class="btn hot" id="tfNext">온도 올리기 ▶</button><button class="btn primary" id="tfDone" hidden>🌱 관찰 완료하고 새싹 받기!</button></div>`;
+    const scene = $("tfScene"), sEls = [], tEls = [];
+    TEMP_SPRITES.forEach(s => {
+      const d = document.createElement("div");
+      d.className = "sp" + (s.img ? " art" : "") + (s.fruit ? " fruit" : "") + (s.flip ? " flip" : "");
+      if (s.img) { d.innerHTML = `<img src="img/${s.img}.webp" alt="">`; d.style.width = s.w + "%"; }
+      else d.textContent = s.e;
+      d.style.left = s.x + "%"; d.style.top = s.y + "%";
+      if (s.fly) {
+        d.classList.add("flying"); if (s.fly.dir < 0) d.classList.add("to-left");
+        d.style.setProperty("--from", s.fly.dir > 0 ? "-8%" : "108%");
+        d.style.setProperty("--to", s.fly.dir > 0 ? "108%" : "-8%");
+        d.style.setProperty("--dur", s.fly.dur + "s"); d.style.setProperty("--delay", s.fly.delay + "s");
+        d.style.setProperty("--flap", s.fly.flap + "s"); d.style.setProperty("--bob", "2.6s");
+      }
+      scene.appendChild(d); sEls.push(d);
+    });
+    TEMP_TRASH.forEach((p, i) => {
+      const d = document.createElement("div"); d.className = "sp trash";
+      d.innerHTML = `<img src="img/${p.img}.webp" alt="">`; d.style.width = p.w + "%";
+      d.style.left = p.x + "%"; d.style.top = p.y + "%"; d.style.animationDelay = (i * .35) + "s";
+      scene.appendChild(d); tEls.push(d);
+    });
+    const seen = new Set([0]);
+    const setStage = i => {
+      i = Math.max(0, Math.min(5, i)); seen.add(i);
+      $("tfRange").value = i;
+      $("tfTint").style.opacity = [0, .08, .18, .3, .45, .6][i];
+      const sun = $("tfSun"); sun.style.background = i ? SUN_PAL[i] : "transparent";
+      sun.style.boxShadow = i ? `0 0 ${20 + i * 14}px ${6 + i * 6}px ${SUN_PAL[i]}aa` : "none";
+      sun.style.transform = `scale(${1 + i * .12})`;
+      $("tfIce").style.opacity = i >= 2 ? 0 : (i === 1 ? .85 : 1);
+      $("tfIce2").style.opacity = i >= 3 ? 0 : (i === 2 ? .8 : 1);
+      let alive = 0; TEMP_SPRITES.forEach((s, k) => { const g = i >= s.g; sEls[k].classList.toggle("gone", g); if (!g) alive++; });
+      let tc = 0; TEMP_TRASH.forEach((p, k) => { const on = i >= p.a; tEls[k].classList.toggle("hidden", !on); if (on) tc++; });
+      scene.classList.toggle("final", i === 5);
+      $("tfBadge").textContent = TEMP_STAGES[i].t;
+      const st = TEMP_STAGES[i];
+      $("tfInfo").innerHTML = `<h3>${st.t} · ${st.title}</h3><p style="margin:6px 0">${st.text}</p>
+        <div class="chips">${st.lost.map(l => `<span class="chip lost">사라짐 · ${l}</span>`).join("")}<span class="chip">남은 생물 ${alive}</span><span class="chip trash">쌓인 쓰레기 ${tc}개</span></div>`;
+      $("tfPrev").disabled = i === 0; $("tfNext").disabled = i === 5;
+      if (i === 5) $("tfDone").hidden = false;
+    };
+    TEMP_STAGES.forEach((s, i) => { const b = document.createElement("button"); b.textContent = s.t; b.onclick = () => { sfx.pop(); setStage(i); }; $("tfTicks").appendChild(b); });
+    $("tfRange").oninput = e => setStage(+e.target.value);
+    $("tfPrev").onclick = () => { sfx.pop(); setStage(+$("tfRange").value - 1); };
+    $("tfNext").onclick = () => { sfx.pop(); setStage(+$("tfRange").value + 1); };
+    $("tfDone").onclick = () => c.done(seen.size >= 4 ? 3 : 2, "지구 온도가 올라갈 때 생물과 쓰레기에 어떤 변화가 생기는지 끝까지 관찰했어요!");
+    setStage(0);
   }
-  scene.appendChild(d); spriteEls.push(d);
 });
-TRASH.forEach((p,i)=>{const d=document.createElement("div");d.className="sp trash";d.innerHTML=`<img src="img/${p.img}.webp" alt="">`;d.style.width=p.w+"%";d.style.left=p.x+"%";d.style.top=p.y+"%";d.style.animationDelay=(i*0.37)+"s";scene.appendChild(d);trashEls.push(d);});
-const ticks=$("ticks");
-STAGES.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.t;b.addEventListener("click",()=>setStage(i));ticks.appendChild(b);});
 
-function setStage(i){
-  i=Math.max(0,Math.min(5,i));
-  $("temp").value=i;
-  $("tint").style.opacity=[0,.08,.18,.3,.45,.6][i];
-  const sun=$("sun"); sun.style.background=i?PAL.sun[i]:"transparent"; sun.style.boxShadow=i?`0 0 ${20+i*14}px ${6+i*6}px ${PAL.sun[i]}aa`:"none"; sun.style.transform=`scale(${1+i*0.12})`;
-  const ice=$("ice"); ice.style.opacity=i>=2?0:(i===1?.85:1); ice.style.transform=i>=1?`scale(${i>=2?.2:.82})`:"none";
-  const ice2=$("ice2"); ice2.style.opacity=i>=3?0:(i===2?.8:1); ice2.style.transform=i>=2?`scale(${i>=3?.2:.82})`:"none";
-  let alive=0;
-  SPRITES.forEach((s,k)=>{const g=i>=s.g; spriteEls[k].classList.toggle("gone",g); if(!g) alive++;});
-  let tc=0; TRASH.forEach((p,k)=>{const on=i>=p.a; trashEls[k].classList.toggle("hidden",!on); if(on)tc++;});
-  scene.classList.toggle("final",i===5);
-  $("badgeTemp").textContent=STAGES[i].t;
+ACTIVITIES.push({
+  id: "greenhouse", town: "climate", title: "온실효과 담요 실험실", skill: "기후 원리", icon: "☀️",
+  desc: "자동차·공장과 숲의 비율을 조절해 지구를 덮는 온실가스 담요 두께와 기온 변화를 실험해요.",
+  run(c) {
+    c.body.innerHTML = `<p class="muted" style="margin:0">태양빛은 지구에 들어왔다가 우주로 빠져나가야 해요. 하지만 이산화탄소(CO₂) 담요가 두꺼워지면 열이 갇혀 지구가 뜨거워져요!</p>
+    <div style="border-radius:18px;overflow:hidden;border:2px solid var(--line);background:#0c1e35">
+      <canvas id="ghCv" width="840" height="310" style="width:100%;display:block"></canvas>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+      <div class="slider" style="background:#fff4ee;padding:12px 14px;border-radius:14px;border:1.5px solid #f4c8b4">
+        <label><b>🏭 화석연료 사용 (자동차·석탄발전)</b>: <span id="ghFossilVal">6</span></label>
+        <input type="range" id="ghFossil" min="1" max="10" value="6">
+      </div>
+      <div class="slider" style="background:#eefaf3;padding:12px 14px;border-radius:14px;border:1.5px solid #b5e3c9">
+        <label><b>🌳 숲과 나무 (탄소 흡수원)</b>: <span id="ghTreeVal">4</span></label>
+        <input type="range" id="ghTree" min="1" max="10" value="4">
+      </div>
+    </div>
+    <div id="ghStatus" style="padding:12px 16px;border-radius:14px;background:var(--surface-2);border:2px solid var(--line);font-family:var(--display);font-size:18px;text-align:center"></div>
+    <div class="row" style="justify-content:center">
+      <span id="ghMission" class="chip" style="font-size:14px;padding:6px 12px">🎯 미션: 지구 온도 상승을 <b>+1.5°C 이하</b>로 낮춰 보세요!</span>
+      <button class="btn primary" id="ghDone" hidden>🌱 미션 성공! 새싹 받기</button>
+    </div>`;
+    const cv = $("ghCv"), g = cv.getContext("2d");
+    let fossil = 6, trees = 4, t = 0, solved = false;
+    const calc = () => {
+      const ppm = Math.max(280, Math.min(620, 320 + fossil * 32 - trees * 18));
+      const dT = Math.max(0.8, Math.round((0.8 + (ppm - 280) / 85) * 10) / 10);
+      return { ppm, dT };
+    };
+    const updateInfo = () => {
+      const { ppm, dT } = calc();
+      $("ghFossilVal").textContent = fossil; $("ghTreeVal").textContent = trees;
+      const safe = dT <= 1.5;
+      $("ghStatus").innerHTML = `💨 이산화탄소 농도 <b>${ppm} ppm</b> · 🌡️ 온도 상승 <b style="color:${safe ? "var(--ok)" : "var(--bad)"}">+${dT.toFixed(1)}°C</b> · ${safe ? "✅ 파리협정 목표(+1.5°C 이내) 달성!" : "🔥 온실가스 담요가 너무 두꺼워요!"}`;
+      if (safe && !solved) { solved = true; sfx.ok(); $("ghDone").hidden = false; }
+    };
+    $("ghFossil").oninput = e => { fossil = +e.target.value; updateInfo(); };
+    $("ghTree").oninput = e => { trees = +e.target.value; updateInfo(); };
+    $("ghDone").onclick = () => c.done(3, "화석연료를 줄이고 숲을 늘려 지구의 온실가스 담요를 안전하게 만들었어요!");
+    updateInfo();
 
-  const st=STAGES[i];
-  const lostChips=st.lost.map(l=>`<span class="chip lost">사라짐 · ${l}</span>`).join("");
-  let html=`<h2>${st.t} · ${st.title}</h2><p>${st.text}</p><div class="chips">${lostChips}<span class="chip">남은 생물 ${alive}</span><span class="chip trash">쌓인 쓰레기 ${tc}개</span></div>`;
-  if(i===5){
-    html+=`<div class="final-note" style="margin-top:14px"><h3>사라지는 건 생명, 남는 건 쓰레기</h3>
-    <p>페트병 하나가 자연에서 분해되려면 약 450년이 걸려요. 비닐봉지, 일회용 컵, 담배꽁초, 고무 타이어도 아주 오랫동안 썩지 않아요. 지금 우리가 버린 쓰레기는 우리의 증손자의 증손자가 어른이 될 때까지도 남아 있을 수 있어요.</p>
-    <p><b>아직 늦지 않았어요.</b> 지구 온도 상승을 1.5°C 안에서 멈추는 것이 세계가 함께 정한 목표예요. 일회용품 줄이기, 올바른 분리배출, 걷기와 자전거 타기부터 시작해요.</p>
-    <div class="row" style="margin-top:10px"><button class="btn hot" id="goQuiz">OX 퀴즈 풀러 가기 ▶</button></div></div>`;
+    const loop = () => {
+      if (!c.alive) return;
+      t += 0.03;
+      const { ppm, dT } = calc();
+      const thick = Math.max(12, Math.min(72, (ppm - 260) / 5));
+      g.clearRect(0, 0, 840, 310);
+      // 우주 배경 + 별
+      const bg = g.createLinearGradient(0, 0, 0, 310);
+      bg.addColorStop(0, "#0b1a2e"); bg.addColorStop(1, "#183b5c");
+      g.fillStyle = bg; g.fillRect(0, 0, 840, 310);
+      // 태양
+      g.fillStyle = "#ffd54a"; g.beginPath(); g.arc(92, 66, 36, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "rgba(255,213,74,.25)"; g.beginPath(); g.arc(92, 66, 52 + Math.sin(t) * 4, 0, Math.PI * 2); g.fill();
+      // 지구 지표면
+      g.fillStyle = dT > 3 ? "#b98d5c" : "#44a35a";
+      g.beginPath(); g.ellipse(420, 345, 480, 120, 0, Math.PI, Math.PI * 2); g.fill();
+      // 나무 & 공장 아이콘 표시
+      g.font = "24px sans-serif";
+      for (let i = 0; i < trees; i++) g.fillText("🌳", 440 + i * 34, 268 + (i % 2) * 8);
+      for (let i = 0; i < fossil; i++) g.fillText(i % 2 ? "🚗" : "🏭", 70 + i * 34, 270 + (i % 2) * 6);
+      // 온실가스 담요층
+      g.fillStyle = `rgba(255, ${dT <= 1.5 ? 210 : 120}, 70, ${Math.min(0.65, 0.16 + (ppm - 280) / 600)})`;
+      g.fillRect(0, 130 - thick / 2, 840, thick);
+      g.fillStyle = "#fff"; g.font = "bold 15px 'Noto Sans KR',sans-serif";
+      g.fillText(`온실가스(CO₂) 담요 · ${ppm} ppm`, 560, 134);
+      // 태양빛 화살표 (들어옴) & 반사 열선 (갇힘 vs 탈출)
+      const rays = 5;
+      for (let i = 0; i < rays; i++) {
+        const p = (t * 0.45 + i / rays) % 1;
+        const x = 140 + i * 130;
+        // 내려오는 태양빛
+        g.strokeStyle = "#ffe066"; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(x - 30, 30 + p * 180); g.lineTo(x, 65 + p * 180); g.stroke();
+        // 올라가는 적외선 열 (담요 두꺼우면 튕겨 내려옴)
+        const trapped = i < Math.round((ppm - 280) / 68);
+        g.strokeStyle = trapped ? "#ff6b4a" : "#7ce8ff"; g.lineWidth = 3;
+        const ry = 230 - p * 170;
+        if (trapped && ry < 135) {
+          const bounceY = 135 + (135 - ry);
+          g.beginPath(); g.moveTo(x + 25, 135); g.lineTo(x + 48, bounceY); g.stroke();
+        } else {
+          g.beginPath(); g.moveTo(x + 25, ry + 26); g.lineTo(x + 25, ry); g.stroke();
+        }
+      }
+      c.rafs.push(requestAnimationFrame(loop));
+    };
+    loop();
   }
-  $("stage").innerHTML=html;
-  const gq=$("goQuiz"); if(gq) gq.addEventListener("click",()=>show("quiz"));
-  $("prevStage").disabled=i===0; $("nextStage").disabled=i===5;
-}
-$("temp").addEventListener("input",e=>setStage(+e.target.value));
-$("prevStage").addEventListener("click",()=>setStage(+$("temp").value-1));
-$("nextStage").addEventListener("click",()=>setStage(+$("temp").value+1));
-setStage(0);
+});
 
-/* ===================== OX 퀴즈 ===================== */
-/* a: true = O(맞다), false = X(틀리다) */
-const Q = [
-  // 분리배출
-  {i:"🍗",q:"먹고 남은 치킨 뼈는 음식물 쓰레기로 버려요.",a:false,ex:"뼈는 딱딱해서 동물 사료나 퇴비로 쓸 수 없어요. 그래서 음식물이 아니라 일반쓰레기(종량제 봉투)로 버려요."},
+ACTIVITIES.push({
+  id: "koreamap", town: "climate", title: "한반도 기후 변화 지도", skill: "우리나라 기후", icon: "🍎",
+  desc: "1980년부터 2100년까지 사과·감귤·명태·구상나무가 한반도에서 어떻게 이동하는지 확인해요.",
+  run(c) {
+    const YEARS = [1980, 2000, 2025, 2050, 2100];
+    const ITEMS = {
+      apple: { label: "🍎 사과", color: "#e54848", note: ["대구·경북이 사과의 고장이었어요.", "충북·경북 북부로 사과밭이 넓어졌어요.", "강원도에서도 맛있는 사과를 키워요.", "남쪽은 너무 더워져 강원·북부 산간만 남아요.", "한반도 남부에서는 사과 재배가 아주 어려워져요."], pts: [[[58,64],[64,60],[54,68]], [[56,56],[62,53],[52,61]], [[54,46],[62,43],[58,52]], [[52,33],[60,31],[56,39]], [[48,20],[56,18]]] },
+      citrus: { label: "🍊 감귤·아열대과일", color: "#f08c1a", note: ["제주도에서만 감귤이 자랐어요.", "제주도와 남해안 일부에서 자랐어요.", "전남·경남 남해안에서도 한라봉·망고를 키워요.", "충청·전북까지 아열대 작물이 올라와요.", "수도권과 강원 남부까지 아열대 기후로 변해요."], pts: [[[36,92]], [[36,92],[46,80]], [[36,92],[44,78],[58,76]], [[36,92],[42,68],[56,66],[48,76]], [[36,92],[44,54],[56,54],[48,64],[60,64]]] },
+      fish: { label: "🐟 명태 → 방어", color: "#1e88c8", note: ["동해에 차가운 바다 물고기 명태가 가득했어요.", "바닷물이 따뜻해지며 명태가 크게 줄었어요.", "동해에서 명태는 사라지고 따뜻한 바다 방어·오징어가 잡혀요.", "아열대 어종이 동해·서해 대부분을 차지해요.", "열대 바다 물고기가 우리나라 앞바다에 살게 돼요."], pts: [[[76,42],[78,52],[75,62]], [[76,34],[78,44]], [[76,22],[78,58],[74,70]], [[78,46],[76,62],[24,62]], [[78,34],[76,52],[26,52]]] },
+      tree: { label: "🌲 한라산 구상나무", color: "#23915a", note: ["한라산·지리산 높은 곳에 구상나무 숲이 울창했어요.", "겨울 가뭄과 더위로 조금씩 약해지기 시작했어요.", "한라산 구상나무가 하얗게 말라 죽는 곳이 늘고 있어요.", "우리나라 고산 지대에서 구상나무가 크게 줄어들어요.", "지구 온도를 막지 못하면 자생지에서 사라질 위험이 커요."], pts: [[[36,91],[52,72],[64,46]], [[36,91],[52,72],[64,46]], [[52,72],[64,46]], [[64,44]], []] }
+    };
+    let yi = 0, item = "apple"; const seenY = new Set([0]);
+    c.body.innerHTML = `<div class="row" id="kmTabs" style="justify-content:center"></div>
+    <div style="display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:18px;align-items:center">
+      <div style="background:linear-gradient(180deg,#d8f0ff,#b7e0f7);border-radius:18px;padding:12px;border:2px solid #a8d5ee;position:relative">
+        <svg viewBox="0 0 100 105" style="width:100%;display:block" id="kmSvg">
+          <path d="M46,6 L62,10 L70,22 L66,34 L72,48 L70,66 L64,78 L46,82 L36,74 L38,60 L34,48 L40,36 L36,24 L42,14 Z" fill="#88c98a" stroke="#3c7d48" stroke-width="1.6"/>
+          <ellipse cx="36" cy="92" rx="7" ry="3.5" fill="#88c98a" stroke="#3c7d48" stroke-width="1.4"/>
+          <text x="48" y="45" font-size="4.5" fill="#184a2c" font-weight="bold">서울</text>
+          <text x="61" y="44" font-size="4.2" fill="#184a2c">강원</text>
+          <text x="56" y="65" font-size="4.2" fill="#184a2c">대구</text>
+          <text x="33" y="99" font-size="4.2" fill="#184a2c">제주</text>
+          <g id="kmPins"></g>
+        </svg>
+        <div id="kmYearBadge" style="position:absolute;left:12px;top:12px;background:rgba(15,45,65,.78);color:#fff;font-family:var(--display);font-size:20px;padding:3px 10px;border-radius:10px">1980년</div>
+      </div>
+      <div class="stack">
+        <h3 id="kmTitle" style="font-size:24px"></h3>
+        <p id="kmDesc" style="margin:0;font-size:17px"></p>
+        <div class="slider">
+          <label class="muted">연도를 오른쪽으로 밀어 미래의 한반도를 확인해 보세요!</label>
+          <input type="range" id="kmRange" min="0" max="4" step="1" value="0">
+          <div class="ticks">${YEARS.map((y, i) => `<button type="button" data-y="${i}">${y}년</button>`).join("")}</div>
+        </div>
+        <button class="btn primary" id="kmDone" hidden>🌱 한반도 변화 확인 완료! 새싹 받기</button>
+      </div>
+    </div>`;
+    const render = () => {
+      seenY.add(yi);
+      const it = ITEMS[item];
+      $("kmRange").value = yi;
+      $("kmYearBadge").textContent = YEARS[yi] + "년";
+      $("kmTitle").textContent = `${it.label} · ${YEARS[yi]}년`;
+      $("kmDesc").textContent = it.note[yi];
+      const emoji = it.label.split(" ")[0];
+      const pts = it.pts[yi];
+      $("kmPins").innerHTML = pts.length
+        ? pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6.5" fill="${it.color}" opacity=".26"/><text x="${x}" y="${y + 2.5}" text-anchor="middle" font-size="7.5">${emoji}</text>`).join("")
+        : `<text x="50" y="55" text-anchor="middle" font-size="6.5" fill="#b91c1c" font-weight="bold">서식지 위기!</text>`;
+      $("kmTabs").querySelectorAll("button").forEach(b => b.className = "btn sm " + (b.dataset.k === item ? "primary" : "ghost"));
+      if (yi >= 3) $("kmDone").hidden = false;
+    };
+    $("kmTabs").innerHTML = Object.entries(ITEMS).map(([k, v]) => `<button type="button" class="btn sm ghost" data-k="${k}">${v.label}</button>`).join("");
+    $("kmTabs").querySelectorAll("button").forEach(b => b.onclick = () => { item = b.dataset.k; sfx.pop(); render(); });
+    $("kmRange").oninput = e => { yi = +e.target.value; render(); };
+    c.body.querySelectorAll("[data-y]").forEach(b => b.onclick = () => { yi = +b.dataset.y; sfx.pop(); render(); });
+    $("kmDone").onclick = () => c.done(seenY.size >= 3 ? 3 : 2, "기후 변화에 따라 우리나라의 과일·물고기·나무가 북쪽으로 이동하는 모습을 확인했어요!");
+    render();
+  }
+});
+
+const OX_Q = [
+  {i:"🍗",q:"먹고 남은 치킨 뼈는 음식물 쓰레기로 버려요.",a:false,ex:"뼈는 딱딱해서 동물 사료나 퇴비로 쓸 수 없어요. 일반쓰레기(종량제 봉투)로 버려요."},
   {i:"🧅",q:"양파 껍질은 일반쓰레기(종량제 봉투)로 버려요.",a:true,ex:"양파·마늘·옥수수 껍질처럼 마르고 질긴 채소 껍질은 일반쓰레기로 버려요."},
-  {i:"🧴",q:"투명 페트병은 라벨을 떼고 찌그러뜨려서 따로 버려요.",a:true,ex:"투명 페트병은 라벨을 떼고 내용물을 비운 뒤 찌그러뜨려 따로 모아요. 옷이나 가방 같은 새 제품으로 다시 태어날 수 있어요."},
-  {i:"🥛",q:"우유팩은 신문지, 상자 같은 일반 종이와 함께 버려도 돼요.",a:false,ex:"우유팩은 안쪽이 비닐로 코팅되어 있어 일반 종이와 따로 모아요. 헹구고 펼쳐서 말린 뒤 종이팩 수거함에 넣어요."},
-  {i:"🧾",q:"영수증은 종이니까 종이류로 재활용해요.",a:false,ex:"영수증은 열을 받으면 글씨가 나타나는 특수 코팅 종이(감열지)라서 재활용이 안 돼요. 일반쓰레기로 버려요."},
-  {i:"🔋",q:"다 쓴 건전지는 일반쓰레기로 버려도 괜찮아요.",a:false,ex:"건전지에는 환경에 해로운 금속이 들어 있어요. 주민센터나 아파트의 폐건전지 수거함에 따로 모아요."},
-  {i:"🍜",q:"빨간 국물이 배어 씻어도 안 지워지는 컵라면 용기는 일반쓰레기로 버려요.",a:true,ex:"씻어도 지워지지 않을 만큼 더러워진 용기는 재활용이 어려워요. 깨끗한 스티로폼만 스티로폼으로 버려요."},
+  {i:"🧴",q:"투명 페트병은 라벨을 떼고 찌그러뜨려서 따로 버려요.",a:true,ex:"투명 페트병은 라벨을 떼고 내용물을 비운 뒤 찌그러뜨려 따로 모아요."},
+  {i:"🥛",q:"우유팩은 신문지, 상자 같은 일반 종이와 함께 버려도 돼요.",a:false,ex:"우유팩은 안쪽이 비닐 코팅되어 있어 헹궈 펼친 뒤 종이팩 수거함에 따로 넣어요."},
+  {i:"🧾",q:"영수증은 종이니까 종이류로 재활용해요.",a:false,ex:"영수증은 특수 코팅 종이(감열지)라서 재활용이 안 돼요. 일반쓰레기로 버려요."},
+  {i:"🔋",q:"다 쓴 건전지는 일반쓰레기로 버려도 괜찮아요.",a:false,ex:"건전지에는 해로운 금속이 들어 있어 폐건전지 수거함에 따로 모아요."},
+  {i:"🍜",q:"빨간 국물이 배어 씻어도 안 지워지는 컵라면 용기는 일반쓰레기로 버려요.",a:true,ex:"씻어도 지워지지 않을 만큼 더러워진 용기는 재활용이 어려워 일반쓰레기로 버려요."},
   {i:"🥫",q:"다 마신 음료수 캔은 내용물을 비우고 캔류로 버려요.",a:true,ex:"캔은 내용물을 비우고 캔류로 버리면 다시 새 캔으로 만들 수 있어요."},
-  {i:"🥃",q:"깨진 유리컵은 유리병 수거함에 넣어요.",a:false,ex:"깨진 유리는 유리병으로 재활용되지 않고 사람이 다칠 수 있어요. 신문지로 잘 싸서 종량제 봉투에 버려요. (지역에 따라 불연성 마대에 버리기도 해요.)"},
-  {i:"📦",q:"택배 상자는 테이프와 송장을 떼고 종이류로 버려요.",a:true,ex:"비닐 테이프와 송장 스티커는 종이가 아니에요. 떼어 낸 뒤 상자를 납작하게 접어 종이류로 버려요."},
-  {i:"🪥",q:"다 쓴 칫솔은 플라스틱이니까 플라스틱류로 버려요.",a:false,ex:"칫솔은 손잡이와 칫솔모 등 여러 재료가 섞여 있어 재활용이 어려워요. 일반쓰레기로 버려요."},
-  {i:"🍕",q:"기름이 흠뻑 밴 피자 상자 바닥도 종이류로 재활용돼요.",a:false,ex:"기름이 많이 밴 종이는 재활용이 안 돼요. 깨끗한 뚜껑 부분만 종이로, 기름 밴 부분은 일반쓰레기로 버려요."},
-  // 기후·환경
-  {i:"🏭",q:"지구를 뜨겁게 만드는, 사람이 가장 많이 내뿜는 온실가스는 산소예요.",a:false,ex:"정답은 이산화탄소예요. 석탄·석유를 태울 때 나오는 이산화탄소가 지구를 담요처럼 덮어 열이 빠져나가지 못하게 해요."},
-  {i:"🌏",q:"세계 여러 나라는 파리협정에서 지구 온도 상승을 되도록 1.5°C 안으로 막자고 약속했어요.",a:true,ex:"2015년 파리협정에서 세계는 산업화 이전보다 2°C보다 훨씬 낮게, 되도록 1.5°C 안으로 막자고 약속했어요."},
-  {i:"🪸",q:"지구가 1.5°C 따뜻해지면 산호초의 70~90%가 사라질 수 있어요.",a:true,ex:"바닷물이 뜨거워지면 산호가 하얗게 변해 죽어요(백화 현상). 1.5°C면 70~90%, 2°C면 99% 넘게 사라질 수 있어요."},
-  {i:"🧴",q:"페트병은 땅에 묻으면 1년 안에 썩어 없어져요.",a:false,ex:"페트병은 약 450년이 지나야 분해된다고 해요. 그래서 한 번 쓰고 버리는 플라스틱을 줄이는 게 중요해요."},
-  {i:"🔬",q:"5mm보다 작은 플라스틱 조각을 미세플라스틱이라고 해요.",a:true,ex:"5mm보다 작은 플라스틱을 미세플라스틱이라고 해요. 물고기가 먹고, 결국 우리 식탁으로 돌아올 수 있어요."},
-  {i:"🌊",q:"바닷물이 따뜻해지면 부피가 커져서 해수면이 올라가요.",a:true,ex:"따뜻해진 바닷물은 부피가 늘어나요. 여기에 육지의 빙하가 녹은 물까지 더해져 해수면이 올라가요."},
-  {i:"🐝",q:"꿀벌이 사라져도 우리가 먹는 과일과 채소는 줄지 않아요.",a:false,ex:"사과·딸기·호박처럼 많은 과일과 채소는 꿀벌이 꽃가루를 옮겨 줘야 열매를 맺어요."},
-  {i:"🌳",q:"나무는 공기 중의 이산화탄소를 빨아들여요.",a:true,ex:"나무는 광합성을 하면서 이산화탄소를 흡수해 몸에 저장해요. 숲을 지키고 나무를 심는 것이 도움이 돼요."},
-  {i:"🚲",q:"걷기와 자전거는 자동차보다 탄소를 훨씬 적게 내보내요.",a:true,ex:"걷기와 자전거는 탄소를 거의 내보내지 않아요. 건강에도 좋아요!"},
-  {i:"🐻‍❄️",q:"북극곰은 바다얼음 위에서 사냥하기 때문에 얼음이 녹으면 위험해져요.",a:true,ex:"북극곰은 바다얼음 위에서 물범을 사냥해요. 얼음이 녹으면 먹이를 구하기 어려워져요."},
-  {i:"🐢",q:"바다거북은 바다에 떠다니는 비닐봉지를 해파리로 착각해 먹기도 해요.",a:true,ex:"물속의 비닐봉지는 해파리와 비슷하게 보여요. 이를 먹은 바다거북은 크게 다치거나 목숨을 잃을 수 있어요."},
-  {i:"🎈",q:"하늘로 날려 보낸 풍선은 하늘에서 저절로 사라져서 환경에 아무 문제가 없어요.",a:false,ex:"날아간 풍선은 결국 땅이나 바다에 떨어져 쓰레기가 돼요. 새나 바다 동물이 먹이로 착각해 삼키기도 해요."}
+  {i:"🥃",q:"깨진 유리컵은 유리병 수거함에 넣어요.",a:false,ex:"깨진 유리는 위험하고 재활용되지 않아 신문지로 싸서 일반쓰레기(또는 불연성 마대)로 버려요."},
+  {i:"📦",q:"택배 상자는 테이프와 송장을 떼고 종이류로 버려요.",a:true,ex:"비닐 테이프와 송장 스티커를 떼고 납작하게 접어 종이류로 버려요."},
+  {i:"🪥",q:"다 쓴 칫솔은 플라스틱이니까 플라스틱류로 버려요.",a:false,ex:"칫솔은 여러 재료가 섞여 있어 재활용이 어려워요. 일반쓰레기로 버려요."},
+  {i:"🍕",q:"기름이 흠뻑 밴 피자 상자 바닥도 종이류로 재활용돼요.",a:false,ex:"기름이 많이 밴 종이는 재활용이 안 돼요. 일반쓰레기로 버려요."},
+  {i:"🏭",q:"지구를 뜨겁게 만드는, 사람이 가장 많이 내뿜는 온실가스는 산소예요.",a:false,ex:"정답은 이산화탄소예요. 석탄·석유를 태울 때 나와 지구를 담요처럼 덮어요."},
+  {i:"🌏",q:"세계 여러 나라는 파리협정에서 지구 온도 상승을 되도록 1.5°C 안으로 막자고 약속했어요.",a:true,ex:"2015년 파리협정에서 산업화 이전보다 1.5°C 안으로 막자고 약속했어요."},
+  {i:"🪸",q:"지구가 1.5°C 따뜻해지면 산호초의 70~90%가 사라질 수 있어요.",a:true,ex:"바닷물이 뜨거워지면 산호가 하얗게 변해 죽는 백화 현상이 일어나요."},
+  {i:"🧴",q:"페트병은 땅에 묻으면 1년 안에 썩어 없어져요.",a:false,ex:"페트병은 자연에서 분해되는 데 약 450년이 걸려요."},
+  {i:"🔬",q:"5mm보다 작은 플라스틱 조각을 미세플라스틱이라고 해요.",a:true,ex:"미세플라스틱은 물고기가 먹고 결국 우리 식탁으로 돌아올 수 있어요."},
+  {i:"🌊",q:"바닷물이 따뜻해지면 부피가 커져서 해수면이 올라가요.",a:true,ex:"따뜻해진 바닷물의 열팽창과 육지 빙하가 녹은 물이 더해져 해수면이 올라가요."},
+  {i:"🐝",q:"꿀벌이 사라져도 우리가 먹는 과일과 채소는 줄지 않아요.",a:false,ex:"많은 과일과 채소는 꿀벌이 꽃가루를 옮겨 줘야 열매를 맺어요."},
+  {i:"🌳",q:"나무는 공기 중의 이산화탄소를 빨아들여요.",a:true,ex:"나무는 광합성을 하며 이산화탄소를 흡수해 저장해요."},
+  {i:"🚲",q:"걷기와 자전거는 자동차보다 탄소를 훨씬 적게 내보내요.",a:true,ex:"걷기와 자전거는 탄소를 거의 내보내지 않고 건강에도 좋아요!"},
+  {i:"🐻‍❄️",q:"북극곰은 바다얼음 위에서 사냥하기 때문에 얼음이 녹으면 위험해져요.",a:true,ex:"얼음이 녹으면 북극곰이 물범을 사냥할 곳을 잃어요."},
+  {i:"🐢",q:"바다거북은 바다에 떠다니는 비닐봉지를 해파리로 착각해 먹기도 해요.",a:true,ex:"물속의 비닐봉지는 해파리와 비슷하게 보여 바다거북이 삼키기 쉬워요."},
+  {i:"🎈",q:"하늘로 날려 보낸 풍선은 하늘에서 저절로 사라져서 환경에 아무 문제가 없어요.",a:false,ex:"풍선은 땅이나 바다에 떨어져 야생 동물을 다치게 하는 쓰레기가 돼요."}
 ];
-const ROUND=10;
-let round=[], qi=0, correct=0, elapsed=0, qStart=0, answered=true, tick=null;
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-const fmt=s=>s.toFixed(1)+"초";
-const me0=store.get("earth-ox-me")||{};
-$("nick").value=me0.nick||"";
 
-const NAME_OK=/^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9 _.-]{1,10}$/;
-$("startBtn").addEventListener("click",()=>{
-  const nick=$("nick").value.replace(/\s+/g," ").trim();
-  if(!nick){ $("startNote").textContent="이름이나 별명을 적어 주세요."; $("startNote").classList.add("warn"); $("nick").focus(); return; }
-  if(!NAME_OK.test(nick)||/^[-=+@]/.test(nick)){ $("startNote").textContent="한글, 영어, 숫자로 10글자까지 적어 주세요."; $("startNote").classList.add("warn"); $("nick").focus(); return; }
-  $("nick").value=nick;
-  $("startNote").textContent="다음에도 똑같은 이름을 적어야 내 기록이 이어져요. 이름이 같은 친구가 있다면 별명을 써 주세요.";
-  $("startNote").classList.remove("warn");
-  store.set("earth-ox-me",{nick});
-  startRound();
-});
-$("nick").addEventListener("keydown",e=>{ if(e.key==="Enter") $("startBtn").click(); });
-
-function startRound(){
-  round=shuffle(Q).slice(0,ROUND);
-  qi=0; correct=0; elapsed=0;
-  $("quizStart").hidden=true; $("quizEnd").hidden=true; $("quizPlay").hidden=false;
-  renderQ();
-}
-function liveTime(){ return elapsed + (answered?0:(performance.now()-qStart)/1000); }
-function renderQ(){
-  const q=round[qi]; answered=false;
-  $("qCount").textContent=`${qi+1} / ${ROUND}`;
-  $("qBar").style.width=(qi/ROUND*100)+"%";
-  $("qItem").textContent=q.i; $("qText").textContent=q.q;
-  ["btnO","btnX"].forEach(id=>{const b=$(id); b.disabled=false; b.classList.remove("right","wrong");});
-  $("qExplain").hidden=true; $("nextQ").hidden=true;
-  qStart=performance.now();
-  clearInterval(tick); tick=setInterval(()=>{$("qClock").textContent=fmt(liveTime());},100);
-}
-function answer(pick){
-  if(answered) return;
-  const q=round[qi], sec=(performance.now()-qStart)/1000;
-  answered=true; clearInterval(tick);
-  const ok=pick===q.a;
-  elapsed+=sec;
-  if(ok) correct++;
-  $("qClock").textContent=fmt(elapsed);
-  const rightBtn=q.a?$("btnO"):$("btnX"), pickedBtn=pick?$("btnO"):$("btnX");
-  $("btnO").disabled=true; $("btnX").disabled=true;
-  rightBtn.classList.add("right"); if(!ok) pickedBtn.classList.add("wrong");
-  const ex=$("qExplain"); ex.hidden=false; ex.className="explain"+(ok?"":" bad");
-  ex.innerHTML=""; const head=document.createElement("b");
-  head.textContent= ok ? `정답! (${sec.toFixed(1)}초)` : `아쉬워요. 정답은 ${q.a?"O":"X"}`;
-  const p=document.createElement("div"); p.textContent=q.ex;
-  ex.append(head,p);
-  const nb=$("nextQ"); nb.hidden=false; nb.textContent= qi===ROUND-1 ? "결과 보기 ▶" : "다음 문제 ▶"; nb.focus();
-}
-$("btnO").addEventListener("click",()=>answer(true));
-$("btnX").addEventListener("click",()=>answer(false));
-$("nextQ").addEventListener("click",()=>{ qi++; if(qi<ROUND) renderQ(); else finish(); });
-document.addEventListener("keydown",e=>{
-  if(currentView!=="quiz"||$("quizPlay").hidden) return;
-  if(e.target && e.target.tagName==="INPUT") return;
-  const k=e.key.toLowerCase();
-  if(!answered && (k==="o"||k==="arrowleft")){ e.preventDefault(); answer(true); }
-  else if(!answered && (k==="x"||k==="arrowright")){ e.preventDefault(); answer(false); }
-});
-$("retryBtn").addEventListener("click",startRound);
-$("toRankBtn").addEventListener("click",()=>show("rank"));
-
-/* ===================== 저장 & 랭킹 (구글 시트 Apps Script) =====================
-   RANK_URL: 새 구글 시트에서 배포한 Apps Script "웹 앱 URL"(https://script.google.com/macros/s/…/exec)을 넣으세요. */
-const RANK_URL = "https://script.google.com/macros/s/AKfycbwOCFkfe6WHmUIi-JIcDbXJUDbY6AveHJRbD0IUT9fhtmaVDQI0FK8-BQWh2rf6mGRY/exec";
-
-let rankPeriod = "all";
-const rankCache = { all: null, today: null };
-const myNick = () => { const m = store.get("earth-ox-me"); return m && m.nick ? m.nick : ""; };
-
-/* 더 좋은 기록: 정답이 더 많거나, 정답 수가 같으면 시간이 더 짧은 것 */
-const better = (a, b) => !b || a.correct > b.correct || (a.correct === b.correct && a.time < b.time);
-const valid = r => r && typeof r.correct === "number" && typeof r.time === "number";
-const recText = r => `${r.correct}개 정답 · ${fmt(r.time)}`;
-
-function renderTableRows(tbody, list, me, limit){
-  tbody.innerHTML = "";
-  if(!list || !list.length){
-    tbody.innerHTML = `<tr><td colspan="4" class="empty">${rankPeriod==="today" && tbody.id==="rankBody" ? "오늘 아직 기록이 없어요." : "아직 기록이 없어요."} OX 퀴즈에 도전해서 첫 번째로 이름을 올려 보세요!</td></tr>`;
-    return;
-  }
-  const sorted = list.slice().sort((a,b) => b.correct - a.correct || a.time - b.time || (a.bestAt||0) - (b.bestAt||0));
-  let rank = 0, prev = null;
-  const ranked = sorted.map((r, i) => {
-    if(!prev || r.correct !== prev.correct || r.time !== prev.time) rank = i + 1;
-    prev = r;
-    return { ...r, rank };
-  });
-
-  let shown = limit ? ranked.slice(0, limit) : ranked;
-  if(limit && me){
-    const myRow = ranked.find(r => r.name === me);
-    if(myRow && !shown.some(r => r.name === me)){
-      shown = shown.concat([null, myRow]);
-    }
-  }
-
-  shown.forEach(r => {
-    const tr = document.createElement("tr");
-    if(!r){
-      tr.innerHTML = '<td colspan="4" class="empty" style="padding:6px">⋮</td>';
-      tbody.appendChild(tr);
-      return;
-    }
-    const isMe = !!me && r.name === me;
-    if(isMe) tr.className = "me";
-    const medal = r.rank === 1 ? "🥇" : r.rank === 2 ? "🥈" : r.rank === 3 ? "🥉" : "";
-    const cells = [ (medal ? medal + " " : "") + r.rank, r.name + (isMe ? " (나)" : ""), `${r.correct} / ${ROUND}`, fmt(r.time) ];
-    cells.forEach((c, k) => {
-      const td = document.createElement("td");
-      td.textContent = c;
-      if(k === 0) td.className = "medal" + (r.rank === 1 ? " rank-1" : "");
-      if(k >= 2) td.classList.add("num");
-      tr.appendChild(td);
+ACTIVITIES.push({
+  id: "ox", town: "climate", boss: true, title: "기후·분리배출 OX 퀴즈", skill: "🏁 랭킹 퀴즈", icon: "⭕",
+  desc: "10문제 OX 퀴즈! 정답을 많이, 빨리 맞힐수록 구글 시트 랭킹이 올라가요.",
+  run(c) {
+    const ROUND = 10, round = shuffle(OX_Q).slice(0, ROUND);
+    let qi = 0, correct = 0, elapsed = 0, qStart = 0, answered = false;
+    c.body.innerHTML = `<div class="progress"><span id="oxBar" style="width:0%"></span></div>
+      <div class="qitem" id="oxItem"></div><div class="qtext" id="oxText"></div>
+      <div class="ox"><button class="oxbtn o" id="oxO">O</button><button class="oxbtn x" id="oxX">X</button></div>
+      <p class="note">키보드: O(←) / X(→), 다음 문제 Enter</p>
+      <div id="oxEx" hidden></div>
+      <button class="btn primary" id="oxNext" hidden>다음 문제 ▶</button>`;
+    const showQ = () => {
+      const q = round[qi]; answered = false;
+      $("oxBar").style.width = (qi / ROUND * 100) + "%";
+      $("oxItem").textContent = q.i; $("oxText").textContent = q.q;
+      ["oxO", "oxX"].forEach(id => { $(id).disabled = false; $(id).classList.remove("right", "wrong"); });
+      $("oxEx").hidden = true; $("oxNext").hidden = true;
+      qStart = performance.now();
+      c.hud.innerHTML = `<span>${qi + 1} / ${ROUND}</span><span>정답 ${correct}</span><span id="oxClk">⏱ ${fmtSec(elapsed)}</span>`;
+    };
+    c.interval(() => {
+      const el = $("oxClk");
+      if (el) el.textContent = "⏱ " + fmtSec(elapsed + (answered ? 0 : (performance.now() - qStart) / 1000));
+    }, 100);
+    const pick = val => {
+      if (answered) return;
+      answered = true;
+      const sec = (performance.now() - qStart) / 1000; elapsed += sec;
+      const q = round[qi], ok = val === q.a;
+      if (ok) { correct++; sfx.ok(); } else sfx.bad();
+      $("oxO").disabled = $("oxX").disabled = true;
+      (q.a ? $("oxO") : $("oxX")).classList.add("right");
+      if (!ok) (val ? $("oxO") : $("oxX")).classList.add("wrong");
+      const ex = $("oxEx"); ex.hidden = false; ex.className = "explain" + (ok ? "" : " bad");
+      ex.innerHTML = `<b>${ok ? `정답! (${sec.toFixed(1)}초)` : `아쉬워요! 정답은 ${q.a ? "O" : "X"}`}</b>${esc(q.ex)}`;
+      $("oxNext").hidden = false;
+      $("oxNext").textContent = qi === ROUND - 1 ? "결과 및 랭킹 보기 ▶" : "다음 문제 ▶";
+      $("oxNext").focus();
+    };
+    $("oxO").onclick = () => pick(true);
+    $("oxX").onclick = () => pick(false);
+    $("oxNext").onclick = () => {
+      qi++;
+      if (qi < ROUND) showQ();
+      else {
+        const t = Math.max(0.1, Math.round(elapsed * 10) / 10);
+        c.done(correct >= 9 ? 3 : correct >= 6 ? 2 : 1, `${ROUND}문제 중 ${correct}개 정답! (풀이 시간 ${fmtSec(t)})`, { game: "ox", score: correct, time: t });
+      }
+    };
+    c.on(document, "keydown", e => {
+      if (document.querySelector(".modal")) return;
+      const k = e.key.toLowerCase();
+      if (!answered && (k === "o" || k === "arrowleft")) { e.preventDefault(); pick(true); }
+      else if (!answered && (k === "x" || k === "arrowright")) { e.preventDefault(); pick(false); }
     });
-    tbody.appendChild(tr);
+    showQ();
+  }
+});
+
+
+/* ================================================================
+   2구역: 바다·물 놀이터 (해수면 상승 실험실 · 물 발자국 · 바다거북 구출)
+   ================================================================ */
+ACTIVITIES.push({
+  id: "sealevel", town: "ocean", title: "해수면 상승 과학 실험실", skill: "과학 실험", icon: "🧊",
+  desc: "북극 바다얼음·남극 육지빙하·따뜻해진 바닷물(열팽창) 3가지 수조를 비교해 해수면이 오르는 이유를 실험해요!",
+  run(c) {
+    const state = { a: false, b: false, c: false };
+    c.body.innerHTML = `<p class="muted" style="margin:0">3개의 수조를 모두 실험해 보세요! 점선(처음 수면 <b>10.0 cm</b>)과 비교해 어떤 수조의 물 높이가 올라갈까요?</p>
+    <div class="tanks">
+      <div class="tankCard">
+        <h3 style="font-size:19px">① 북극 바다얼음 (해빙)</h3>
+        <div class="beaker" id="bkA">
+          <div class="lvlTag" id="lvA">10.0 cm</div>
+          <div class="mark"><span>처음 10cm</span></div>
+          <div class="water" id="wtA" style="height:52%"></div>
+          <div class="iceBlock" id="icA" style="left:22%;bottom:43%;width:56%;height:26%"></div>
+        </div>
+        <button class="btn cool sm" id="btnA">☀️ 바다얼음 녹이기</button>
+        <p class="muted" id="txA" style="font-size:13px;margin:0">물 위에 둥둥 떠 있는 얼음이에요.</p>
+      </div>
+      <div class="tankCard">
+        <h3 style="font-size:19px">② 남극·그린란드 육지빙하</h3>
+        <div class="beaker" id="bkB">
+          <div class="lvlTag" id="lvB">10.0 cm</div>
+          <div class="mark"><span>처음 10cm</span></div>
+          <div class="water" id="wtB" style="height:52%"></div>
+          <div class="landShelf"></div>
+          <div class="iceBlock" id="icB" style="right:6%;bottom:60%;width:38%;height:28%"></div>
+          <div class="drip">💧</div>
+        </div>
+        <button class="btn hot sm" id="btnB">☀️ 육지빙하 녹이기</button>
+        <p class="muted" id="txB" style="font-size:13px;margin:0">육지(바위) 위에 쌓여 있는 빙하예요.</p>
+      </div>
+      <div class="tankCard">
+        <h3 style="font-size:19px">③ 바닷물 열팽창</h3>
+        <div class="beaker" id="bkC">
+          <div class="lvlTag" id="lvC">10.0 cm (15°C)</div>
+          <div class="mark"><span>처음 10cm</span></div>
+          <div class="water" id="wtC" style="height:52%"></div>
+        </div>
+        <button class="btn gold sm" id="btnC">🔥 바닷물 따뜻하게 데우기</button>
+        <p class="muted" id="txC" style="font-size:13px;margin:0">얼음 없이 물 온도만 높여 봐요.</p>
+      </div>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button class="btn primary" id="btnAll">🧪 3개 수조 한꺼번에 실험하기</button>
+      <button class="btn ghost sm" id="btnReset">↺ 처음부터</button>
+    </div>
+    <div id="slQuiz" hidden style="background:#f1fbf6;border:2px solid #96dbb7;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:center">
+      <b>🔍 실험 정리 퀴즈: 해수면을 크게 올리는 두 가지 원인은 무엇일까요?</b>
+      <div class="row" style="justify-content:center">
+        <button class="btn ghost sm slAns" data-ok="0">바다에 떠 있는 북극 얼음이 녹을 때</button>
+        <button class="btn ghost sm slAns" data-ok="1">육지 빙하가 녹아 바다로 흐를 때 + 바닷물이 따뜻해져 부피가 커질 때</button>
+      </div>
+      <p class="note" id="slFb"></p>
+    </div>`;
+
+    const checkAll = () => {
+      if (state.a && state.b && state.c) $("slQuiz").hidden = false;
+    };
+    const runA = () => {
+      state.a = true; sfx.pop();
+      $("icA").style.opacity = "0"; $("icA").style.transform = "scale(.15)";
+      $("lvA").textContent = "10.0 cm (변화 없음!)";
+      $("txA").innerHTML = "<b>수면 변화 없음!</b> 이미 물에 떠서 부피를 차지하고 있었기 때문이에요. (그래도 북극곰의 집이 사라지고 햇빛 반사가 줄어 지구가 더 더워져요!)";
+      $("btnA").disabled = true; checkAll();
+    };
+    const runB = () => {
+      state.b = true; sfx.pop();
+      $("bkB").classList.add("melting");
+      $("icB").style.opacity = "0"; $("icB").style.transform = "scale(.15)";
+      $("wtB").style.height = "72%";
+      $("lvB").textContent = "13.2 cm (▲ +3.2cm!)";
+      $("txB").innerHTML = "<b style='color:var(--bad)'>수면이 크게 상승!</b> 육지 위에 있던 얼음이 녹아 바다로 새로 흘러들었기 때문이에요.";
+      $("btnB").disabled = true; c.later(() => $("bkB").classList.remove("melting"), 1400); checkAll();
+    };
+    const runC = () => {
+      state.c = true; sfx.pop();
+      $("wtC").style.height = "64%";
+      $("wtC").style.background = "linear-gradient(180deg,rgba(235,112,72,.78),rgba(32,126,192,.9))";
+      $("lvC").textContent = "11.8 cm (▲ +1.8cm!)";
+      $("txC").innerHTML = "<b style='color:var(--hot)'>수면 상승(열팽창)!</b> 물이 따뜻해지면 물 분자가 활발히 움직여 부피가 커져요.";
+      $("btnC").disabled = true; checkAll();
+    };
+    $("btnA").onclick = runA; $("btnB").onclick = runB; $("btnC").onclick = runC;
+    $("btnAll").onclick = () => { if (!state.a) runA(); if (!state.b) runB(); if (!state.c) runC(); };
+    $("btnReset").onclick = () => openActivity("sealevel");
+    c.body.querySelectorAll(".slAns").forEach(b => b.onclick = () => {
+      if (b.dataset.ok === "1") {
+        sfx.ok();
+        c.done(3, "육지 빙하 융해와 바닷물의 열팽창이 해수면을 올린다는 과학 원리를 실험으로 밝혀냈어요!");
+      } else {
+        sfx.bad();
+        $("slFb").textContent = "🤔 ①번 수조(바다얼음)는 녹아도 수면이 10.0cm 그대로였어요! ②번과 ③번 수조를 다시 확인해 봐요.";
+      }
+    });
+  }
+});
+
+ACTIVITIES.push({
+  id: "water", town: "ocean", title: "숨은 물 찾기 (물 발자국)", skill: "물 절약", icon: "💧",
+  desc: "청바지·햄버거·티셔츠를 만드는 데 보이지 않는 물이 몇 리터나 쓰일까요? 물통을 채워 맞혀 봐요!",
+  run(c) {
+    const ITEMS = [
+      { e:"📄", name:"A4 종이 1장", ans:10, max:50, step:2, ex:"종이 한 장을 만드는 데도 물 약 10L(2L 생수병 5개)가 필요해요. 이면지를 아껴 써요!" },
+      { e:"🍎", name:"사과 1개", ans:70, max:200, step:10, ex:"사과 1개를 키우는 데 물 약 70L(2L 생수병 35개)가 들어요. 음식을 남기지 말아요!" },
+      { e:"🍔", name:"햄버거 1개", ans:2400, max:4000, step:100, ex:"소를 키우고 사료를 재배하는 데 아주 많은 물이 필요해 약 2,400L(생수병 1,200개)가 쓰여요!" },
+      { e:"👕", name:"면 티셔츠 1장", ans:2700, max:5000, step:100, ex:"목화를 키우고 염색하는 데 물 약 2,700L가 들어요. 옷을 오래 입는 것도 물 절약이에요!" },
+      { e:"👖", name:"청바지 1벌", ans:7000, max:10000, step:200, ex:"청바지 1벌에는 물 약 7,000L(2L 생수병 3,500개!)가 쓰여요. 물려 입기와 나눔이 큰 힘이 돼요." }
+    ];
+    let idx = 0, good = 0;
+    const render = () => {
+      const it = ITEMS[idx];
+      c.hud.innerHTML = `<span>${idx + 1} / ${ITEMS.length}</span><span>근접 성공 ${good}</span>`;
+      c.body.innerHTML = `<div style="text-align:center">
+        <div style="font-size:66px">${it.e}</div>
+        <h3 style="font-size:26px">${it.name} 1개를 만드는 데 필요한 물은?</h3>
+      </div>
+      <div style="display:flex;align-items:flex-end;justify-content:center;gap:24px;flex-wrap:wrap">
+        <div class="beaker" style="width:150px;height:160px">
+          <div class="lvlTag" id="wfVal">${Math.round(it.max / 2).toLocaleString()} L</div>
+          <div class="water" id="wfWat" style="height:50%"></div>
+        </div>
+        <div class="slider" style="flex:1;min-width:220px;max-width:380px">
+          <label class="muted">슬라이더로 예상 물 양을 맞춰 보세요 (0 ~ ${it.max.toLocaleString()}L)</label>
+          <input type="range" id="wfRng" min="0" max="${it.max}" step="${it.step}" value="${Math.round(it.max / 2)}">
+          <button class="btn cool" id="wfCheck">💧 정답 확인하기</button>
+        </div>
+      </div>
+      <div id="wfRes" hidden></div>
+      <button class="btn primary" id="wfNext" hidden>${idx === ITEMS.length - 1 ? "결과 보기 ▶" : "다음 물건 ▶"}</button>`;
+      $("wfRng").oninput = e => {
+        const v = +e.target.value;
+        $("wfVal").textContent = v.toLocaleString() + " L";
+        $("wfWat").style.height = Math.max(4, v / it.max * 100) + "%";
+      };
+      $("wfCheck").onclick = () => {
+        const v = +$("wfRng").value;
+        const diff = Math.abs(v - it.ans);
+        const close = diff <= it.max * 0.22;
+        if (close) { good++; sfx.ok(); } else sfx.pop();
+        $("wfCheck").disabled = $("wfRng").disabled = true;
+        $("wfWat").style.height = Math.max(5, it.ans / it.max * 100) + "%";
+        $("wfVal").textContent = `정답 ${it.ans.toLocaleString()} L`;
+        const r = $("wfRes"); r.hidden = false; r.className = "explain" + (close ? "" : " bad");
+        r.innerHTML = `<b>${close ? "👏 아주 가까웠어요!" : "😮 생각보다 놀랍죠?"} 정답은 약 ${it.ans.toLocaleString()}L (2L 생수병 ${Math.round(it.ans / 2).toLocaleString()}개)</b>${it.ex}`;
+        $("wfNext").hidden = false;
+      };
+      $("wfNext").onclick = () => {
+        idx++;
+        if (idx < ITEMS.length) render();
+        else c.done(good >= 4 ? 3 : good >= 2 ? 2 : 1, `물건 5개의 숨은 물 발자국을 모두 확인했어요! (근접 성공 ${good}/5)`);
+      };
+    };
+    render();
+  }
+});
+
+ACTIVITIES.push({
+  id: "turtle", town: "ocean", boss: true, title: "바다거북 구출 대작전", skill: "🏁 랭킹 게임", icon: "🐢",
+  desc: "30초 동안 해파리와 물고기는 피하고, 바다에 떠다니는 쓰레기만 톡톡 눌러 건져 올려요!",
+  run(c) {
+    const TRASH_IMGS = ["img/t_bag.webp", "img/t_bottle.webp", "img/t_cup.webp", "img/t_can.webp", "img/t_net.webp"];
+    const SAFE_EMOJI = ["🪼", "🐠", "🐡"];
+    let score = 0, cleaned = 0, combo = 0, left = 30, running = false;
+    c.body.innerHTML = `<div class="arena ocean" id="tArena">
+      <img src="img/turtle.webp" alt="" id="tHero" style="position:absolute;left:12%;bottom:12%;width:92px;pointer-events:none;transition:left .4s,bottom .4s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))">
+      <div id="tStart" style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,45,75,.55);color:#fff;text-align:center;padding:16px">
+        <div class="stack" style="align-items:center">
+          <h3 style="font-size:28px;color:#fff">🐢 바다거북을 지켜 줘요!</h3>
+          <p style="margin:0">비닐봉지·페트병·캔은 <b>톡 눌러서 치우기 (+10점)</b><br>🪼 해파리와 🐠 물고기는 누르면 안 돼요 (-10점)!</p>
+          <button class="btn gold" id="tGo">🚀 30초 도전 시작!</button>
+        </div>
+      </div>
+    </div>`;
+    const arena = $("tArena");
+    const updHud = () => { c.hud.innerHTML = `<span>⏱ ${left}초</span><span>점수 ${score}</span><span>치운 쓰레기 ${cleaned}개</span>`; };
+    const popTxt = (x, y, txt, col) => {
+      const p = document.createElement("div"); p.className = "floatPop"; p.textContent = txt;
+      p.style.left = x + "%"; p.style.top = y + "%"; p.style.color = col;
+      arena.appendChild(p); c.later(() => p.remove(), 700);
+    };
+    const spawn = () => {
+      if (!running || !c.alive) return;
+      const isTrash = Math.random() < 0.72;
+      const x = 12 + Math.random() * 76, y = 14 + Math.random() * 68;
+      const b = document.createElement("button"); b.type = "button"; b.className = "aItem";
+      b.style.left = x + "%"; b.style.top = y + "%";
+      b.innerHTML = isTrash
+        ? `<img src="${TRASH_IMGS[Math.floor(Math.random() * TRASH_IMGS.length)]}" alt="쓰레기">`
+        : `<span>${SAFE_EMOJI[Math.floor(Math.random() * SAFE_EMOJI.length)]}</span>`;
+      const life = c.later(() => b.remove(), isTrash ? 2500 : 2100);
+      b.onclick = () => {
+        clearTimeout(life); b.remove();
+        if (isTrash) {
+          combo++; cleaned++;
+          const pts = 10 + (combo >= 3 ? 5 : 0);
+          score += pts; sfx.ok();
+          popTxt(x, y, combo >= 3 ? `+${pts} 콤보!` : "+10", "#fff066");
+          $("tHero").style.left = Math.max(8, Math.min(82, x - 6)) + "%";
+          $("tHero").style.bottom = Math.max(8, Math.min(72, 100 - y - 12)) + "%";
+        } else {
+          combo = 0; score = Math.max(0, score - 10); sfx.bad();
+          popTxt(x, y, "-10 바다친구!", "#ff9b9b");
+        }
+        updHud();
+      };
+      arena.appendChild(b);
+    };
+    updHud();
+    $("tGo").onclick = () => {
+      $("tStart").remove(); running = true; sfx.pop();
+      spawn(); spawn();
+      c.interval(spawn, 620);
+      c.interval(() => {
+        left--; updHud();
+        if (left <= 0) {
+          running = false;
+          c.done(score >= 160 ? 3 : score >= 90 ? 2 : 1, `30초 동안 해양 쓰레기 ${cleaned}개를 건져 올려 ${score}점을 기록했어요!`, { game: "turtle", score, time: 30 });
+        }
+      }, 1000);
+    };
+  }
+});
+
+/* ================================================================
+   3구역: 생태 탐험 놀이터 (먹이그물 · 위기의 지구 지도 · 꿀벌 수분)
+   ================================================================ */
+ACTIVITIES.push({
+  id: "foodweb", town: "eco", title: "먹이그물 실험실", skill: "생태 연결고리", icon: "🕸️",
+  desc: "생물 하나를 눌러 사라지게 해 보세요! 생태계와 우리 식탁에 어떤 연쇄 변화가 일어날까요?",
+  run(c) {
+    const NODES = [
+      { id:"plant", x:18, y:24, e:"🌸", name:"꽃·식물", deps:[], impact:"식물이 사라지면 꿀벌·초식동물·산소 공급까지 숲 전체가 무너져요!" },
+      { id:"plk",   x:18, y:74, e:"🦠", name:"플랑크톤", deps:[], impact:"바다의 식물성 플랑크톤은 지구 산소의 절반을 만들고 모든 바다 생물의 첫 먹이예요!" },
+      { id:"bee",   x:44, y:18, e:"🐝", name:"꿀벌", deps:["plant"], impact:"꿀벌이 사라지면 사과·딸기·호박 같은 농작물 70%가 열매를 맺지 못해요!" },
+      { id:"frog",  x:44, y:45, e:"🐸", name:"개구리", deps:["plant"], impact:"개구리가 사라지면 해충이 크게 늘어나고, 개구리를 먹는 새와 여우도 굶주려요!" },
+      { id:"coral", x:44, y:76, e:"🪸", name:"산호초", deps:["plk"], impact:"산호초가 사라지면 바다 물고기 25%가 집을 잃어 바다 생태계가 텅 비어요!" },
+      { id:"fruit", x:72, y:18, e:"🍎", name:"숲의 열매", deps:["bee"], impact:"열매와 채소가 줄어 숲 동물과 사람 모두 식량이 부족해져요." },
+      { id:"bird",  x:72, y:45, e:"🐦", name:"숲속 새", deps:["frog","fruit"], impact:"새가 사라지면 씨앗을 퍼뜨려 줄 친구가 없어 숲이 다시 자라기 어려워요." },
+      { id:"fish",  x:72, y:76, e:"🐟", name:"바다 물고기", deps:["coral","plk"], impact:"물고기가 줄면 바다거북·돌고래는 물론 사람의 수산물 식탁도 위기를 맞아요." },
+      { id:"human", x:91, y:48, e:"🍽️", name:"우리 식탁", deps:["fruit","fish"], impact:"자연은 모두 연결되어 있어 생물이 사라지면 결국 우리 사람도 영향을 받아요!" }
+    ];
+    const EDGES = [["plant","bee"],["plant","frog"],["plk","coral"],["plk","fish"],["bee","fruit"],["frog","bird"],["fruit","bird"],["coral","fish"],["fruit","human"],["fish","human"]];
+    const off = new Set(), tested = new Set();
+    c.body.innerHTML = `<p class="muted" style="margin:0">생물 동그라미를 눌러 <b>사라지게(OFF)</b> 또는 <b>되돌리기(ON)</b> 해 보세요! (3종 이상 실험해 보면 완료)</p>
+    <div style="background:#f4fbf7;border:2px solid var(--line);border-radius:18px;padding:10px">
+      <svg viewBox="0 0 100 96" style="width:100%;max-height:360px;display:block" id="fwSvg"></svg>
+    </div>
+    <div id="fwMsg" class="explain"><b>🌿 모든 생물이 건강하게 연결되어 있어요!</b>꿀벌(🐝), 산호초(🪸), 플랑크톤(🦠) 등을 눌러 변화를 확인해 보세요.</div>
+    <div class="row" style="justify-content:center">
+      <button class="btn ghost sm" id="fwAllOn">🔄 모두 되살리기</button>
+      <button class="btn primary" id="fwDone" hidden>🌱 생태계 연결 확인 완료! 새싹 받기</button>
+    </div>`;
+
+    const affected = () => {
+      const dead = new Set(off);
+      let changed = true;
+      while (changed) {
+        changed = false;
+        NODES.forEach(n => {
+          if (dead.has(n.id) || !n.deps.length) return;
+          if (n.deps.some(d => dead.has(d))) { dead.add(n.id); changed = true; }
+        });
+      }
+      return dead;
+    };
+
+    const draw = lastId => {
+      const dead = affected();
+      const svg = $("fwSvg");
+      const eHtml = EDGES.map(([a, b]) => {
+        const na = NODES.find(x => x.id === a), nb = NODES.find(x => x.id === b);
+        const broken = dead.has(a) || dead.has(b);
+        return `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" stroke="${broken ? "#e58c8c" : "#67c191"}" stroke-width="${broken ? 0.7 : 1.1}" stroke-dasharray="${broken ? "2 2" : ""}"/>`;
+      }).join("");
+      const nHtml = NODES.map(n => {
+        const isOff = off.has(n.id), isDead = dead.has(n.id);
+        return `<g class="fwNode" data-id="${n.id}" style="cursor:pointer">
+          <circle cx="${n.x}" cy="${n.y}" r="8.2" fill="${isOff ? "#fde2e2" : isDead ? "#fff3dc" : "#ffffff"}" stroke="${isOff ? "#d43838" : isDead ? "#e09a24" : "#23915a"}" stroke-width="1.3"/>
+          <text x="${n.x}" y="${n.y + 2.5}" text-anchor="middle" font-size="7.2" opacity="${isDead ? ".38" : "1"}">${n.e}</text>
+          <text x="${n.x}" y="${n.y + 12.2}" text-anchor="middle" font-size="3.6" fill="${isDead ? "#b91c1c" : "#172b28"}" font-weight="bold">${n.name}${isOff ? " ✖" : isDead ? " ⚠" : ""}</text>
+        </g>`;
+      }).join("");
+      svg.innerHTML = eHtml + nHtml;
+      svg.querySelectorAll(".fwNode").forEach(el => el.onclick = () => {
+        const id = el.dataset.id;
+        if (off.has(id)) off.delete(id); else { off.add(id); tested.add(id); }
+        sfx.pop(); draw(id);
+      });
+      if (dead.size === 0) {
+        $("fwMsg").className = "explain";
+        $("fwMsg").innerHTML = `<b>🌿 건강한 먹이그물!</b>모든 생물이 서로 도우며 균형을 이루고 있어요.`;
+      } else {
+        const focus = NODES.find(x => x.id === lastId) || NODES.find(x => off.has(x.id));
+        const victims = NODES.filter(n => dead.has(n.id) && !off.has(n.id)).map(n => n.e + n.name);
+        $("fwMsg").className = "explain bad";
+        $("fwMsg").innerHTML = `<b>⚠️ ${focus.e} ${focus.name} 변화로 연쇄 영향이 생겼어요!</b>${focus.impact}${victims.length ? `<br><small>함께 위험해지는 친구들: <b>${victims.join(", ")}</b></small>` : ""}`;
+      }
+      if (tested.size >= 3) $("fwDone").hidden = false;
+    };
+    $("fwAllOn").onclick = () => { off.clear(); sfx.ok(); draw(); };
+    $("fwDone").onclick = () => c.done(3, "먹이그물 실험으로 작은 생물 하나도 생태계와 우리 식탁에 꼭 필요하다는 걸 배웠어요!");
+    draw();
+  }
+});
+
+ACTIVITIES.push({
+  id: "worldmap", town: "eco", title: "위기의 지구 탐험 지도", skill: "세계 탐험", icon: "🗺️",
+  desc: "세계 6곳의 기후·생태 위기 지역 핀을 눌러 현장 이야기를 듣고 미니 퀴즈를 풀어 봐요!",
+  run(c) {
+    const SPOTS = [
+      { id:"arctic", x:52, y:14, e:"🐻‍❄️", name:"북극", story:"북극은 지구 평균보다 3~4배 빠르게 뜨거워져 바다얼음이 줄어들고 있어요. 북극곰과 물범이 사냥터를 잃고 있어요.", q:"북극곰이 물범을 사냥하는 곳은?", opts:["바다얼음 위","열대 밀림"], ans:0 },
+      { id:"amazon", x:28, y:62, e:"🌳", name:"아마존 열대우림", story:"'지구의 허파'라 불리는 아마존이 무분별한 벌목과 산불로 줄어들며 엄청난 탄소가 공기 중으로 나오고 있어요.", q:"숲과 나무가 공기 중에서 흡수하는 기체는?", opts:["이산화탄소","헬륨"], ans:0 },
+      { id:"gbr",    x:83, y:72, e:"🪸", name:"호주 대보초", story:"세계 최대 산호초 지대인 대보초가 뜨거운 바닷물 때문에 하얗게 변하는 '백화 현상'을 겪고 있어요.", q:"산호가 하얗게 변해 죽는 현상은?", opts:["백화 현상","오로라 현상"], ans:0 },
+      { id:"tuvalu", x:93, y:60, e:"🏝️", name:"투발루", story:"남태평양의 낮은 섬나라 투발루는 해수면 상승 때문에 바닷물이 마을까지 들어와 나라가 잠길 위기에 놓였어요.", q:"투발루가 잠길 위기에 놓인 가장 큰 이유는?", opts:["해수면 상승","눈보라"], ans:0 },
+      { id:"gpgp",   x:10, y:44, e:"🌊", name:"태평양 쓰레기 섬", story:"바다 해류가 모여 만든 거대한 플라스틱 쓰레기 지대예요. 크기가 한반도의 7배가 넘고 바다 생물을 위협해요.", q:"태평양 쓰레기 섬의 대부분을 차지하는 것은?", opts:["플라스틱 쓰레기","나뭇잎"], ans:0 },
+      { id:"korea",  x:79, y:37, e:"🇰🇷", name:"대한민국", story:"우리나라도 여름 폭염·집중호우가 늘고, 꿀벌 실종과 사과 재배지 북상 같은 기후 변화를 겪고 있어요.", q:"우리나라 사과 재배지는 점점 어느 쪽으로 올라가고 있을까요?", opts:["북쪽(강원도)","남쪽(제주도)"], ans:0 }
+    ];
+    const doneSet = new Set();
+    c.body.innerHTML = `<div style="position:relative;background:linear-gradient(180deg,#cfefff,#a7dcf7);border-radius:18px;border:2px solid #96cde9;overflow:hidden">
+      <svg viewBox="0 0 100 84" style="width:100%;display:block">
+        <path d="M12,24 L26,20 L31,34 L22,42 L15,36 Z M25,46 L34,50 L32,74 L24,72 L22,56 Z M44,20 L58,18 L60,34 L46,36 Z M46,38 L60,40 L56,68 L47,64 Z M60,18 L86,22 L84,46 L66,48 L60,34 Z M76,62 L89,64 L88,76 L76,74 Z" fill="#89cf8f" stroke="#4d9458" stroke-width=".7"/>
+      </svg>
+      <div id="wmPins"></div>
+    </div>
+    <div id="wmCard" style="background:var(--surface-2);border:2px solid var(--line);border-radius:16px;padding:14px">
+      <b>🗺️ 지도 위의 핀 6곳을 눌러 탐험해 보세요!</b>
+    </div>
+    <button class="btn primary" id="wmFinish" hidden>🌱 세계 6곳 탐험 완료! 새싹 받기</button>`;
+
+    const drawPins = () => {
+      c.hud.innerHTML = `<span>탐험 완료 ${doneSet.size} / ${SPOTS.length}</span>`;
+      $("wmPins").innerHTML = SPOTS.map(s => `<button type="button" data-id="${s.id}" style="position:absolute;left:${s.x}%;top:${s.y}%;transform:translate(-50%,-50%);border:2px solid ${doneSet.has(s.id) ? "#23915a" : "#ea5a2b"};background:${doneSet.has(s.id) ? "#e3f6ec" : "#fff"};border-radius:99px;padding:3px 8px;font-family:var(--display);font-size:13px;cursor:pointer;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.18)">${s.e} ${s.name}${doneSet.has(s.id) ? " ✓" : ""}</button>`).join("");
+      $("wmPins").querySelectorAll("button").forEach(b => b.onclick = () => openSpot(SPOTS.find(x => x.id === b.dataset.id)));
+      if (doneSet.size === SPOTS.length) $("wmFinish").hidden = false;
+    };
+    const openSpot = s => {
+      sfx.pop();
+      $("wmCard").innerHTML = `<h3 style="font-size:21px">${s.e} ${s.name}</h3>
+        <p style="margin:6px 0 10px">${s.story}</p>
+        <div style="background:#fff;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line)">
+          <b>❓ 현장 퀴즈: ${s.q}</b>
+          <div class="row" style="margin-top:8px">${s.opts.map((o, i) => `<button type="button" class="btn ghost sm wmOpt" data-i="${i}">${o}</button>`).join("")}</div>
+          <p class="note" id="wmFb" style="text-align:left;margin-top:6px"></p>
+        </div>`;
+      $("wmCard").querySelectorAll(".wmOpt").forEach(b => b.onclick = () => {
+        if (+b.dataset.i === s.ans) {
+          sfx.ok(); doneSet.add(s.id);
+          $("wmFb").innerHTML = `<b style="color:var(--ok)">✅ 정답! ${s.name} 탐험 스탬프를 찍었어요!</b>`;
+          drawPins();
+        } else {
+          sfx.bad(); $("wmFb").innerHTML = `<b style="color:var(--bad)">🤔 다시 한번 생각해 볼까요?</b>`;
+        }
+      });
+    };
+    $("wmFinish").onclick = () => c.done(3, "전 세계 6곳의 기후·생태 위기 현장을 모두 탐험했어요!");
+    drawPins();
+  }
+});
+
+ACTIVITIES.push({
+  id: "bee", town: "eco", boss: true, title: "꿀벌 수분 대작전", skill: "🏁 랭킹 게임", icon: "🐝",
+  desc: "30초 동안 매연 구름은 피하고 피어나는 꽃을 톡톡 눌러 맛있는 숲의 열매를 맺게 해 줘요!",
+  run(c) {
+    const FLOWERS = ["🌸", "🌼", "🌻", "🌷"];
+    const FRUITS = ["🍎", "🍊", "🍒", "🍓"];
+    let score = 0, fruits = 0, combo = 0, left = 30, running = false;
+    c.body.innerHTML = `<div class="arena meadow" id="bArena">
+      <img src="img/bee.webp" alt="" id="bHero" style="position:absolute;left:15%;top:45%;width:64px;pointer-events:none;transition:left .25s,top .25s;filter:drop-shadow(0 5px 8px rgba(0,0,0,.2))">
+      <div id="bStart" style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,75,40,.58);color:#fff;text-align:center;padding:16px">
+        <div class="stack" style="align-items:center">
+          <h3 style="font-size:28px;color:#fff">🐝 꿀벌이 꽃가루를 옮겨요!</h3>
+          <p style="margin:0">피어나는 꽃(🌸🌼🌻)을 <b>톡 눌러 수분 (+10점)</b><br>💨 매연 구름은 누르면 안 돼요 (-10점)!</p>
+          <button class="btn gold" id="bGo">🌼 30초 도전 시작!</button>
+        </div>
+      </div>
+    </div>`;
+    const arena = $("bArena");
+    const updHud = () => { c.hud.innerHTML = `<span>⏱ ${left}초</span><span>점수 ${score}</span><span>맺은 열매 ${fruits}개</span>`; };
+    const popTxt = (x, y, txt, col) => {
+      const p = document.createElement("div"); p.className = "floatPop"; p.textContent = txt;
+      p.style.left = x + "%"; p.style.top = y + "%"; p.style.color = col;
+      arena.appendChild(p); c.later(() => p.remove(), 700);
+    };
+    const spawn = () => {
+      if (!running || !c.alive) return;
+      const isFlower = Math.random() < 0.74;
+      const x = 12 + Math.random() * 76, y = 18 + Math.random() * 68;
+      const b = document.createElement("button"); b.type = "button"; b.className = "aItem";
+      b.style.left = x + "%"; b.style.top = y + "%";
+      b.innerHTML = `<span>${isFlower ? FLOWERS[Math.floor(Math.random() * FLOWERS.length)] : "💨"}</span>`;
+      const life = c.later(() => b.remove(), isFlower ? 2400 : 2000);
+      b.onclick = () => {
+        clearTimeout(life); b.remove();
+        $("bHero").style.left = x + "%"; $("bHero").style.top = y + "%";
+        if (isFlower) {
+          combo++; fruits++;
+          const pts = 10 + (combo >= 3 ? 5 : 0); score += pts; sfx.ok();
+          popTxt(x, y, `${FRUITS[fruits % FRUITS.length]} +${pts}`, "#145c3e");
+        } else {
+          combo = 0; score = Math.max(0, score - 10); sfx.bad();
+          popTxt(x, y, "-10 매연!", "#c62828");
+        }
+        updHud();
+      };
+      arena.appendChild(b);
+    };
+    updHud();
+    $("bGo").onclick = () => {
+      $("bStart").remove(); running = true; sfx.pop();
+      spawn(); spawn();
+      c.interval(spawn, 600);
+      c.interval(() => {
+        left--; updHud();
+        if (left <= 0) {
+          running = false;
+          c.done(score >= 160 ? 3 : score >= 90 ? 2 : 1, `꿀벌과 함께 30초 동안 열매 ${fruits}개를 맺어 ${score}점을 얻었어요!`, { game: "bee", score, time: 30 });
+        }
+      }, 1000);
+    };
+  }
+});
+
+
+/* ================================================================
+   4구역: 자원·에너지 놀이터 (분해 타임라인 · 급식판 · 탄소중립 마을 · 분리배출)
+   ================================================================ */
+ACTIVITIES.push({
+  id: "timeline", town: "action", title: "쓰레기 분해 타임라인", skill: "시간 체험", icon: "⏳",
+  desc: "2026년에 버린 쓰레기가 몇 년 뒤에 사라질까요? 연도를 밀어 보고 순서 맞히기에도 도전해요!",
+  run(c) {
+    const STEPS = [
+      { y: 2026, lbl: "2026년 (지금)" },
+      { y: 2027, lbl: "2027년 (1년 뒤)" },
+      { y: 2036, lbl: "2036년 (10년 뒤)" },
+      { y: 2076, lbl: "2076년 (50년 뒤)" },
+      { y: 2226, lbl: "2226년 (200년 뒤)" },
+      { y: 2476, lbl: "2476년 (450년 뒤)" },
+      { y: 3000, lbl: "3000년 (약 1,000년 뒤)" }
+    ];
+    const TRASH = [
+      { e:"🍌", name:"바나나 껍질", yrs:0.1, txt:"약 1개월" },
+      { e:"📰", name:"신문지", yrs:0.3, txt:"약 3개월" },
+      { e:"🥛", name:"우유팩", yrs:5, txt:"약 5년" },
+      { e:"🚬", name:"담배꽁초", yrs:10, txt:"약 10년" },
+      { e:"🛍️", name:"비닐봉지", yrs:50, txt:"20~100년" },
+      { e:"🥫", name:"알루미늄 캔", yrs:200, txt:"약 200년" },
+      { e:"🧴", name:"페트병", yrs:450, txt:"약 450년" },
+      { e:"🍾", name:"유리병", yrs:1000000, txt:"약 100만 년" }
+    ];
+    let si = 0, quizOrder = [];
+    const QUIZ_PICK = [TRASH[0], TRASH[2], TRASH[4], TRASH[6]];
+    const SHUF = shuffle(QUIZ_PICK);
+    c.body.innerHTML = `<div class="slider">
+      <div class="row" style="justify-content:space-between"><b style="font-family:var(--display);font-size:22px" id="tlYear">2026년 (지금)</b><span class="muted" id="tlLeft">남은 쓰레기 8개</span></div>
+      <input type="range" id="tlRng" min="0" max="6" value="0">
+      <div class="ticks">${STEPS.map((s, i) => `<button type="button" data-s="${i}">${s.y}</button>`).join("")}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px" id="tlGrid"></div>
+    <div style="background:#f5f2ff;border:2px solid #cfc4f7;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:center">
+      <b>🧩 미니 도전: 빨리 썩는 순서대로 4개를 차례대로 눌러 보세요!</b>
+      <div class="row" style="justify-content:center" id="tlQuizBtns"></div>
+      <p class="note" id="tlFb">1번째로 가장 빨리 썩는 쓰레기를 골라 주세요!</p>
+    </div>`;
+
+    const drawGrid = () => {
+      const passed = STEPS[si].y - 2026;
+      $("tlYear").textContent = STEPS[si].lbl;
+      let left = 0;
+      $("tlGrid").innerHTML = TRASH.map(t => {
+        const gone = passed >= t.yrs && passed > 0;
+        if (!gone) left++;
+        return `<div style="border:2px solid ${gone ? "#bce4d0" : "#f0cf99"};background:${gone ? "#f0faf4" : "#fff"};border-radius:14px;padding:10px;text-align:center;opacity:${gone ? ".48" : "1"};transition:.3s">
+          <div style="font-size:36px">${gone ? "✨" : t.e}</div>
+          <b style="font-family:var(--display);font-size:16px">${t.name}</b>
+          <div style="font-size:12px;color:${gone ? "var(--ok)" : "var(--hot)"}">${gone ? "분해 완료!" : t.txt + " 걸림"}</div>
+        </div>`;
+      }).join("");
+      $("tlLeft").textContent = `아직 썩지 않은 쓰레기 ${left}개`;
+    };
+    $("tlRng").oninput = e => { si = +e.target.value; drawGrid(); };
+    c.body.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { si = +b.dataset.s; $("tlRng").value = si; sfx.pop(); drawGrid(); });
+
+    const drawQuiz = () => {
+      $("tlQuizBtns").innerHTML = SHUF.map(t => {
+        const picked = quizOrder.includes(t.name);
+        return `<button type="button" class="btn ${picked ? "primary" : "ghost"} sm" data-n="${t.name}" ${picked ? "disabled" : ""}>${t.e} ${t.name}${picked ? ` (${quizOrder.indexOf(t.name) + 1}등)` : ""}</button>`;
+      }).join("");
+      $("tlQuizBtns").querySelectorAll("button:not(:disabled)").forEach(b => b.onclick = () => {
+        const expected = QUIZ_PICK[quizOrder.length].name;
+        if (b.dataset.n === expected) {
+          quizOrder.push(b.dataset.n); sfx.ok();
+          if (quizOrder.length === QUIZ_PICK.length) {
+            c.done(3, "바나나 껍질 → 우유팩 → 비닐봉지 → 페트병 순서를 완벽하게 맞혔어요!");
+          } else {
+            $("tlFb").textContent = `👍 좋아요! 이제 ${quizOrder.length + 1}번째로 빨리 썩는 쓰레기를 골라 주세요!`;
+            drawQuiz();
+          }
+        } else {
+          sfx.bad(); $("tlFb").textContent = "🤔 위 타임라인을 참고해서 더 빨리 썩는 쓰레기를 먼저 눌러 보세요!";
+        }
+      });
+    };
+    drawGrid(); drawQuiz();
+  }
+});
+
+ACTIVITIES.push({
+  id: "lunch", town: "action", title: "지구를 지키는 급식판", skill: "저탄소 식생활", icon: "🍽️",
+  desc: "내 한 끼 급식판 메뉴와 습관을 골라 탄소 발자국을 줄여 보세요! 초록 급식을 만들면 성공!",
+  run(c) {
+    const SLOTS = [
+      { title:"🍚 밥", opts:[{ n:"우리 쌀 잡곡밥", co2:120 }, { n:"수입 밀가루 빵", co2:260 }] },
+      { title:"🍲 국", opts:[{ n:"제철 시금치 된장국", co2:90 }, { n:"수입 소고기 뭇국", co2:580 }] },
+      { title:"🥘 주반찬", opts:[{ n:"두부·콩고기 조림", co2:160 }, { n:"닭갈비", co2:420 }, { n:"소고기 스테이크", co2:1250 }] },
+      { title:"🥗 부반찬", opts:[{ n:"지역 농산물 제철 나물", co2:60 }, { n:"비행기로 온 수입 샐러드", co2:320 }] },
+      { title:"♻️ 식사 습관", opts:[{ n:"먹을 만큼만 담아 잔반 제로!", co2:0 }, { n:"많이 담아 반 남기기", co2:380 }] }
+    ];
+    const sel = [1, 1, 2, 1, 1];
+    c.body.innerHTML = `<div class="tray" id="lnTray"></div>
+    <div id="lnMeter" style="padding:14px;border-radius:16px;border:2px solid var(--line);text-align:center;background:var(--surface-2)"></div>
+    <div class="row" style="justify-content:center"><button class="btn primary" id="lnDone" hidden>🌱 초록 급식 완성! 새싹 받기</button></div>`;
+    const render = () => {
+      const total = SLOTS.reduce((s, sl, i) => s + sl.opts[sel[i]].co2, 0);
+      const green = total <= 800;
+      const grade = total <= 550 ? "🌿 최고의 초록 급식!" : total <= 800 ? "🍃 지구를 아끼는 착한 급식!" : total <= 1500 ? "🌤️ 조금만 더 줄여 볼까요?" : "🔥 탄소가 너무 많아요!";
+      $("lnTray").innerHTML = SLOTS.map((sl, i) => `<div class="traySlot">
+        <b style="font-family:var(--display);font-size:17px">${sl.title}</b>
+        ${sl.opts.map((o, j) => `<button type="button" class="trayOpt ${sel[i] === j ? "on" : ""}" data-i="${i}" data-j="${j}"><span>${o.n}</span><small>${o.co2}g</small></button>`).join("")}
+      </div>`).join("");
+      $("lnTray").querySelectorAll("button").forEach(b => b.onclick = () => { sel[+b.dataset.i] = +b.dataset.j; sfx.pop(); render(); });
+      $("lnMeter").innerHTML = `<div style="font-family:var(--display);font-size:24px;color:${green ? "var(--ok)" : "var(--hot)"}">${grade}</div>
+        <p style="margin:4px 0 0">내 한 끼 탄소 발자국: <b>${total.toLocaleString()} g CO₂</b> (목표: 800g 이하)</p>`;
+      $("lnDone").hidden = !green;
+    };
+    $("lnDone").onclick = () => {
+      const total = SLOTS.reduce((s, sl, i) => s + sl.opts[sel[i]].co2, 0);
+      c.done(total <= 550 ? 3 : 2, `탄소 발자국 ${total}g의 지구를 지키는 초록 급식판을 완성했어요!`);
+    };
+    render();
+  }
+});
+
+ACTIVITIES.push({
+  id: "townsim", town: "action", title: "탄소 중립 우리 마을 만들기", skill: "에너지 설계", icon: "⚡",
+  desc: "9칸 땅에 태양광·풍력·숲·자전거를 배치해 전기 100%와 탄소 0(탄소 중립)을 달성해요!",
+  run(c) {
+    const TOOLS = [
+      { id:"solar", i:"☀️", name:"태양광", cost:20, pwr:35, co2:0 },
+      { id:"wind",  i:"🌬️", name:"풍력", cost:25, pwr:45, co2:0 },
+      { id:"forest",i:"🌳", name:"숲 공원", cost:10, pwr:0, co2:-25 },
+      { id:"bike",  i:"🚲", name:"자전거길", cost:10, pwr:0, co2:-15 },
+      { id:"coal",  i:"🏭", name:"석탄발전", cost:10, pwr:60, co2:45 },
+      { id:"clear", i:"🧹", name:"비우기", cost:0, pwr:0, co2:0 }
+    ];
+    let tool = "solar";
+    const grid = Array(9).fill(null);
+    grid[4] = "coal"; // 시작 시 석탄발전소 1개 배치
+    c.body.innerHTML = `<div class="row" id="tsTools" style="justify-content:center"></div>
+    <div id="tsStat" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center"></div>
+    <div class="grid3" id="tsGrid"></div>
+    <p class="note" id="tsHint">목표: ⚡ 전력 100% 이상 · 💨 순탄소 0 이하 · 💰 예산 100코인 이하</p>
+    <div class="row" style="justify-content:center"><button class="btn primary" id="tsDone" hidden>🌈 탄소 중립 마을 완성! 새싹 받기</button></div>`;
+
+    const calc = () => {
+      let cost = 0, pwr = 0, co2 = 0;
+      grid.forEach(id => {
+        const t = TOOLS.find(x => x.id === id);
+        if (t) { cost += t.cost; pwr += t.pwr; co2 += t.co2; }
+      });
+      return { cost, pwr, co2 };
+    };
+    const render = () => {
+      const { cost, pwr, co2 } = calc();
+      const ok = pwr >= 100 && co2 <= 0 && cost <= 100;
+      $("tsTools").innerHTML = TOOLS.map(t => `<button type="button" class="btn sm ${tool === t.id ? "primary" : "ghost"}" data-t="${t.id}">${t.i} ${t.name}${t.cost ? ` (${t.cost})` : ""}</button>`).join("");
+      $("tsTools").querySelectorAll("button").forEach(b => b.onclick = () => { tool = b.dataset.t; sfx.pop(); render(); });
+      $("tsStat").innerHTML = `
+        <div style="background:${pwr >= 100 ? "var(--ok-bg)" : "#fff4ee"};padding:10px;border-radius:14px;border:1.5px solid var(--line)"><b>⚡ 전력</b><div style="font-family:var(--display);font-size:22px">${pwr}% / 100%</div></div>
+        <div style="background:${co2 <= 0 ? "var(--ok-bg)" : "var(--bad-bg)"};padding:10px;border-radius:14px;border:1.5px solid var(--line)"><b>💨 순탄소</b><div style="font-family:var(--display);font-size:22px">${co2 > 0 ? "+" + co2 : co2}</div></div>
+        <div style="background:${cost <= 100 ? "#f2f8ff" : "var(--bad-bg)"};padding:10px;border-radius:14px;border:1.5px solid var(--line)"><b>💰 예산</b><div style="font-family:var(--display);font-size:22px">${cost} / 100</div></div>`;
+      $("tsGrid").innerHTML = grid.map((id, idx) => {
+        const t = TOOLS.find(x => x.id === id);
+        return `<button type="button" class="tileBtn ${t ? "filled" : ""}" data-idx="${idx}">${t ? `<i>${t.i}</i><span>${t.name}</span>` : `<span class="muted">+ 배치</span>`}</button>`;
+      }).join("");
+      $("tsGrid").querySelectorAll("button").forEach(b => b.onclick = () => {
+        grid[+b.dataset.idx] = tool === "clear" ? null : tool;
+        sfx.pop(); render();
+      });
+      $("tsDone").hidden = !ok;
+      if (ok) { $("tsHint").innerHTML = `<b style="color:var(--ok)">🎉 대단해요! 전기와 자연이 모두 행복한 탄소 중립 마을을 완성했어요!</b>`; }
+    };
+    $("tsDone").onclick = () => {
+      const { cost, pwr, co2 } = calc();
+      c.done(cost <= 85 ? 3 : 2, `예산 ${cost}코인으로 전력 ${pwr}% · 순탄소 ${co2}의 친환경 마을을 설계했어요!`);
+    };
+    render();
+  }
+});
+
+const RECYCLE_ITEMS = [
+  { img:"img/t_bottle.webp", name:"투명 페트병 (라벨 제거)", bin:"plastic", ex:"라벨을 떼고 찌그러뜨려 투명 페트병(플라스틱)으로 버려요." },
+  { e:"🍗", name:"먹고 남은 치킨 뼈", bin:"general", ex:"딱딱한 뼈는 사료로 못 써서 일반쓰레기(종량제 봉투)예요." },
+  { e:"🧾", name:"마트 영수증", bin:"general", ex:"감열지(특수 코팅 종이)라서 재활용이 안 돼요. 일반쓰레기!" },
+  { e:"🥛", name:"씻어서 말린 우유팩", bin:"special", ex:"안쪽이 비닐 코팅되어 일반 종이와 따로 종이팩 전용수거함에 넣어요." },
+  { e:"🔋", name:"다 쓴 건전지", bin:"special", ex:"해로운 금속이 들어 있어 폐건전지 전용수거함에 따로 모아요." },
+  { img:"img/t_box.webp", name:"테이프 뗀 택배 상자", bin:"paper", ex:"비닐 테이프와 송장을 떼고 납작하게 접어 종이류로 버려요." },
+  { e:"🍕", name:"기름이 흠뻑 밴 피자 상자", bin:"general", ex:"기름이 많이 묻은 종이는 재활용이 안 돼 일반쓰레기로 버려요." },
+  { img:"img/t_can.webp", name:"다 마신 음료수 캔", bin:"can", ex:"내용물을 비우고 캔류로 버리면 새 캔으로 다시 태어나요." },
+  { e:"🥃", name:"깨진 유리컵", bin:"general", ex:"깨진 유리는 위험하고 재활용이 안 돼 신문지에 싸서 일반쓰레기로 버려요." },
+  { e:"🪥", name:"다 쓴 칫솔", bin:"general", ex:"여러 재료가 섞여 있어 재활용이 어려워요. 일반쓰레기!" },
+  { e:"🧅", name:"마른 양파 껍질", bin:"general", ex:"질기고 마른 채소 껍질은 음식물이 아니라 일반쓰레기예요." },
+  { img:"img/t_cup.webp", name:"깨끗이 씻은 투명 플라스틱 컵", bin:"plastic", ex:"내용물과 빨대·스티커를 제거하고 깨끗이 씻어 플라스틱류로 버려요." }
+];
+const RECYCLE_BINS = [
+  { id:"general", i:"🗑️", n:"일반쓰레기", s:"종량제 봉투" },
+  { id:"paper",   i:"📄", n:"종이류", s:"상자·신문" },
+  { id:"plastic", i:"🧴", n:"플라스틱·페트", s:"깨끗한 용기" },
+  { id:"can",     i:"🥫", n:"캔류", s:"음료·통조림" },
+  { id:"special", i:"🔋", n:"전용수거함", s:"우유팩·건전지" }
+];
+
+ACTIVITIES.push({
+  id: "recycle", town: "action", boss: true, title: "분리배출 쏙쏙 타임어택", skill: "🏁 랭킹 게임", icon: "♻️",
+  desc: "헷갈리는 12가지 쓰레기를 알맞은 수거함에 빠르고 정확하게 분류해요!",
+  run(c) {
+    const items = shuffle(RECYCLE_ITEMS), N = items.length;
+    let idx = 0, score = 0, elapsed = 0, qStart = 0, locked = false;
+    c.body.innerHTML = `<div class="progress"><span id="rcBar" style="width:0%"></span></div>
+      <div class="qitem" id="rcItem"></div>
+      <div class="qtext" id="rcName"></div>
+      <div class="bins" id="rcBins">${RECYCLE_BINS.map(b => `<button type="button" class="binBtn" data-bin="${b.id}"><i>${b.i}</i><span>${b.n}</span><small>${b.s}</small></button>`).join("")}</div>
+      <div id="rcEx" hidden></div>
+      <button class="btn primary" id="rcNext" hidden>다음 쓰레기 ▶</button>`;
+
+    const show = () => {
+      const it = items[idx]; locked = false;
+      $("rcBar").style.width = (idx / N * 100) + "%";
+      $("rcItem").innerHTML = it.img ? `<img src="${it.img}" alt="">` : it.e;
+      $("rcName").textContent = it.name;
+      $("rcEx").hidden = true; $("rcNext").hidden = true;
+      $("rcBins").querySelectorAll("button").forEach(b => { b.disabled = false; b.classList.remove("right", "wrong"); });
+      qStart = performance.now();
+      c.hud.innerHTML = `<span>${idx + 1} / ${N}</span><span>정답 ${score}</span><span id="rcClk">⏱ ${fmtSec(elapsed)}</span>`;
+    };
+    c.interval(() => {
+      const el = $("rcClk");
+      if (el) el.textContent = "⏱ " + fmtSec(elapsed + (locked ? 0 : (performance.now() - qStart) / 1000));
+    }, 100);
+    $("rcBins").querySelectorAll("button").forEach(b => b.onclick = () => {
+      if (locked) return;
+      locked = true;
+      elapsed += (performance.now() - qStart) / 1000;
+      const it = items[idx], ok = b.dataset.bin === it.bin;
+      if (ok) { score++; sfx.ok(); } else sfx.bad();
+      $("rcBins").querySelectorAll("button").forEach(x => {
+        x.disabled = true;
+        if (x.dataset.bin === it.bin) x.classList.add("right");
+      });
+      if (!ok) b.classList.add("wrong");
+      const ex = $("rcEx"); ex.hidden = false; ex.className = "explain" + (ok ? "" : " bad");
+      const binName = RECYCLE_BINS.find(x => x.id === it.bin).n;
+      ex.innerHTML = `<b>${ok ? "✅ 정확해요!" : `❌ 정답은 [${binName}]이에요!`}</b>${it.ex}`;
+      $("rcNext").hidden = false;
+      $("rcNext").textContent = idx === N - 1 ? "결과 및 랭킹 보기 ▶" : "다음 쓰레기 ▶";
+      $("rcNext").focus();
+    });
+    $("rcNext").onclick = () => {
+      idx++;
+      if (idx < N) show();
+      else {
+        const t = Math.max(0.1, Math.round(elapsed * 10) / 10);
+        c.done(score >= 11 ? 3 : score >= 8 ? 2 : 1, `12가지 분리배출 중 ${score}개 성공! (풀이 시간 ${fmtSec(t)})`, { game: "recycle", score, time: t });
+      }
+    };
+    show();
+  }
+});
+
+/* ================= 홈 카드 렌더 & 내비게이션 부팅 ================= */
+function renderCards() {
+  document.querySelectorAll(".cards").forEach(box => {
+    const town = box.dataset.town;
+    const list = ACTIVITIES.filter(a => a.town === town && !a.boss);
+    box.innerHTML = list.map(a => {
+      const st = DATA.stars[a.id] || 0;
+      return `<button type="button" class="gcard" data-act="${a.id}">
+        <div class="gcard-top">
+          <div class="gico">${a.icon}</div>
+          <div><span class="gtag">${esc(a.skill)}</span><h3>${esc(a.title)}</h3></div>
+        </div>
+        <p>${esc(a.desc)}</p>
+        <div class="gcard-foot">
+          <span class="stars">${st ? "★".repeat(st) + "☆".repeat(3 - st) : "☆☆☆"}</span>
+          <span class="gcard-go">${st ? "다시 하기 ▶" : "체험하기 ▶"}</span>
+        </div>
+      </button>`;
+    }).join("");
+    box.querySelectorAll(".gcard").forEach(b => b.onclick = () => { sfx.pop(); openActivity(b.dataset.act); });
   });
 }
 
-function renderRank(){
-  const entry = rankCache[rankPeriod];
-  if(!RANK_URL){
-    $("rankBody").innerHTML = '<tr><td colspan="4" class="empty">🛠️ 아직 구글 시트가 연결되지 않았어요. 선생님이 Apps Script 웹 앱 주소를 연결하면 친구들의 랭킹이 보여요.</td></tr>';
-    $("rankNote").textContent = "";
-    return;
-  }
-  if(!entry) return;
-  renderTableRows($("rankBody"), entry.rows, myNick(), 0);
-  const label = rankPeriod === "today" ? "오늘" : "지금까지";
-  $("rankNote").textContent = `${label} ${entry.total}명이 도전했어요.`;
-}
-
-async function loadRank(force){
-  if(!RANK_URL){ renderRank(); return; }
-  const cached = rankCache[rankPeriod];
-  if(!force && cached && Date.now() - cached.fetchedAt < 15000){
-    renderRank();
-    return;
-  }
-  const btn = $("refreshRankBtn");
-  if(btn) btn.disabled = true;
-  if(!cached){
-    $("rankBody").innerHTML = '<tr><td colspan="4" class="empty">랭킹을 불러오는 중이에요…</td></tr>';
-    $("rankNote").textContent = "";
-  }
-  try{
-    const res = await fetch(`${RANK_URL}?period=${encodeURIComponent(rankPeriod)}`);
-    const j = await res.json();
-    if(!j || !j.ok) throw new Error(j && j.err ? j.err : "load_failed");
-    rankCache[rankPeriod] = { rows: j.rows || [], total: Number(j.total || (j.rows ? j.rows.length : 0)), fetchedAt: Date.now() };
-    renderRank();
-  }catch(e){
-    if(!cached) $("rankBody").innerHTML = '<tr><td colspan="4" class="empty">랭킹을 불러오지 못했어요. 인터넷 연결을 확인하고 ↻ 새로고침을 눌러 주세요.</td></tr>';
-    $("rankNote").textContent = "랭킹을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.";
-  }finally{
-    if(btn) btn.disabled = false;
-  }
-}
-
-function setPeriod(p){
-  rankPeriod = p;
-  $("periodAll").setAttribute("aria-pressed", p === "all" ? "true" : "false");
-  $("periodToday").setAttribute("aria-pressed", p === "today" ? "true" : "false");
-  loadRank(false);
-}
-$("periodAll").addEventListener("click", () => setPeriod("all"));
-$("periodToday").addEventListener("click", () => setPeriod("today"));
-$("refreshRankBtn").addEventListener("click", () => loadRank(true));
-
-async function finish(){
-  $("quizPlay").hidden = true; $("quizEnd").hidden = false;
-  const cur = { correct, time: Math.max(0.1, Math.round(elapsed * 10) / 10) };
-  $("endCorrect").textContent = correct;
-  $("endBreak").textContent = `풀이 시간 ${fmt(cur.time)}`;
-  const nick = myNick() || $("nick").value.replace(/\s+/g," ").trim();
-  const bests = store.get("earth-ox-best2") || {};
-  const msg = $("endMsg"), note = $("saveNote"), badge = $("endRankBadge"), endBox = $("endRankBox");
-  msg.textContent = ""; badge.hidden = true; endBox.hidden = true;
-  note.className = "note";
-
-  let prevBest = valid(bests[nick]) ? bests[nick] : null;
-  const newBest = better(cur, prevBest) ? cur : prevBest;
-  bests[nick] = newBest;
-  store.set("earth-ox-best2", bests);
-
-  if(!prevBest){ const s = document.createElement("span"); s.className = "newbest"; s.textContent = "첫 기록이 생겼어요! 🎉"; msg.append(s); }
-  else if(better(cur, prevBest)){ const s = document.createElement("span"); s.className = "newbest"; s.textContent = `최고 기록 갱신! 🎉 (이전: ${recText(prevBest)})`; msg.append(s); }
-  else { msg.textContent = `내 최고 기록은 ${recText(prevBest)}이에요. 다시 도전해 볼까요?`; }
-
-  if(!RANK_URL){
-    note.textContent = "🛠️ 아직 구글 시트가 연결되지 않아 이 기기에만 기록을 저장했어요.";
-    return;
-  }
-
-  note.textContent = "구글 시트 랭킹에 기록을 올리는 중이에요…";
-  try{
-    const res = await fetch(RANK_URL, {
-      method: "POST",
-      body: JSON.stringify({ name: nick, correct: cur.correct, time: cur.time })
+// 상단 서브메뉴 (구역 버튼 클릭 시 해당 구역 활동 한 줄로 펼치기)
+(() => {
+  const sub = $("vsub"), subIn = $("vsubIn");
+  let openSec = null;
+  const close = () => { sub.hidden = true; openSec = null; document.querySelectorAll(".vlink.open").forEach(a => a.classList.remove("open")); };
+  document.querySelectorAll('.vlink[data-sec^="town-"]').forEach(a => {
+    const town = a.dataset.sec.slice(5);
+    if (town === "pledge") return;
+    a.addEventListener("click", () => {
+      if (openSec === a.dataset.sec) { close(); return; }
+      close();
+      const tc = a.style.getPropertyValue("--tc");
+      sub.style.setProperty("--tc", tc);
+      const list = ACTIVITIES.filter(x => x.town === town);
+      subIn.innerHTML = list.map(x => `<button type="button" class="vsubBtn ${x.boss ? "boss" : ""}" data-act="${x.id}">${x.icon} ${esc(x.title)}</button>`).join("");
+      subIn.querySelectorAll("button").forEach(b => b.onclick = () => { close(); openActivity(b.dataset.act); });
+      sub.hidden = false; openSec = a.dataset.sec; a.classList.add("open");
     });
-    const j = await res.json();
-    if(!j || !j.ok) throw new Error(j && j.err ? j.err : "save_failed");
+  });
+  document.querySelector(".vlink.brand").addEventListener("click", close);
+})();
 
-    if(j.best && valid(j.best)){
-      bests[nick] = { correct: j.best.correct, time: j.best.time };
-      store.set("earth-ox-best2", bests);
-    }
+$("backBtn").onclick = closeStage;
+$("nickBtn").onclick = () => askNick();
+$("gachaBtn").onclick = openGacha;
+$("dexBtn").onclick = openDex;
+$("certBtn").onclick = openCert;
+$("soundBtn").onclick = () => { DATA.sound = !DATA.sound; persist(); updateTopStatus(); if (DATA.sound) sfx.pop(); };
+$("resetBtn").onclick = () => {
+  if (!confirm("이 기기에 저장된 새싹, 생물 도감, 별점을 모두 지울까요? (구글 시트 랭킹은 유지돼요)")) return;
+  DATA.sprouts = 0; DATA.stars = {}; DATA.dex = []; persist();
+  renderCards(); updateTopStatus();
+};
 
-    const now = Date.now();
-    if(Array.isArray(j.rowsAll)) rankCache.all = { rows: j.rowsAll, total: Number(j.totalAll || j.rowsAll.length), fetchedAt: now };
-    if(Array.isArray(j.rowsToday)) rankCache.today = { rows: j.rowsToday, total: Number(j.totalToday || j.rowsToday.length), fetchedAt: now };
+renderCards();
+updateTopStatus();
+initPledgeUI();
+renderBoards(false);
+renderPledges(false);
 
-    badge.hidden = false;
-    badge.textContent = `🏆 전체 ${j.rankAll}등 / ${j.totalAll}명 · 오늘 ${j.rankToday}등`;
-    note.textContent = "구글 시트 랭킹에 저장했어요! (내 가장 좋은 기록으로 순위가 정해져요)";
+// 기존 링크(#quiz, #filter, #rank) 완벽 호환!
+const h0 = location.hash.slice(1);
+if (h0 === "quiz") openActivity("ox");
+else if (h0 === "filter") openActivity("tempfilter");
+else if (h0 === "rank") { const el = document.querySelector("#town-climate .rankBoard"); if (el) el.scrollIntoView(); }
 
-    if(Array.isArray(j.rowsAll) && j.rowsAll.length){
-      endBox.hidden = false;
-      $("endRankMeta").textContent = `총 ${j.totalAll}명 참여`;
-      renderTableRows($("endRankBody"), j.rowsAll, nick, 10);
-    }
-    renderRank();
-  }catch(e){
-    note.classList.add("warn");
-    note.textContent = "구글 시트 랭킹에 저장하지 못했어요. 인터넷 연결을 확인한 뒤 다시 도전해 주세요. (이 기기에는 저장됐어요)";
-  }
-}
-
-/* 시작 화면 */
-const h0 = location.hash.slice(1); show(["filter","quiz","rank"].includes(h0) ? h0 : "filter");
 </script>
-
-</body></html>
+</body>
+</html>
