@@ -177,6 +177,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:400;margin:0;line-height:1.25
 .scene{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;user-select:none;container-type:inline-size;background:#1a95c8 url(img/bg.webp) center/cover}
 .scene .tint{position:absolute;inset:0;background:linear-gradient(180deg,#ff5a1f,#c4461c 55%,#5a3a20);opacity:0;mix-blend-mode:multiply;transition:opacity 1s;pointer-events:none}
 .scene .ice{position:absolute;left:0;top:32.7%;width:23.9%;height:auto;transform-origin:0 40%;transition:all 1.2s}
+.scene .ice-seal{left:12.2%;top:52.8%;width:14.2%;transform-origin:50% 100%}
 .scene .ice2{left:30%;top:54%;width:22%;transform-origin:50% 100%}
 .scene .sun{position:absolute;left:83.9%;top:5%;width:8.8%;aspect-ratio:1;border-radius:50%;transition:all 1s}
 .sp{position:absolute;transform:translate(-50%,-50%);font-size:max(13px,3.5cqw);line-height:1;transition:opacity 1s,transform 1s,filter 1s}
@@ -1685,10 +1686,10 @@ function wildlife(kind){
  `)
  case 'fish':return svg('80 52',`${limb('sweep',58,25,'<path fill="#ffd15c" d="M52 25L78 7L74 26L79 45Z"/>')}<path fill="#056299" d="M22 11L46 1L56 15M23 39L47 51L54 36"/><ellipse cx="32" cy="26" rx="30" ry="19" fill="#42cbef"/><path fill="#195ca1" d="M6 17Q33 8 60 28Q56 6 32 7Q14 6 6 17M28 24L54 37L36 38Z"/>${eye(15,23,4)}`)
  case 'puffer':return svg('80 64',`<path fill="#e69932" d="M50 34L78 18L74 33L78 49Z"/><circle cx="32" cy="32" r="27" fill="#fff3b4" stroke="#ffbf45" stroke-width="7" stroke-dasharray="4 6"/><path fill="#f4ad35" d="M6 33A26 26 0 0 1 58 33Z"/>${eye(16,28,4)}${line('M4 37Q10 41 15 36')}<path fill="#db7222" d="M35 33L50 25L49 41Z"/>${eye(33,17,2)}${eye(42,21,2)}${eye(29,24,2)}`)
- case 'squid':return svg('60 90',`${limb('fin',30,53,line('M15 50Q2 88 18 76M26 50Q20 74 29 86M36 50Q48 77 38 82M45 50Q60 66 48 75','#f598bf',6))}<path fill="#dd4e90" d="M30 2L1 36L59 36Z"/><path fill="#ff9cb6" d="M30 2Q74 60 30 61Q-14 60 30 2"/>${eye(20,41,4)}${eye(40,41,4)}${line('M26 49Q30 54 34 49')}`)
+ case 'squid':return svg('68 96',`<defs><linearGradient id="tfSquid" x2="0" y2="1"><stop stop-color="#ff7ca6"/><stop offset="1" stop-color="#ffb8cd"/></linearGradient></defs>${limb('fin',34,54,line('M21 53Q7 73 16 86M27 54Q21 76 26 90M34 55Q32 76 35 91M41 54Q46 76 42 89M47 53Q60 72 51 85','#f48bb3',4.8))}<path fill="#e36295" d="M34 5C23 11 10 19 13 27C15 32 23 29 27 25L41 25C45 29 53 32 55 27C58 19 45 11 34 5Z"/><path fill="url(#tfSquid)" d="M34 3C47 10 52 29 48 48C46 54 41 57 34 57C27 57 22 54 20 48C16 29 21 10 34 3Z"/><path fill="#ffd6e3" opacity=".45" d="M28 12C22 20 21 31 23 41C25 32 27 21 32 13Z"/><circle cx="42" cy="22" r="2.6" fill="#e86c9c" opacity=".35"/><circle cx="38" cy="29" r="1.8" fill="#e86c9c" opacity=".3"/>${eye(26,42,3.8)}${eye(42,42,3.8)}<ellipse cx="21.5" cy="47" rx="2.8" ry="1.6" fill="#e85f92" opacity=".45"/><ellipse cx="46.5" cy="47" rx="2.8" ry="1.6" fill="#e85f92" opacity=".45"/>${line('M30 48Q34 52 38 48')}`)
  case 'shrimp':return svg('84 60',`${line('M27 23Q13 6 2 9M32 21Q22 1 10 2M30 35L18 47M38 35L28 49M45 35L38 49','#ffb18b',3)}<path fill="#ff754d" d="M7 28Q36 3 61 20Q81 37 60 46L75 57L48 53Q71 27 31 38Z"/>${line('M38 16L37 34M52 18L47 34M63 26L55 36','#ffd0a5',3)}${eye(24,25,4)}`)
  case 'crab':return svg('96 60',`${line('M34 32Q6 35 4 45M36 38Q16 44 14 55M62 32Q90 35 92 45M60 38Q80 44 82 55','#ef6734',5)}${limb('fin',48,36,'<path fill="#ff673c" d="M31 39Q-6 29 6 2L14 14L24 4L20 23ZM65 39Q102 29 90 2L82 14L72 4L76 23Z"/>')}<ellipse cx="48" cy="34" rx="28" ry="18" fill="#ff9050"/>${eye(37,20,5)}${eye(59,20,5)}${line('M41 34Q48 41 55 34')}`)
- case 'frog':return svg('80 60',`<ellipse cx="40" cy="37" rx="37" ry="21" fill="#6fba38"/><ellipse cx="40" cy="40" rx="25" ry="17" fill="#e7f895"/><path d="M19 34V18M61 34V18" stroke="#8fd540" stroke-width="28" stroke-linecap="round"/>${eye(20,17,7)}${eye(60,17,7)}${line('M26 32Q40 43 54 32')}`)
+ case 'frog':return svg('88 76',`<ellipse cx="20" cy="54" rx="13" ry="11" fill="#2d8334"/><ellipse cx="68" cy="54" rx="13" ry="11" fill="#2d8334"/><path fill="#236b2a" d="M9 64Q16 59 25 63L23 69Q14 70 7 68ZM79 64Q72 59 63 63L65 69Q74 70 81 68Z"/><ellipse cx="44" cy="49" rx="24" ry="19" fill="#3da642"/><ellipse cx="44" cy="53" rx="16" ry="13" fill="#f3fcb8"/>${line('M32 50L29 66M56 50L59 66','#2d8334',5.5)}${line('M25 67L32 67M56 67L63 67','#236b2a',4)}<ellipse cx="44" cy="30" rx="23" ry="15" fill="#46b54a"/><circle cx="30" cy="17" r="9.5" fill="#46b54a"/><circle cx="58" cy="17" r="9.5" fill="#46b54a"/><circle cx="30" cy="17" r="6.4" fill="#fff"/><circle cx="58" cy="17" r="6.4" fill="#fff"/>${eye(30,17,4.2)}${eye(58,17,4.2)}<ellipse cx="26" cy="31" rx="3.8" ry="2.1" fill="#ff8f85" opacity=".7"/><ellipse cx="62" cy="31" rx="3.8" ry="2.1" fill="#ff8f85" opacity=".7"/>${line('M34 31Q44 39 54 31','#18421b',2)}`)
  case 'rabbit':return svg('70 75',`${limb('fin',24,36,line('M22 34L13 7M27 34L43 6','#eee2d1',11)+line('M22 34L13 7M27 34L43 6','#ffb4b4',4))}<circle cx="61" cy="46" r="8" fill="#fff"/><ellipse cx="39" cy="54" rx="23" ry="18" fill="#e9dfd4"/><circle cx="20" cy="39" r="18" fill="#fff6e8"/>${eye(14,36)}${line('M3 43L6 44','#db7275',4)}${line('M14 69L44 69','#fff6e8',8)}`)
  case 'squirrel':return svg('82 78',`${limb('fin',48,61,'<path fill="#9f4820" d="M42 67Q92 61 78 20C70 -6 40 7 51 28Q66 47 42 54"/>')}<ellipse cx="36" cy="52" rx="20" ry="22" fill="#bb6026"/><ellipse cx="27" cy="53" rx="12" ry="17" fill="#ffdfaa"/><path fill="#cc7339" d="M8 23L9 3L21 16L35 2L34 24Q44 41 20 43Q-12 41 8 23"/>${eye(14,26,4)}${line('M12 70L41 70','#8a3e21',8)}`)
  case 'lady':return svg('66 52',`<circle cx="14" cy="29" r="13" fill="#232139"/><ellipse cx="38" cy="26" rx="25" ry="21" fill="#ed382c"/>${eye(26,22,5)}${eye(46,16,5)}${eye(45,36,6)}${line('M12 43H59','#242037',5)}`)
@@ -1710,10 +1711,10 @@ const TEMP_SPRITES = [
   {"x":11.5,"y":79,"g":5,"w":13,"kind":"shark","move":"glide","period":"8"},
   {"x":74,"y":95,"g":5,"w":5,"kind":"crab","move":"scuttle","period":"5"},
   {"img":"bear","x":8,"y":36,"w":10.5,"g":2,"kind":"bear","move":"sniff","period":"6"},
-  {"img":"seal","x":18.5,"y":51,"w":8,"g":2,"kind":"seal","move":"watch","period":"4"},
-  {"img":"penguin","x":36,"y":51,"w":3.8,"g":3,"kind":"penguin","move":"waddle","period":"4.8"},
-  {"img":"penguin","x":41,"y":50.5,"w":4.4,"g":3,"kind":"penguin","move":"waddle","period":"4.8"},
-  {"img":"penguin","x":46,"y":52,"w":3,"g":3,"kind":"penguin","move":"waddle","period":"4.8"},
+  {"img":"seal","x":19.4,"y":51.3,"w":7.8,"g":2,"kind":"seal","move":"watch","period":"4"},
+  {"img":"penguin","x":36,"y":53.1,"w":3.8,"g":3,"kind":"penguin","move":"waddle","period":"4.8"},
+  {"img":"penguin","x":41,"y":52.5,"w":4.4,"g":3,"kind":"penguin","move":"waddle","period":"4.8"},
+  {"img":"penguin","x":46,"y":54.3,"w":3,"g":3,"kind":"penguin","move":"waddle","period":"4.8"},
   {"img":"bird","x":0,"y":12.5,"w":6.5,"g":4,"fly":{"dir":1,"dur":20,"delay":-6,"flap":0.34}},
   {"img":"bird","x":0,"y":24.5,"w":5.6,"g":4,"fly":{"dir":-1,"dur":15,"delay":-3,"flap":0.285}},
   {"img":"butterfly","x":65,"y":41,"w":4,"g":4,"kind":"butterfly","move":"buzz","period":"4"},
@@ -1724,17 +1725,17 @@ const TEMP_SPRITES = [
   {"e":"🍒","x":97,"y":33,"g":3,"fruit":1},
   {"x":80,"y":34,"g":4,"w":3.3,"kind":"squirrel","move":"watch","period":"3"},
   {"img":"sunflower","x":74,"y":48,"w":4,"g":3},
-  {"e":"🌼","x":70,"y":53,"g":3,"w":3},
+  {"e":"🌼","x":71,"y":49.4,"g":3,"w":3},
   {"img":"bee","x":71,"y":37,"w":3.2,"g":3,"kind":"bee","move":"buzz","period":"2.6"},
   {"img":"bee","x":76,"y":40,"w":2.4,"g":3,"kind":"bee","move":"buzz","period":"2.6"},
-  {"x":75,"y":55,"g":3,"w":2.1,"kind":"lady","move":"crawl","period":"6"},
-  {"x":65,"y":55,"g":3,"w":3.5,"kind":"frog","move":"hop","period":"5.8"},
+  {"x":75.8,"y":52.8,"g":3,"w":2.1,"kind":"lady","move":"crawl","period":"6"},
+  {"x":67.3,"y":50.8,"g":3,"w":3.3,"kind":"frog","move":"hop","period":"5.8"},
   {"img":"fox","x":95,"y":47,"w":6,"g":4,"flip":1,"kind":"fox","move":"watch","period":"6.2"},
   {"img":"deer","x":86,"y":47.5,"w":7.6,"g":5,"flip":1,"kind":"deer","move":"sniff","period":"7"},
   {"x":79,"y":50,"g":5,"w":3.8,"kind":"rabbit","move":"hop","period":"6.6"}
 ];
 const TEMP_TRASH = [
-  {"img":"t_bottle","w":3.5,"x":19,"y":64,"a":0},
+  {"img":"t_bottle","w":3.5,"x":19,"y":66.5,"a":0},
   {"img":"t_cup","w":3,"x":55,"y":95,"a":0},
   {"img":"t_bag","w":5,"x":9,"y":63,"a":0},
   {"img":"t_can","w":4,"x":22,"y":94,"a":1},
@@ -1759,7 +1760,7 @@ ACTIVITIES.push({
   run(c) {
     c.body.innerHTML = `<div class="scene" id="tfScene">
       <div class="tint" id="tfTint"></div><div class="sun" id="tfSun"></div>
-      <img class="ice" id="tfIce" src="img/ice.webp" alt=""><img class="ice ice2" id="tfIce2" src="img/ice2.webp" alt="">
+      <img class="ice" id="tfIce" src="img/ice.webp" alt=""><img class="ice ice-seal" id="tfIceSeal" src="img/ice_seal.webp" alt=""><img class="ice ice2" id="tfIce2" src="img/ice2.webp" alt="">
       <div class="badge-temp" id="tfBadge">+1.2°C</div>
     </div>
     <div class="slider">
@@ -1784,7 +1785,7 @@ ACTIVITIES.push({
         d.style.setProperty('--offset',-(index*1.31 % +s.period)+'s');
         if(s.kind==='butterfly') d.firstChild.firstChild.style.animation='flutter .52s ease-in-out infinite';
       } else if (s.img) { d.innerHTML = s.fly ? flyingBluebird(s.fly) : `<img src="img/${s.img}.webp" alt="">`; d.style.width = s.w + "%"; }
-      else d.textContent = s.e;
+      else { d.textContent = s.e; if (s.w) d.style.fontSize = `max(11px,${(s.w * 0.85).toFixed(2)}cqw)`; }
       d.style.left = s.x + "%"; d.style.top = s.y + "%";
       if (s.fly) {
         d.classList.add("flying"); if (s.fly.dir < 0) d.classList.add("to-left");
@@ -1816,6 +1817,7 @@ ACTIVITIES.push({
       sun.style.boxShadow = i ? `0 0 ${20 + i * 14}px ${6 + i * 6}px ${SUN_PAL[i]}aa` : "none";
       sun.style.transform = `scale(${1 + i * .12})`;
       $("tfIce").style.opacity = i >= 2 ? 0 : (i === 1 ? .85 : 1);
+      $("tfIceSeal").style.opacity = i >= 2 ? 0 : (i === 1 ? .85 : 1);
       $("tfIce2").style.opacity = i >= 3 ? 0 : (i === 2 ? .8 : 1);
       let alive = 0; TEMP_SPRITES.forEach((s, k) => { const g = i >= s.g; sEls[k].classList.toggle("gone", g); if (!g) alive++; });
       let tc = 0; TEMP_TRASH.forEach((p, k) => { const on = i >= p.a; tEls[k].classList.toggle("hidden", !on); if (on) tc++; });
@@ -3056,12 +3058,12 @@ ACTIVITIES.push({
       { title:"🍲 국", opts:[{ n:"제철 시금치 된장국", co2:90 }, { n:"수입 소고기 뭇국", co2:580 }] },
       { title:"🥘 주반찬", opts:[{ n:"두부·콩고기 조림", co2:160 }, { n:"닭갈비", co2:420 }, { n:"소고기 스테이크", co2:1250 }] },
       { title:"🥗 부반찬", opts:[{ n:"지역 농산물 제철 나물", co2:60 }, { n:"비행기로 온 수입 샐러드", co2:320 }] },
-      { title:"♻️ 식사 습관", opts:[{ n:"먹을 만큼만 담아 잔반 제로!", co2:0 }, { n:"많이 담아 반 남기기", co2:380 }] }
+      { title:"♻️ 식사 습관", opts:[{ n:"먹을 만큼만 담아 잔반 제로!", co2:0 }, { n:"많이 담아 잔반 남기기", co2:380 }] }
     ];
     const sel = [1, 1, 2, 1, 1];
     let active=0;
     const visited=new Set(), offsets=[0,2,4,7,9], names=['밥','국','반찬','채소','먹는 습관'];
-    const dishes=['잡곡밥','밀가루 빵','시금치 된장국','소고기 뭇국','두부 조림','닭갈비','소고기 구이','제철 나물','비행기로 온 채소','먹을 만큼만','반이나 남기기'];
+    const dishes=['잡곡밥','밀가루 빵','시금치 된장국','소고기 뭇국','두부 조림','닭갈비','소고기 구이','제철 나물','비행기로 온 채소','먹을 만큼만','잔반 남기기'];
     c.body.innerHTML='<div id="lnTray"></div><div id="lnMeter" aria-live="polite"></div><div id="foodPick"></div><button id="lnDone" class="btn primary" hidden>🌱 새싹 받기</button><details class="learn"><summary>탄소 발자국이 뭐예요?</summary>음식을 기르고 옮기고 버릴 때 나오는 온실가스의 양이에요. 이 놀이는 예시 숫자를 써요. 실제 양은 만드는 방법에 따라 달라져요.</details>';
     const sum=()=>SLOTS.reduce((n,s,i)=>n+s.opts[sel[i]].co2,0);
     function render(){
